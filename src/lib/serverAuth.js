@@ -7,6 +7,31 @@ export const COMPANY_COOKIE = 'em_company_id';
 export const DEFAULT_BACKEND_TIMEOUT_MS = Number(process.env.BACKEND_TIMEOUT_MS || 20000);
 
 /**
+ * Coordinates BFF proxy upstream timeout with Backend and AI service budgets
+ * (e.g., 45s analyzeDocuments / PDF / validation / multipart, 35s intelligence AI).
+ */
+export function resolveProxyTimeoutMs(targetPath = '', contentType = '') {
+  const path = String(targetPath || '').toLowerCase();
+  const isMultipart = String(contentType || '').toLowerCase().includes('multipart/form-data');
+
+  if (
+    isMultipart ||
+    path.includes('intelligence/documents/analyze') ||
+    path.includes('generate') ||
+    path.includes('process') ||
+    path.includes('validation')
+  ) {
+    return 55000;
+  }
+
+  if (path.startsWith('intelligence/') || path.includes('copilot')) {
+    return 45000;
+  }
+
+  return 25000;
+}
+
+/**
  * Builds an AbortSignal that aborts upstream fetches after the configured timeout.
  */
 export function createBackendTimeoutSignal(timeoutMs = DEFAULT_BACKEND_TIMEOUT_MS) {
@@ -29,6 +54,13 @@ export function isBackendTimeoutError(err) {
 
 export function getBackendBaseUrl() {
   return (process.env.BACKEND_INTERNAL_URL || 'http://127.0.0.1:5000/api/v1').replace(/\/+$/, '');
+}
+
+export function isDemoModeEnabled() {
+  return (
+    process.env.ENABLE_DEMO_MODE === 'true' &&
+    Boolean(process.env.DEMO_USER_EMAIL && process.env.DEMO_USER_PASSWORD)
+  );
 }
 
 export function verifyCsrfOrigin(request) {
@@ -117,8 +149,10 @@ export async function parseJsonSafe(res) {
   }
 }
 
-export async function refreshAccessTokens(refreshToken) {
-  if (!refreshToken) return null;
+export async function refreshAccessTokensDetailed(refreshToken) {
+  if (!refreshToken) {
+    return { ok: false, unauthorized: true, status: 401 };
+  }
   try {
     const res = await fetch(`${getBackendBaseUrl()}/auth/refresh`, {
       method: 'POST',
@@ -127,18 +161,40 @@ export async function refreshAccessTokens(refreshToken) {
       cache: 'no-store',
       signal: createBackendTimeoutSignal(),
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      return {
+        ok: false,
+        unauthorized: res.status === 401 || res.status === 403,
+        status: res.status,
+      };
+    }
     const payload = await parseJsonSafe(res);
     const data = payload?.data || {};
     const tokens = data.tokens || data;
-    if (!tokens.accessToken) return null;
+    if (!tokens.accessToken) {
+      return { ok: false, unauthorized: true, status: 401 };
+    }
     return {
+      ok: true,
       accessToken: tokens.accessToken,
       refreshToken: tokens.refreshToken || refreshToken,
     };
-  } catch {
-    return null;
+  } catch (err) {
+    return {
+      ok: false,
+      unauthorized: false,
+      status: isBackendTimeoutError(err) ? 504 : 502,
+    };
   }
+}
+
+export async function refreshAccessTokens(refreshToken) {
+  const result = await refreshAccessTokensDetailed(refreshToken);
+  if (!result.ok) return null;
+  return {
+    accessToken: result.accessToken,
+    refreshToken: result.refreshToken,
+  };
 }
 
 export function readServerAuthCookies() {
