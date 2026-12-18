@@ -19,7 +19,7 @@ export async function POST(request) {
       return errorJsonResponse(400, 'companyId is required', 'VALIDATION_ERROR');
     }
 
-    let { accessToken, refreshToken } = readServerAuthCookies();
+    let { accessToken, refreshToken, rememberMe } = readServerAuthCookies();
     if (!accessToken && refreshToken) {
       const refreshed = await refreshAccessTokens(refreshToken);
       if (refreshed) {
@@ -74,6 +74,7 @@ export async function POST(request) {
       refreshToken,
       companyId,
       secure: isSecureRequest(request),
+      rememberMe,
     });
     return response;
   } catch (err) {

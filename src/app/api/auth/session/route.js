@@ -32,7 +32,7 @@ function unauthenticatedSessionResponse(request, { clearCookies = false } = {}) 
 }
 
 export async function GET(request) {
-  let { accessToken, refreshToken, companyId } = readServerAuthCookies();
+  let { accessToken, refreshToken, companyId, rememberMe } = readServerAuthCookies();
   let refreshedTokens = null;
 
   if (!accessToken && !refreshToken) {
@@ -154,6 +154,7 @@ export async function GET(request) {
       refreshToken: refreshedTokens?.refreshToken,
       companyId: activeCompanyId,
       secure: isSecureRequest(request),
+      rememberMe,
     });
   }
 

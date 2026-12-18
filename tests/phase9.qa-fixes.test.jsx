@@ -4,6 +4,8 @@ import PrivacyPolicyPage, { metadata as privacyMeta } from '@/app/privacy/page';
 import TermsPage, { metadata as termsMeta } from '@/app/terms/page';
 import LandingView from '@/components/landing/LandingView';
 import CompanyManagementPage from '@/app/company/page';
+import { middleware } from '@/middleware';
+import LoginClient from '@/components/auth/LoginClient';
 import { populateSampleWorkspace } from '@/lib/demoWorkspace';
 import { StaggerGrid } from '@/components/motion/MotionPrimitives';
 import { metadata as loginMeta } from '@/app/login/page';
@@ -164,5 +166,32 @@ describe('Live QA Audit Fixes Regression Suite', () => {
     expect(calledUrls).toContain('/intelligence/market-research');
     expect(calledUrls).toContain('/intelligence/compliance/check');
     expect(calledUrls).toContain('/intelligence/risk-assessments');
+  });
+
+  it('redirects unauthenticated requests on protected routes to /login via middleware and keeps /login interactive', () => {
+    const unauthReq = {
+      url: 'http://localhost:3000/dashboard?tab=overview',
+      nextUrl: new URL('http://localhost:3000/dashboard?tab=overview'),
+      cookies: { get: () => undefined },
+    };
+    const redirectRes = middleware(unauthReq);
+    expect(redirectRes.status).toBe(307);
+    expect(redirectRes.headers.get('location')).toBe(
+      'http://localhost:3000/login?next=%2Fdashboard%3Ftab%3Doverview'
+    );
+
+    const authReq = {
+      url: 'http://localhost:3000/dashboard',
+      nextUrl: new URL('http://localhost:3000/dashboard'),
+      cookies: { get: (name) => (name === 'em_access' ? { value: 'tok' } : undefined) },
+    };
+    const passRes = middleware(authReq);
+    expect(passRes.status).toBe(200);
+
+    // Visiting /login directly even when authenticated should not silently auto-redirect without ?next=
+    window.history.replaceState(null, '', '/login');
+    render(<LoginClient demoEnabled={false} />);
+    expect(screen.getByText(/Signed in as qa@exportmate\.test/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Sign Out & Switch Account/i })).toBeInTheDocument();
   });
 });

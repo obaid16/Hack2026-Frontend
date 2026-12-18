@@ -47,7 +47,7 @@ describe('Authentication pages', () => {
       expect(mockLogin).toHaveBeenCalledWith({
         email: 'ops@exportmate.test',
         password: 'StrongPass1!',
-        rememberMe: true,
+        rememberMe: false,
       });
       expect(screen.getByText('Invalid email or password')).toBeInTheDocument();
     });

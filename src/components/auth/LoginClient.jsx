@@ -13,23 +13,24 @@ function LoginForm({ demoEnabled = false }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const toast = useToast();
-  const { authenticated, login, demoLogin } = useAuth();
+  const { authenticated, user, login, logout, demoLogin } = useAuth();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [rememberMe, setRememberMe] = useState(true);
+  const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [demoLoading, setDemoLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const nextUrl = searchParams.get('next') || '/dashboard';
+  const explicitNext = searchParams.get('next');
+  const nextUrl = explicitNext || '/dashboard';
 
   useEffect(() => {
-    if (authenticated) {
-      router.replace(nextUrl);
+    if (authenticated && explicitNext) {
+      router.replace(explicitNext);
     }
-  }, [authenticated, nextUrl, router]);
+  }, [authenticated, explicitNext, router]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -80,6 +81,30 @@ function LoginForm({ demoEnabled = false }) {
       }
     >
       <form onSubmit={handleSubmit} className="space-y-4">
+        {authenticated && (
+          <div className="rounded-xl border border-[#8CE2D6] bg-[#DDF7F2]/55 p-3 text-xs text-[#082B4C]">
+            <p className="font-semibold">
+              Signed in as {user?.email || 'your account'}.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Link
+                href="/dashboard"
+                className="rounded-lg bg-[#08B6A5] px-3 py-1.5 font-semibold text-white hover:bg-[#078F85]"
+              >
+                Continue to Dashboard
+              </Link>
+              <button
+                type="button"
+                onClick={async () => {
+                  await logout();
+                }}
+                className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 font-semibold text-[#082B4C] hover:bg-[#F5F8FA]"
+              >
+                Sign Out &amp; Switch Account
+              </button>
+            </div>
+          </div>
+        )}
         <ErrorAlert message={error} />
 
         <div>

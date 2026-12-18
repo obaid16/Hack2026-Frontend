@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server';
 export const ACCESS_COOKIE = 'em_access';
 export const REFRESH_COOKIE = 'em_refresh';
 export const COMPANY_COOKIE = 'em_company_id';
+export const REMEMBER_COOKIE = 'em_remember';
 export const DEFAULT_BACKEND_TIMEOUT_MS = Number(process.env.BACKEND_TIMEOUT_MS || 20000);
 
 /**
@@ -131,12 +132,18 @@ export function setAuthCookies(
       buildCookieOptions(rememberMe ? 60 * 60 * 24 * 30 : undefined, secure)
     );
   }
+  response.cookies.set(
+    REMEMBER_COOKIE,
+    rememberMe ? '1' : '0',
+    buildCookieOptions(rememberMe ? 60 * 60 * 24 * 7 : undefined, secure)
+  );
 }
 
 export function clearAuthCookies(response, secure = false) {
   response.cookies.set(ACCESS_COOKIE, '', buildCookieOptions(0, secure));
   response.cookies.set(REFRESH_COOKIE, '', buildCookieOptions(0, secure));
   response.cookies.set(COMPANY_COOKIE, '', buildCookieOptions(0, secure));
+  response.cookies.set(REMEMBER_COOKIE, '', buildCookieOptions(0, secure));
 }
 
 export async function parseJsonSafe(res) {
@@ -199,10 +206,12 @@ export async function refreshAccessTokens(refreshToken) {
 
 export function readServerAuthCookies() {
   const store = cookies();
+  const rememberRaw = store.get(REMEMBER_COOKIE)?.value;
   return {
     accessToken: store.get(ACCESS_COOKIE)?.value || null,
     refreshToken: store.get(REFRESH_COOKIE)?.value || null,
     companyId: store.get(COMPANY_COOKIE)?.value || null,
+    rememberMe: rememberRaw === '1',
   };
 }
 
