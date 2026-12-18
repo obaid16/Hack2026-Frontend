@@ -335,7 +335,7 @@ function AiAssistantWorkspace() {
   return (
     <AppShell
       title="AI Export Copilot"
-      subtitle="Grounded trade assistance powered by OpenAI Responses API and your authorized company records"
+      subtitle="Ask export trade questions or inspect your live orders, shipments, documents, and HS codes"
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <div
@@ -442,9 +442,9 @@ function AiAssistantWorkspace() {
           Your role does not include `INTELLIGENCE_ASSISTANT_USE`. Ask a Company Admin to enable AI Export Copilot access.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           {/* Left: Persistent Conversation History */}
-          <aside className="flex flex-col rounded-2xl border border-surface-border bg-white p-4 shadow-card lg:col-span-4 lg:h-[calc(100vh-12.5rem)] lg:min-h-[560px] xl:col-span-3">
+          <aside className="flex flex-col rounded-2xl border border-surface-border bg-white p-3.5 shadow-card lg:col-span-3 lg:h-[calc(100vh-14.5rem)] lg:min-h-[440px]">
             <div className="mb-3 flex items-center justify-between border-b border-surface-border pb-2.5">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#082B4C]">
                 <History className="h-3.5 w-3.5 text-[#08B6A5]" />
@@ -572,17 +572,24 @@ function AiAssistantWorkspace() {
           </aside>
 
           {/* Right: Chat Canvas */}
-          <div className="flex min-h-[420px] min-w-0 flex-col overflow-hidden rounded-2xl border border-surface-border bg-white shadow-card lg:col-span-8 lg:h-[calc(100vh-12.5rem)] lg:min-h-[560px] xl:col-span-9">
-            {/* Context Scope Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-surface-border bg-[#F5F8FA] px-3.5 py-3 sm:px-5">
-              <div className="flex items-center gap-2 text-xs">
+          <div className="flex min-h-[440px] min-w-0 flex-col overflow-hidden rounded-2xl border border-surface-border bg-[#F8FAFC] shadow-card lg:col-span-9 lg:h-[calc(100vh-14.5rem)] lg:min-h-[440px]">
+            {/* Single-row Context Scope & Safety Header */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-surface-border bg-white px-4 py-2.5 sm:flex-nowrap sm:px-5">
+              <div className="flex min-w-0 items-center gap-2 text-xs">
                 <Bot className="h-4 w-4 shrink-0 text-[#08B6A5]" />
-                <span className="font-semibold text-[#082B4C]">
+                <span className="truncate font-semibold text-[#082B4C]">
                   {activeCompany?.companyName || 'Active Company'} Copilot
+                </span>
+                <span
+                  title="Strictly scoped to your company records. Never alters approvals automatically."
+                  className="hidden items-center gap-1 rounded-full bg-[#DDF7F2] px-2 py-0.5 text-[10px] font-medium text-[#078F85] md:inline-flex"
+                >
+                  <ShieldCheck className="h-3 w-3 shrink-0" />
+                  Read-only company scope
                 </span>
               </div>
 
-              <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+              <div className="flex w-full shrink-0 items-center gap-2 sm:w-auto">
                 <select
                   aria-label="Context entity type"
                   value={scopeType}
@@ -590,7 +597,7 @@ function AiAssistantWorkspace() {
                     setScopeType(e.target.value);
                     setScopeId('');
                   }}
-                  className="w-full rounded-lg border border-surface-border bg-white px-2.5 py-1.5 text-xs text-ink-primary sm:w-auto"
+                  className="min-w-0 flex-1 rounded-lg border border-surface-border bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-medium text-ink-primary sm:w-44 sm:flex-initial"
                 >
                   {CONTEXT_TYPES.map((ct) => (
                     <option key={ct.value || 'all'} value={ct.value}>
@@ -604,7 +611,7 @@ function AiAssistantWorkspace() {
                     aria-label="Target entity record"
                     value={scopeId}
                     onChange={(e) => setScopeId(e.target.value)}
-                    className="w-full rounded-lg border border-surface-border bg-white px-2.5 py-1.5 text-xs text-ink-primary sm:max-w-[210px]"
+                    className="min-w-0 flex-1 rounded-lg border border-surface-border bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-medium text-ink-primary sm:w-48 sm:flex-initial"
                   >
                     <option value="">Select {scopeType.toLowerCase()}...</option>
                     {currentScopeOptions.map((opt) => (
@@ -617,38 +624,30 @@ function AiAssistantWorkspace() {
               </div>
             </div>
 
-            {/* Governance Boundary Strip */}
-            <div className="flex items-center gap-2 border-b border-surface-border bg-[#DDF7F2]/30 px-3.5 py-2 text-[11px] text-[#082B4C] sm:px-5">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#08B6A5]" />
-              <span>
-                Strictly scoped to your company records. Distinguishes verified records, official sources, and general trade guidance — never alters approvals automatically.
-              </span>
-            </div>
-
             {/* Messages Thread */}
-            <div ref={messagesContainerRef} className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-5">
+            <div ref={messagesContainerRef} className="flex-1 space-y-5 overflow-y-auto px-4 py-5 sm:px-6">
               {messages.length === 0 ? (
-                <div className="mx-auto max-w-2xl space-y-6 py-6 text-center">
+                <div className="mx-auto max-w-2xl space-y-5 py-8 text-center">
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#082B4C] text-[#5CE8D5] shadow-sm">
                     <Sparkles className="h-6 w-6" />
                   </div>
                   <div className="space-y-1.5">
                     <h2 className="text-lg font-bold text-[#082B4C]">
-                      Ask ExportMate AI About Trade or Your Operations
+                      How can I help with your export operations?
                     </h2>
                     <p className="text-xs leading-relaxed text-ink-secondary">
-                      Ask general international trade questions (Incoterms, export docs, customs, IEC, payments) or query your active orders, shipments, documents, and validation checks.
+                      Ask trade questions (Incoterms, export docs, customs, HS classification) or inspect your live orders, shipments, quotations, and compliance status.
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-2 text-left sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2.5 text-left sm:grid-cols-2">
                     {SUGGESTED_QUESTIONS.map((sq) => (
                       <button
                         key={sq}
                         type="button"
                         disabled={sending || regenerating}
                         onClick={() => sendQuestion(sq)}
-                        className="flex items-center justify-between gap-2 rounded-xl border border-surface-border bg-surface-canvas px-3.5 py-2.5 text-xs font-medium text-ink-primary transition-all hover:border-[#08B6A5] hover:bg-[#DDF7F2]/35"
+                        className="flex items-center justify-between gap-2 rounded-xl border border-surface-border bg-white px-4 py-3 text-xs font-medium text-ink-primary shadow-sm transition-all hover:border-[#08B6A5] hover:bg-[#DDF7F2]/30"
                       >
                         <span>{sq}</span>
                         <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#08B6A5]" />
@@ -668,10 +667,10 @@ function AiAssistantWorkspace() {
                       className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
                     >
                       <div
-                        className={`min-w-0 max-w-[92%] overflow-x-auto break-words rounded-2xl px-4 py-3 text-xs sm:max-w-[84%] ${
+                        className={`min-w-0 overflow-x-auto break-words ${
                           isUser
-                            ? 'bg-[#082B4C] text-white'
-                            : 'border border-surface-border bg-surface-canvas text-ink-primary'
+                            ? 'max-w-[85%] rounded-2xl rounded-br-sm bg-[#082B4C] px-4 py-2.5 text-[13px] text-white shadow-sm sm:max-w-[75%]'
+                            : 'w-full max-w-4xl rounded-2xl border border-surface-border bg-white px-5 py-4 text-[13px] text-ink-primary shadow-sm'
                         }`}
                       >
                         {isUser ? (
@@ -762,24 +761,8 @@ function AiAssistantWorkspace() {
               )}
             </div>
 
-            {/* Quick Prompt Strip + Input Composer */}
-            <div className="border-t border-surface-border bg-white p-3 sm:p-4">
-              {messages.length > 0 && (
-                <div className="mb-2.5 flex gap-1.5 overflow-x-auto pb-1">
-                  {SUGGESTED_QUESTIONS.slice(0, 4).map((sq) => (
-                    <button
-                      key={sq}
-                      type="button"
-                      disabled={sending || regenerating}
-                      onClick={() => sendQuestion(sq)}
-                      className="shrink-0 rounded-full border border-surface-border bg-surface-canvas px-2.5 py-1 text-[11px] font-medium text-ink-primary hover:border-[#08B6A5] hover:bg-[#DDF7F2]/35"
-                    >
-                      {sq}
-                    </button>
-                  ))}
-                </div>
-              )}
-
+            {/* Clean Input Composer */}
+            <div className="border-t border-surface-border bg-white px-4 py-3 sm:px-5">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -792,8 +775,8 @@ function AiAssistantWorkspace() {
                   aria-label="Ask ExportMate Copilot"
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}
-                  placeholder="Ask ExportMate Copilot about export procedures, Incoterms, shipments, documents, HS codes, or compliance..."
-                  className="min-w-0 flex-1 rounded-xl border border-surface-border bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-secondary focus:bg-white"
+                  placeholder="Ask ExportMate Copilot about orders, shipments, HS codes, or compliance..."
+                  className="min-w-0 flex-1 rounded-xl border border-surface-border bg-[#F8FAFC] px-4 py-2.5 text-sm text-ink-primary placeholder:text-ink-secondary focus:border-[#08B6A5] focus:bg-white focus:outline-none"
                 />
                 {lastFailedAction && (
                   <button

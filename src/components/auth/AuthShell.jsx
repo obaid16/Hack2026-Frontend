@@ -110,6 +110,15 @@ export function AuthShell({
                   {footer}
                 </div>
               )}
+              <div className="mt-4 flex items-center justify-center gap-4 text-[11px] text-[#718096]">
+                <Link href="/privacy" className="hover:text-[#082B4C] hover:underline">
+                  Privacy Policy
+                </Link>
+                <span aria-hidden="true">·</span>
+                <Link href="/terms" className="hover:text-[#082B4C] hover:underline">
+                  Terms &amp; Conditions
+                </Link>
+              </div>
             </div>
 
             <p className="mt-5 flex items-center justify-center gap-1.5 text-xs text-[#718096] lg:hidden">

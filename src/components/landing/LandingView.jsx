@@ -269,6 +269,22 @@ export default function LandingView() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   return (
     <div id="home" className="min-h-screen bg-[#F5F8FA] text-[#172B43]">
       {/* 1. Sticky Navigation */}
@@ -328,9 +344,11 @@ export default function LandingView() {
             type="button"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open navigation menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="landing-mobile-drawer"
             className="rounded-lg border border-[#E5EDF2] bg-white p-2 text-[#082B4C] lg:hidden"
           >
-            <Menu className="h-5 w-5" />
+            <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
       </header>
@@ -347,6 +365,10 @@ export default function LandingView() {
               className="fixed inset-0 bg-[#061D35]/65 backdrop-blur-xs"
             />
             <motion.aside
+              id="landing-mobile-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Navigation menu"
               initial={prefersReduced ? false : { x: '100%' }}
               animate={{ x: 0 }}
               exit={prefersReduced ? undefined : { x: '100%' }}
@@ -814,18 +836,30 @@ export default function LandingView() {
             <p className="mt-3 text-xs leading-relaxed text-slate-400">
               Workspace administrators can configure team RBAC, company settings, and audit policies inside the portal after sign-in.
             </p>
-            <div className="mt-3 flex flex-wrap gap-3 text-xs">
+            <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
+              <Link
+                href="/privacy"
+                className="font-medium text-[#5CE8D5] hover:underline"
+              >
+                Full Privacy Policy
+              </Link>
+              <Link
+                href="/terms"
+                className="font-medium text-[#5CE8D5] hover:underline"
+              >
+                Full Terms &amp; Conditions
+              </Link>
               <button
                 type="button"
                 onClick={() => setLegalModal('privacy')}
-                className="font-medium text-[#5CE8D5] hover:underline"
+                className="text-slate-300 hover:text-white hover:underline"
               >
                 Privacy Policy
               </button>
               <button
                 type="button"
                 onClick={() => setLegalModal('terms')}
-                className="font-medium text-[#5CE8D5] hover:underline"
+                className="text-slate-300 hover:text-white hover:underline"
               >
                 Terms &amp; Conditions
               </button>
@@ -852,6 +886,11 @@ export default function LandingView() {
             <p>
               Uploaded trade files are stored privately and never exposed as unauthenticated public URLs. AI processing operates only on authorized company documents and preserves extracted evidence separately from approved records.
             </p>
+            <p className="pt-1">
+              <Link href="/privacy" onClick={() => setLegalModal(null)} className="font-semibold text-[#078F85] hover:underline">
+                Read the full Privacy Policy document →
+              </Link>
+            </p>
           </div>
         ) : (
           <div className="space-y-3 text-xs leading-relaxed text-[#718096]">
@@ -860,6 +899,11 @@ export default function LandingView() {
             </p>
             <p>
               Generated documents (including Certificate of Origin Drafts) and AI-suggested HS codes, market data, or compliance alerts do not constitute official government certification or legal customs rulings and require authorized human review prior to submission.
+            </p>
+            <p className="pt-1">
+              <Link href="/terms" onClick={() => setLegalModal(null)} className="font-semibold text-[#078F85] hover:underline">
+                Read the full Terms &amp; Conditions document →
+              </Link>
             </p>
           </div>
         )}

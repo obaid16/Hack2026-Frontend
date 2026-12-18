@@ -133,6 +133,21 @@ describe('Phase 10 Stage 3 Task 2 - Unified AI Response Renderer', () => {
       />
     );
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
+
+    rerender(
+      <AiResponseRenderer
+        response={{
+          answer: 'Live Gemini answer',
+          provider: 'gemini',
+          model: 'gemini-2.5-flash',
+          usage: { totalTokens: 1313 },
+          fallbackUsed: false,
+        }}
+      />
+    );
+    expect(screen.getByText(/Gemini AI \(gemini-2\.5-flash\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/1313 tokens/i)).toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
   it('renders missing-data warnings, verified facts, and recommendations in distinct sections without fabricating optional metadata', () => {

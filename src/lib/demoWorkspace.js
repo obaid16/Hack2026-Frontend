@@ -2,6 +2,35 @@
 
 import { apiClient } from '@/lib/apiClient';
 
+function createSampleInvoiceBlob(text = 'ExportMate Sample Commercial Invoice MEV-CI-2026-001 USD 13500 FOB') {
+  const safe = String(text).replace(/[()\\]/g, ' ');
+  const stream = `BT /F1 12 Tf 48 740 Td (${safe}) Tj ET`;
+  const pdf = `%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+5 0 obj << /Length ${stream.length} >>
+stream
+${stream}
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000010 00000 n 
+0000000060 00000 n 
+0000000117 00000 n 
+0000000246 00000 n 
+0000000314 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+${365 + stream.length}
+%%EOF
+`;
+  return new Blob([pdf], { type: 'application/pdf' });
+}
+
 /**
  * Populates realistic starter export data into the currently authenticated user's
  * own workspace via standard BFF endpoints so every record remains strictly tenant-isolated.
@@ -229,6 +258,7 @@ export async function populateSampleWorkspace({ activeCompanyId, switchCompany, 
     'DELIVERED',
   ];
 
+  let latestOrder = null;
   let latestShipment = null;
   for (const cfg of orderConfigs) {
     const ord = (
@@ -251,6 +281,7 @@ export async function populateSampleWorkspace({ activeCompanyId, switchCompany, 
       })
     )?.data?.order;
 
+    latestOrder = ord;
     await post(`/orders/${ord._id}/confirm`, { note: 'Confirmed export order' });
 
     const shp = (
@@ -286,21 +317,130 @@ export async function populateSampleWorkspace({ activeCompanyId, switchCompany, 
     latestShipment = shp;
   }
 
-  // 6. Validation Run & Reminders
+  // 6. Shipment Milestone, Document Vault PDF, Validation Run, Intelligence & Reminders
   if (latestShipment) {
-    await post('/validations/runs', {
-      validationProfile: 'PRE_SHIPMENT_REVIEW',
-      sourceEntityType: 'SHIPMENT',
-      sourceEntityId: latestShipment._id,
-      executeSynchronously: true,
-    });
-    await post('/reminders', {
-      reminderType: 'MISSING_DOCUMENT',
-      title: 'Review Export Documentation Checklist before Dispatch',
-      dueAt: new Date(Date.now() + 3 * 86400 * 1000).toISOString(),
-      relatedEntityType: 'Shipment',
-      relatedEntityId: latestShipment._id,
-    });
+    try {
+      await post(`/shipments/${latestShipment._id}/milestones`, {
+        milestoneType: 'ORDER_CONFIRMED',
+        status: 'COMPLETED',
+        actualDate: new Date().toISOString(),
+        notes: 'Sample confirmed order milestone for export tracking',
+      });
+    } catch {
+      // Optional milestone seed should not block workspace setup
+    }
+
+    if (latestOrder && typeof Blob !== 'undefined' && typeof FormData !== 'undefined') {
+      try {
+        const sampleFileName = 'Sample-Commercial-Invoice-MEV.pdf';
+        const sampleBlob = createSampleInvoiceBlob();
+        const intentRes = await post('/documents/upload-intent', {
+          originalFileName: sampleFileName,
+          mimeType: 'application/pdf',
+          fileSize: sampleBlob.size,
+          category: 'COMMERCIAL_INVOICE',
+          entityType: 'ORDER',
+          entityId: latestOrder._id,
+          documentTitle: 'Sample Commercial Invoice (MEV)',
+          allowDuplicate: true,
+        });
+        const uploadedDoc = intentRes?.data?.document;
+        const uploadMeta = intentRes?.data?.upload;
+        if (uploadedDoc?._id) {
+          if (uploadMeta?.uploadMode === 'presigned' && uploadMeta?.signedUrl) {
+            await fetch(uploadMeta.signedUrl, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/pdf' },
+              body: sampleBlob,
+            });
+          } else {
+            const formData = new FormData();
+            formData.append('file', sampleBlob, sampleFileName);
+            await apiClient.put(`/documents/${uploadedDoc._id}/upload-content`, formData, {
+              headers: { ...headers, 'Content-Type': 'multipart/form-data' },
+            });
+          }
+          await post(`/documents/${uploadedDoc._id}/complete-upload`, {
+            versionNumber: uploadedDoc.versionNumber || 1,
+          });
+        }
+      } catch {
+        // Optional sample PDF upload should not block workspace setup
+      }
+    }
+
+    try {
+      await post('/validations/runs', {
+        validationProfile: 'PRE_SHIPMENT_REVIEW',
+        sourceEntityType: 'SHIPMENT',
+        sourceEntityId: latestShipment._id,
+        executeSynchronously: true,
+      });
+    } catch {
+      // Optional validation run
+    }
+
+    try {
+      await post('/reminders', {
+        reminderType: 'MISSING_DOCUMENT',
+        title: 'Review Export Documentation Checklist before Dispatch',
+        dueAt: new Date(Date.now() + 3 * 86400 * 1000).toISOString(),
+        relatedEntityType: 'Shipment',
+        relatedEntityId: latestShipment._id,
+      });
+    } catch {
+      // Optional reminder
+    }
+
+    try {
+      await post('/intelligence/cost-estimates', {
+        quantity: 3000,
+        incoterm: 'FOB',
+        costCurrency: 'USD',
+        sellingCurrency: 'USD',
+        sellingPriceTotal: 13500,
+        exportCosts: {
+          productCost: 9200,
+          freightCharges: 850,
+          insuranceCharges: 140,
+        },
+      });
+    } catch {
+      // Optional cost estimate
+    }
+
+    try {
+      await post('/intelligence/market-research', {
+        hsCode: '520811',
+        originCountry: 'India',
+        destinationCountries: ['Germany', 'United Arab Emirates', 'Japan'],
+      });
+    } catch {
+      // Optional market intelligence report
+    }
+
+    try {
+      await post('/intelligence/compliance/check', {
+        originCountry: 'India',
+        destinationCountry: 'Germany',
+        hsCode: '520811',
+        incoterm: 'FOB',
+        shipmentValue: 13500,
+        currency: 'USD',
+        quantity: 3000,
+      });
+    } catch {
+      // Optional compliance check
+    }
+
+    try {
+      await post('/intelligence/risk-assessments', {
+        sourceEntityType: 'SHIPMENT',
+        sourceEntityId: latestShipment._id,
+      });
+    } catch {
+      // Optional risk assessment
+    }
   }
 
   return companyId;

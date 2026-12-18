@@ -17,6 +17,8 @@ import {
 import { LoadingSpinner } from '@/components/ui/States';
 import { formatDate, safeExternalUrl } from '@/lib/format';
 
+const LIVE_LLM_PROVIDERS = new Set(['openai', 'gemini']);
+
 /**
  * Safely renders inline Markdown tokens (**bold**, `code`, and [label](url) links).
  * Never injects raw HTML; external URLs are sanitized via safeExternalUrl().
@@ -328,7 +330,7 @@ export function normalizeAiResponse(response) {
 
   const isFallback =
     Boolean(response.fallbackUsed) ||
-    Boolean(provider && provider !== 'openai');
+    Boolean(provider && !LIVE_LLM_PROVIDERS.has(provider));
 
   const missingWarnings = dedupeStrings([
     ...(Array.isArray(response.missingDataWarnings) ? response.missingDataWarnings : []),
@@ -480,10 +482,10 @@ export function AiResponseRenderer({
     );
   }
 
-  const isOpenAi = normalized.provider === 'openai';
+  const isLiveLlm = LIVE_LLM_PROVIDERS.has(normalized.provider);
   const showFallback =
     showFallbackNotice &&
-    (normalized.explicitFallbackUsed || (Boolean(normalized.provider) && !isOpenAi));
+    (normalized.explicitFallbackUsed || (Boolean(normalized.provider) && !isLiveLlm));
 
   return (
     <div
@@ -539,9 +541,11 @@ export function AiResponseRenderer({
             {normalized.provider && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-surface-border bg-white px-2 py-0.5 text-[10px] font-semibold text-ink-secondary">
                 <span>
-                  {isOpenAi
-                    ? `OpenAI LLM${normalized.model ? ` (${normalized.model})` : ''}`
-                    : `Grounded Synthesis (${normalized.provider})`}
+                  {normalized.provider === 'gemini'
+                    ? `Gemini AI${normalized.model ? ` (${normalized.model})` : ''}`
+                    : normalized.provider === 'openai'
+                      ? `OpenAI LLM${normalized.model ? ` (${normalized.model})` : ''}`
+                      : `Grounded Synthesis (${normalized.provider})`}
                 </span>
                 {normalized.totalTokens !== null && (
                   <span className="border-l border-surface-border pl-1.5 text-[#078F85]">
@@ -566,63 +570,20 @@ export function AiResponseRenderer({
             {normalized.provider === 'UNAVAILABLE' || normalized.provider === 'AI_SERVICE_UNAVAILABLE'
               ? 'Python AI microservice was unreachable; showing verified database fallback summary.'
               : normalized.provider === 'grounded_context_synthesis_fallback'
-                ? `OpenAI request encountered an issue (${normalized.fallbackReason || 'fallback'}); safely fell back to verified database-grounded synthesis.`
+                ? `${
+                    /gemini/i.test(normalized.fallbackReason) ? 'Gemini' : 'OpenAI'
+                  } request encountered an issue (${normalized.fallbackReason || 'fallback'}); safely fell back to verified database-grounded synthesis.`
                 : normalized.fallbackReason
                   ? `Deterministic fallback active (${normalized.fallbackReason}).`
-                  : 'OpenAI LLM is not configured or unavailable; showing grounded deterministic synthesis from authorized records.'}
+                  : 'Live LLM provider is not configured or unavailable; showing grounded deterministic synthesis from authorized records.'}
           </span>
         </div>
       )}
 
       {bodyContent && <AiMarkdownContent content={bodyContent} />}
 
-      {normalized.generalExplanation && (
-        <div className="rounded-xl border border-surface-border bg-white p-2.5 text-[11px]">
-          <p className="mb-1 flex items-center gap-1 font-semibold text-[#082B4C]">
-            <BookOpen className="h-3.5 w-3.5 shrink-0 text-[#08B6A5]" />
-            General Export Explanation
-          </p>
-          <AiMarkdownContent content={normalized.generalExplanation} className="text-ink-secondary" />
-        </div>
-      )}
-
-      {showVerifiedFacts && normalized.verifiedFacts.length > 0 && (
-        <div className="rounded-xl border border-[#8CE2D6]/70 bg-white p-2.5 text-[11px]">
-          <p className="mb-1 flex items-center gap-1 font-semibold text-[#082B4C]">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#078F85]" />
-            Verified Company Records ({normalized.verifiedFacts.length})
-          </p>
-          <ul className="space-y-0.5 text-ink-secondary">
-            {normalized.verifiedFacts.slice(0, compact ? 4 : 8).map((vf, vi) => (
-              <li key={vi} className="break-words">
-                {typeof vf === 'string' ? (
-                  vf
-                ) : (
-                  <>
-                    {vf.sourceLabel && <strong className="text-[#082B4C]">{vf.sourceLabel}: </strong>}
-                    {vf.summary}
-                  </>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {normalized.estimatedCalculations.length > 0 && (
-        <div className="rounded-xl border border-surface-border bg-white p-2.5 text-[11px]">
-          <p className="font-semibold text-[#082B4C]">Deterministic Cost Estimates</p>
-          {normalized.estimatedCalculations.map((est, ei) => (
-            <p key={ei} className="mt-0.5 break-words text-ink-secondary">
-              {est.estimateNumber && <strong>{est.estimateNumber}: </strong>}
-              {est.summary}
-            </p>
-          ))}
-        </div>
-      )}
-
       {showMissingWarnings && normalized.missingWarnings.length > 0 && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50/75 p-2.5 text-[11px] text-amber-900">
+        <div className="rounded-xl border border-amber-200 bg-amber-50/75 px-3 py-2 text-[11px] text-amber-900">
           <p className="mb-1 flex items-center gap-1 font-semibold">
             <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-600" />
             {missingTitle}
@@ -638,13 +599,13 @@ export function AiResponseRenderer({
       )}
 
       {showRecommendations && normalized.recommendations.length > 0 && (
-        <div className="rounded-xl border border-surface-border bg-white p-2.5 text-[11px]">
-          <p className="mb-1.5 flex items-center gap-1 font-semibold text-[#082B4C]">
+        <div className="flex flex-wrap items-center gap-2 border-t border-surface-border/70 pt-2.5 text-[11px]">
+          <span className="inline-flex items-center gap-1 font-semibold text-[#082B4C]">
             <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#08B6A5]" />
-            {recommendationsTitle}
-          </p>
+            {recommendationsTitle}:
+          </span>
           {normalized.recommendations.every((item) => item && typeof item === 'object' && item.href) ? (
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {normalized.recommendations.map((act, idx) => {
                 const safeExt = safeExternalUrl(act.href);
                 if (isSafeInternalHref(act.href)) {
@@ -681,7 +642,7 @@ export function AiResponseRenderer({
               })}
             </div>
           ) : (
-            <ul className="list-disc space-y-1 pl-4 text-ink-primary">
+            <ul className="w-full list-disc space-y-1 pl-4 text-ink-primary">
               {normalized.recommendations.map((act, idx) => (
                 <li key={idx} className="break-words">
                   {typeof act === 'string' ? act : act?.label || JSON.stringify(act)}
@@ -692,42 +653,104 @@ export function AiResponseRenderer({
         </div>
       )}
 
-      {showCitations && normalized.citations.length > 0 && (
-        <div className="space-y-1 pt-0.5">
-          <p className="text-[10px] font-semibold uppercase tracking-wide text-ink-secondary">
-            {citationsTitle}
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {normalized.citations.slice(0, compact ? 6 : 12).map((c, ci) =>
-              c.url ? (
-                <a
-                  key={ci}
-                  href={c.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-surface-border bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#078F85] transition-colors hover:border-[#08B6A5] hover:underline"
-                >
-                  <FileCheck2 className="h-3 w-3 shrink-0 text-[#08B6A5]" />
-                  <span>{c.label}</span>
-                  {c.verifiedDate && (
-                    <span className="text-ink-secondary">({formatDate(c.verifiedDate)})</span>
-                  )}
-                  <ExternalLink className="h-2.5 w-2.5 shrink-0" />
-                </a>
-              ) : (
-                <span
-                  key={ci}
-                  className="inline-flex items-center gap-1 rounded-full border border-surface-border bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#082B4C]"
-                >
-                  <FileCheck2 className="h-3 w-3 shrink-0 text-[#08B6A5]" />
-                  <span>{c.label}</span>
-                  {c.verifiedDate && (
-                    <span className="text-ink-secondary">({formatDate(c.verifiedDate)})</span>
-                  )}
+      {(normalized.generalExplanation || (showVerifiedFacts && normalized.verifiedFacts.length > 0) || normalized.estimatedCalculations.length > 0 || (showCitations && normalized.citations.length > 0)) && (
+        <div className="space-y-2 border-t border-surface-border/70 pt-2.5">
+          {normalized.generalExplanation && (
+            <details open={!compact} className="group rounded-lg bg-[#F8FAFC] px-3 py-2 text-[11px]">
+              <summary className="flex cursor-pointer list-none items-center gap-1.5 font-semibold text-[#082B4C]">
+                <BookOpen className="h-3.5 w-3.5 shrink-0 text-[#08B6A5]" />
+                <span>General Export Explanation</span>
+                <span className="ml-auto text-[10px] font-normal text-ink-secondary group-open:hidden">
+                  Show details
                 </span>
-              )
-            )}
-          </div>
+              </summary>
+              <div className="mt-1.5">
+                <AiMarkdownContent content={normalized.generalExplanation} className="text-ink-secondary" />
+              </div>
+            </details>
+          )}
+
+          {showVerifiedFacts && normalized.verifiedFacts.length > 0 && (
+            <details open={!compact} className="group rounded-lg bg-[#F8FAFC] px-3 py-2 text-[11px]">
+              <summary className="flex cursor-pointer list-none items-center gap-1.5 font-semibold text-[#082B4C]">
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#078F85]" />
+                <span>Verified Company Records ({normalized.verifiedFacts.length})</span>
+                <span className="ml-auto text-[10px] font-normal text-ink-secondary group-open:hidden">
+                  Show details
+                </span>
+              </summary>
+              <ul className="mt-1.5 space-y-1 text-ink-secondary">
+                {normalized.verifiedFacts.slice(0, compact ? 5 : 8).map((vf, vi) => (
+                  <li key={vi} className="break-words">
+                    {typeof vf === 'string' ? (
+                      vf
+                    ) : (
+                      <>
+                        {vf.sourceLabel && <strong className="text-[#082B4C]">{vf.sourceLabel}: </strong>}
+                        {vf.summary}
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+
+          {normalized.estimatedCalculations.length > 0 && (
+            <details open={!compact} className="group rounded-lg bg-[#F8FAFC] px-3 py-2 text-[11px]">
+              <summary className="flex cursor-pointer list-none items-center gap-1.5 font-semibold text-[#082B4C]">
+                <span>Deterministic Cost Estimates ({normalized.estimatedCalculations.length})</span>
+                <span className="ml-auto text-[10px] font-normal text-ink-secondary group-open:hidden">
+                  Show details
+                </span>
+              </summary>
+              <div className="mt-1.5 space-y-1">
+                {normalized.estimatedCalculations.map((est, ei) => (
+                  <p key={ei} className="break-words text-ink-secondary">
+                    {est.estimateNumber && <strong className="text-[#082B4C]">{est.estimateNumber}: </strong>}
+                    {est.summary}
+                  </p>
+                ))}
+              </div>
+            </details>
+          )}
+
+          {showCitations && normalized.citations.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+              <span className="text-[10px] font-semibold uppercase tracking-wide text-ink-secondary">
+                {citationsTitle}:
+              </span>
+              {normalized.citations.slice(0, compact ? 6 : 12).map((c, ci) =>
+                c.url ? (
+                  <a
+                    key={ci}
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full border border-surface-border bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#078F85] transition-colors hover:border-[#08B6A5] hover:underline"
+                  >
+                    <FileCheck2 className="h-3 w-3 shrink-0 text-[#08B6A5]" />
+                    <span>{c.label}</span>
+                    {c.verifiedDate && (
+                      <span className="text-ink-secondary">({formatDate(c.verifiedDate)})</span>
+                    )}
+                    <ExternalLink className="h-2.5 w-2.5 shrink-0" />
+                  </a>
+                ) : (
+                  <span
+                    key={ci}
+                    className="inline-flex items-center gap-1 rounded-full border border-surface-border bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#082B4C]"
+                  >
+                    <FileCheck2 className="h-3 w-3 shrink-0 text-[#08B6A5]" />
+                    <span>{c.label}</span>
+                    {c.verifiedDate && (
+                      <span className="text-ink-secondary">({formatDate(c.verifiedDate)})</span>
+                    )}
+                  </span>
+                )
+              )}
+            </div>
+          )}
         </div>
       )}
 

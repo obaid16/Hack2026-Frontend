@@ -17,7 +17,7 @@ export function RevealSection({ children, className = '', delay = 0 }) {
     <motion.div
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1], delay }}
       className={className}
     >
@@ -26,7 +26,7 @@ export function RevealSection({ children, className = '', delay = 0 }) {
   );
 }
 
-export function StaggerGrid({ children, className = '' }) {
+export function StaggerGrid({ children, className = '', inView = false }) {
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
@@ -36,8 +36,9 @@ export function StaggerGrid({ children, className = '' }) {
   return (
     <motion.div
       initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.08 }}
+      {...(inView
+        ? { whileInView: 'show', viewport: { once: true, amount: 'some' } }
+        : { animate: 'show' })}
       variants={{
         hidden: {},
         show: {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import {
   Building2,
   KeyRound,
@@ -19,7 +19,7 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 import { COMPANY_ROLES, PERMISSIONS, ROLE_LABELS } from '@/constants/permissions';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
-import { handleTabListKeyDown } from '@/hooks/useQueryTab';
+import { handleTabListKeyDown, useQueryTab } from '@/hooks/useQueryTab';
 import { apiClient } from '@/lib/apiClient';
 import { formatDate } from '@/lib/format';
 
@@ -50,7 +50,7 @@ const EMPTY_CREATE_COMPANY_FORM = {
   defaultIncoterm: 'FOB',
 };
 
-export default function CompanyManagementPage() {
+function CompanyManagementContent() {
   const toast = useToast();
   const {
     user,
@@ -64,16 +64,7 @@ export default function CompanyManagementPage() {
     logoutAll,
   } = useAuth();
 
-  const [tab, setTab] = useState('profile');
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const qTab = new URLSearchParams(window.location.search).get('tab');
-      if (qTab && ['profile', 'members', 'permissions', 'security'].includes(qTab)) {
-        setTab(qTab);
-      }
-    }
-  }, []);
+  const [tab, setTab] = useQueryTab(['profile', 'members', 'permissions', 'security'], 'profile');
   const [form, setForm] = useState(EMPTY_COMPANY_FORM);
   const [profileErrors, setProfileErrors] = useState({});
   const [savingProfile, setSavingProfile] = useState(false);
@@ -1161,5 +1152,13 @@ export default function CompanyManagementPage() {
         loading={loggingOutAll}
       />
     </AppShell>
+  );
+}
+
+export default function CompanyManagementPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading company governance...</div>}>
+      <CompanyManagementContent />
+    </Suspense>
   );
 }
