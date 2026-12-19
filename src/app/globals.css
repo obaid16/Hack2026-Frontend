@@ -52,6 +52,19 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Leaflet map fixes: match ocean bg, isolate z-index, eliminate Chromium fractional-DPR tile seams */
+.leaflet-container {
+  background-color: #d8e8f3;
+  font-family: inherit;
+}
+
+.leaflet-container .leaflet-tile-pane img.leaflet-tile {
+  max-width: none !important;
+  max-height: none !important;
+  width: 257px !important;
+  height: 257px !important;
+}
+
 /* Custom sleek scrollbars */
 ::-webkit-scrollbar {
   width: 6px;

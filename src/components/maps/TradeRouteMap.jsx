@@ -66,6 +66,7 @@ export default function TradeRouteMap({ markers = [], routes = [], heightClass =
       mapRef.current = L.map(containerRef.current, {
         center: [24, 25],
         zoom: 2,
+        minZoom: 2,
         scrollWheelZoom: false,
       });
 
@@ -116,6 +117,16 @@ export default function TradeRouteMap({ markers = [], routes = [], heightClass =
   }, [markers, routes]);
 
   useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(() => {
+      mapRef.current?.invalidateSize?.();
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     return () => {
       if (mapRef.current) {
         mapRef.current.remove();
@@ -124,5 +135,10 @@ export default function TradeRouteMap({ markers = [], routes = [], heightClass =
     };
   }, []);
 
-  return <div ref={containerRef} className={`w-full overflow-hidden rounded-xl border border-slate-200 ${heightClass}`} />;
+  return (
+    <div
+      ref={containerRef}
+      className={`relative z-0 isolate w-full overflow-hidden rounded-xl border border-slate-200 bg-[#d8e8f3] ${heightClass}`}
+    />
+  );
 }

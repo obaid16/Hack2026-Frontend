@@ -635,7 +635,7 @@ export function AppShell({ title, subtitle, actions = null, breadcrumbs = null, 
         className="flex min-w-0 flex-1 flex-col"
       >
         {/* Top Utility Navigation Bar */}
-        <header className="sticky top-0 z-30 border-b border-surface-border bg-white/95 backdrop-blur">
+        <header className="sticky top-0 z-40 border-b border-surface-border bg-white/95 backdrop-blur">
           <div className="flex h-16 items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
             {/* Left: Mobile Drawer Button + Global Search */}
             <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
@@ -948,33 +948,34 @@ export function AppShell({ title, subtitle, actions = null, breadcrumbs = null, 
             </div>
           )}
 
-          {/* Page Header Bar with Breadcrumbs */}
-          {(title || subtitle || actions) && (
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-surface-border bg-white px-4 py-3.5 sm:px-6 lg:px-8">
-              <div className="min-w-0">
-                {computedBreadcrumbs.length > 0 && (
-                  <nav aria-label="Breadcrumb" className="mb-1 flex items-center gap-1.5 text-[11px] font-medium text-ink-secondary">
-                    {computedBreadcrumbs.map((crumb, idx) => (
-                      <span key={crumb.label} className="inline-flex items-center gap-1.5">
-                        {idx > 0 && <ChevronRight className="h-3 w-3 text-slate-400" />}
-                        {crumb.href ? (
-                          <Link href={crumb.href} className="hover:text-[#08B6A5]">
-                            {crumb.label}
-                          </Link>
-                        ) : (
-                          <span className="font-semibold text-[#082B4C]">{crumb.label}</span>
-                        )}
-                      </span>
-                    ))}
-                  </nav>
-                )}
-                {title && <h1 className="truncate text-lg font-bold tracking-tight text-ink-primary">{title}</h1>}
-                {subtitle && <p className="truncate text-xs text-ink-secondary">{subtitle}</p>}
-              </div>
-              {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
-            </div>
-          )}
         </header>
+
+        {/* Page Header Bar with Breadcrumbs */}
+        {(title || subtitle || actions) && (
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-surface-border bg-white px-4 py-3.5 sm:px-6 lg:px-8">
+            <div className="min-w-0">
+              {computedBreadcrumbs.length > 0 && (
+                <nav aria-label="Breadcrumb" className="mb-1 flex items-center gap-1.5 text-[11px] font-medium text-ink-secondary">
+                  {computedBreadcrumbs.map((crumb, idx) => (
+                    <span key={crumb.label} className="inline-flex items-center gap-1.5">
+                      {idx > 0 && <ChevronRight className="h-3 w-3 text-slate-400" />}
+                      {crumb.href ? (
+                        <Link href={crumb.href} className="hover:text-[#08B6A5]">
+                          {crumb.label}
+                        </Link>
+                      ) : (
+                        <span className="font-semibold text-[#082B4C]">{crumb.label}</span>
+                      )}
+                    </span>
+                  ))}
+                </nav>
+              )}
+              {title && <h1 className="truncate text-lg font-bold tracking-tight text-ink-primary">{title}</h1>}
+              {subtitle && <p className="truncate text-xs text-ink-secondary">{subtitle}</p>}
+            </div>
+            {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+          </div>
+        )}
 
         {!activeCompanyId && pathname !== '/company' && pathname !== '/dashboard' && (
           <div className="mx-4 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#8CE2D6] bg-[#DDF7F2]/40 px-4 py-3 text-xs text-[#082B4C] sm:mx-6 lg:mx-8">

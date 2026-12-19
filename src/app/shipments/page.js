@@ -361,7 +361,7 @@ export default function ShipmentsPage() {
             {row.shipmentNumber || row._id}
           </p>
           <p className="text-[11px] text-slate-500">
-            {row.transportMode || 'SEA'} · {row.carrierName || 'No carrier'}
+            {row.carrierName ? `${row.transportMode || 'SEA'} · ${row.carrierName}` : (row.transportMode || 'SEA')}
           </p>
         </div>
       ),
