@@ -5,7 +5,7 @@ export const ACCESS_COOKIE = 'em_access';
 export const REFRESH_COOKIE = 'em_refresh';
 export const COMPANY_COOKIE = 'em_company_id';
 export const REMEMBER_COOKIE = 'em_remember';
-export const DEFAULT_BACKEND_TIMEOUT_MS = Number(process.env.BACKEND_TIMEOUT_MS || 20000);
+export const DEFAULT_BACKEND_TIMEOUT_MS = Number(process.env.BACKEND_TIMEOUT_MS || 28000);
 
 /**
  * Coordinates BFF proxy upstream timeout with Backend and AI service budgets
@@ -222,15 +222,39 @@ export async function backendJsonRequest(path, { method = 'GET', accessToken, co
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
   if (companyId) headers['x-company-id'] = String(companyId);
 
-  const res = await fetch(`${getBackendBaseUrl()}${path.startsWith('/') ? path : `/${path}`}`, {
-    method,
+  const upperMethod = String(method || 'GET').toUpperCase();
+  const canRetry = upperMethod === 'GET' || upperMethod === 'HEAD';
+  const url = `${getBackendBaseUrl()}${path.startsWith('/') ? path : `/${path}`}`;
+  const reqInit = {
+    method: upperMethod,
     headers,
     ...(body !== undefined ? { body: typeof body === 'string' ? body : JSON.stringify(body) } : {}),
     cache: 'no-store',
-    signal: createBackendTimeoutSignal(timeoutMs),
-  });
-  const payload = await parseJsonSafe(res);
-  return { res, payload };
+  };
+
+  for (let attempt = 0; attempt < (canRetry ? 2 : 1); attempt += 1) {
+    try {
+      const res = await fetch(url, {
+        ...reqInit,
+        signal: createBackendTimeoutSignal(timeoutMs),
+      });
+      const payload = await parseJsonSafe(res);
+      const isHtmlGatewayError =
+        (res.status === 502 || res.status === 503 || res.status === 504) &&
+        typeof payload?.raw === 'string';
+      if (canRetry && attempt === 0 && isHtmlGatewayError) {
+        await new Promise((r) => setTimeout(r, 700));
+        continue;
+      }
+      return { res, payload };
+    } catch (err) {
+      if (canRetry && attempt === 0 && !isBackendTimeoutError(err)) {
+        await new Promise((r) => setTimeout(r, 700));
+        continue;
+      }
+      throw err;
+    }
+  }
 }
 
 export function errorJsonResponse(status, message, code = 'FRONTEND_BFF_ERROR', details) {

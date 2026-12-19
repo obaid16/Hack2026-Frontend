@@ -85,7 +85,26 @@ async function handleProxy(request, context) {
       }
     }
 
-    let backendRes = await forwardRequest(accessToken);
+    const canRetryIdempotent = method === 'GET' || method === 'HEAD';
+    let backendRes;
+    try {
+      backendRes = await forwardRequest(accessToken);
+      if (
+        canRetryIdempotent &&
+        (backendRes.status === 502 || backendRes.status === 503) &&
+        !(backendRes.headers.get('content-type') || '').includes('application/json')
+      ) {
+        await new Promise((r) => setTimeout(r, 800));
+        backendRes = await forwardRequest(accessToken);
+      }
+    } catch (firstErr) {
+      if (canRetryIdempotent && !isBackendTimeoutError(firstErr)) {
+        await new Promise((r) => setTimeout(r, 800));
+        backendRes = await forwardRequest(accessToken);
+      } else {
+        throw firstErr;
+      }
+    }
 
     if (
       backendRes.status === 401 &&
@@ -99,6 +118,18 @@ async function handleProxy(request, context) {
         refreshToken = refreshedTokens.refreshToken;
         backendRes = await forwardRequest(accessToken);
       }
+    }
+
+    const upstreamContentType = (backendRes.headers.get('content-type') || '').toLowerCase();
+    if (
+      (backendRes.status === 502 || backendRes.status === 503) &&
+      !upstreamContentType.includes('application/json')
+    ) {
+      return errorJsonResponse(
+        502,
+        'Backend service is waking up or temporarily unavailable. Please retry in a few seconds.',
+        'BAD_GATEWAY'
+      );
     }
 
     const responseBuffer = await backendRes.arrayBuffer();
