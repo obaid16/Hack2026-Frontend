@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import AccountPage from '@/app/account/page';
+import LoginClient from '@/components/auth/LoginClient';
 import LandingView from '@/components/landing/LandingView';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { LanguageSwitcher } from '@/components/language/LanguageSwitcher';
@@ -154,6 +155,40 @@ describe('Complete Global Multilingual (20 Languages), RTL, Formatting & Account
     chooseLanguage(/العربية/);
     expect(document.documentElement.dir).toBe('rtl');
     expect(screen.getByRole('heading', { name: /كامل أعمال التصدير/i })).toBeInTheDocument();
+  });
+
+  it('translates the entire LoginClient form and AuthShell when switching language', () => {
+    render(
+      <LanguageProvider>
+        <LoginClient />
+      </LanguageProvider>
+    );
+
+    expect(screen.getByLabelText(/Email Address/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^Password$/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Sign In/i })).toBeInTheDocument();
+
+    chooseLanguage(/हिन्दी/);
+    expect(screen.getByRole('heading', { name: /वापसी पर स्वागत है/i })).toBeInTheDocument();
+    expect(screen.getByLabelText(/ईमेल पता/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^पासवर्ड$/i)).toBeInTheDocument();
+    expect(screen.getByText(/मुझे याद रखें/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /पासवर्ड भूल गए\?/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /साइन इन/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /खाता बनाएँ/i })).toBeInTheDocument();
+    expect(screen.getByText(/AI-संचालित निर्यात संचालन प्लेटफ़ॉर्म/i)).toBeInTheDocument();
+
+    chooseLanguage(/Español/);
+    expect(screen.getByLabelText(/Correo Electrónico/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^Contraseña$/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Iniciar Sesión/i })).toBeInTheDocument();
+    expect(screen.getByText(/Recordarme/i)).toBeInTheDocument();
+
+    chooseLanguage(/العربية/);
+    expect(document.documentElement.dir).toBe('rtl');
+    expect(screen.getByLabelText(/البريد الإلكتروني/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^كلمة المرور$/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /تسجيل الدخول/i })).toBeInTheDocument();
   });
 
   it('formats currency, percent, and date with locale awareness without changing stored currency codes', () => {

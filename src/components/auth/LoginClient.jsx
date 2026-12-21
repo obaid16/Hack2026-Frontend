@@ -48,17 +48,17 @@ function LoginForm({ demoEnabled = false }) {
     e.preventDefault();
     setError('');
     if (!email.trim() || !password) {
-      setError('Email and password are required.');
+      setError(t('auth.emailPasswordRequired'));
       return;
     }
 
     setSubmitting(true);
     try {
       const data = await login({ email: email.trim(), password, rememberMe });
-      toast.success('Signed in to ExportMate AI');
+      toast.success(t('auth.signedInSuccess'));
       router.replace(resolveDestination(data?.user));
     } catch (err) {
-      setError(err.message || 'Invalid credentials');
+      setError(err.message || t('common.error'));
     } finally {
       setSubmitting(false);
     }
@@ -85,9 +85,9 @@ function LoginForm({ demoEnabled = false }) {
       subtitle={t('auth.signInSubtitle')}
       footer={
         <span>
-          Don&apos;t have an account?{' '}
+          {t('auth.noAccount')}{' '}
           <Link href="/register" className="font-semibold text-[#08B6A5] hover:text-[#078F85]">
-            Create Account
+            {t('auth.createAccount')}
           </Link>
         </span>
       }
@@ -96,14 +96,14 @@ function LoginForm({ demoEnabled = false }) {
         {authenticated && (
           <div className="rounded-xl border border-[#8CE2D6] bg-[#DDF7F2]/55 p-3 text-xs text-[#082B4C]">
             <p className="font-semibold">
-              Signed in as {user?.email || 'your account'}.
+              {t('auth.signedInAs')} {user?.email || 'your account'}.
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
               <Link
                 href={user?.platformRole === 'PLATFORM_SUPER_ADMIN' ? '/super-admin/dashboard' : '/dashboard'}
                 className="rounded-lg bg-[#08B6A5] px-3 py-1.5 font-semibold text-white hover:bg-[#078F85]"
               >
-                {user?.platformRole === 'PLATFORM_SUPER_ADMIN' ? 'Open Super Admin Dashboard' : 'Continue to Dashboard'}
+                {user?.platformRole === 'PLATFORM_SUPER_ADMIN' ? t('auth.openSuperAdmin') : t('auth.continueDashboard')}
               </Link>
               <button
                 type="button"
@@ -112,7 +112,7 @@ function LoginForm({ demoEnabled = false }) {
                 }}
                 className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 font-semibold text-[#082B4C] hover:bg-[#F5F8FA]"
               >
-                Sign Out &amp; Switch Account
+                {t('auth.switchAccount')}
               </button>
             </div>
           </div>
@@ -124,11 +124,11 @@ function LoginForm({ demoEnabled = false }) {
             htmlFor="login-email"
             className="block text-xs font-semibold text-[#172B43]"
           >
-            Email Address
+            {t('account.email')}
           </label>
           <div className="relative mt-1.5">
             <Mail
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096]"
+              className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096]"
               aria-hidden="true"
             />
             <input
@@ -138,8 +138,8 @@ function LoginForm({ demoEnabled = false }) {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
-              className="w-full rounded-lg border border-[#E5EDF2] bg-white py-2.5 pl-10 pr-3.5 text-sm text-[#172B43] placeholder:text-[#718096]/75 focus:border-[#08B6A5] focus:outline-none focus:ring-2 focus:ring-[#08B6A5]/20"
+              placeholder={t('auth.emailPlaceholder')}
+              className="w-full rounded-lg border border-[#E5EDF2] bg-white py-2.5 ps-10 pe-3.5 text-sm text-[#172B43] placeholder:text-[#718096]/75 focus:border-[#08B6A5] focus:outline-none focus:ring-2 focus:ring-[#08B6A5]/20"
             />
           </div>
         </div>
@@ -149,11 +149,11 @@ function LoginForm({ demoEnabled = false }) {
             htmlFor="login-password"
             className="block text-xs font-semibold text-[#172B43]"
           >
-            Password
+            {t('auth.password')}
           </label>
           <div className="relative mt-1.5">
             <Lock
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096]"
+              className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096]"
               aria-hidden="true"
             />
             <input
@@ -163,14 +163,14 @@ function LoginForm({ demoEnabled = false }) {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
-              className="w-full rounded-lg border border-[#E5EDF2] bg-white py-2.5 pl-10 pr-10 text-sm text-[#172B43] placeholder:text-[#718096]/75 focus:border-[#08B6A5] focus:outline-none focus:ring-2 focus:ring-[#08B6A5]/20"
+              placeholder={t('auth.passwordPlaceholder')}
+              className="w-full rounded-lg border border-[#E5EDF2] bg-white py-2.5 ps-10 pe-10 text-sm text-[#172B43] placeholder:text-[#718096]/75 focus:border-[#08B6A5] focus:outline-none focus:ring-2 focus:ring-[#08B6A5]/20"
             />
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[#718096] hover:text-[#172B43]"
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute end-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[#718096] hover:text-[#172B43]"
+              aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
@@ -185,14 +185,14 @@ function LoginForm({ demoEnabled = false }) {
               onChange={(e) => setRememberMe(e.target.checked)}
               className="h-4 w-4 rounded border-[#CBD5E1] text-[#08B6A5] focus:ring-[#08B6A5]"
             />
-            Remember me
+            {t('auth.rememberMe')}
           </label>
 
           <Link
             href="/forgot-password"
             className="font-semibold text-[#08B6A5] hover:text-[#078F85]"
           >
-            Forgot Password?
+            {t('auth.forgotPassword')}
           </Link>
         </div>
 
@@ -204,12 +204,12 @@ function LoginForm({ demoEnabled = false }) {
           {submitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
-              Signing in...
+              {t('auth.signingIn')}
             </>
           ) : (
             <>
-              Sign In
-              <ArrowRight className="h-4 w-4" />
+              {t('action.signIn')}
+              <ArrowRight className="h-4 w-4 rtl-flip" />
             </>
           )}
         </button>

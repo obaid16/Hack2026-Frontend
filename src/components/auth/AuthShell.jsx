@@ -5,27 +5,28 @@ import { BarChart3, FileText, ShieldCheck, Zap } from 'lucide-react';
 import { ExportMateLogo } from '@/components/brand/ExportMateLogo';
 import { LanguageSwitcher } from '@/components/language/LanguageSwitcher';
 import { FadeEntrance, StaggerGrid, StaggerItem } from '@/components/motion/MotionPrimitives';
+import { useLanguage } from '@/context/LanguageContext';
 
 const FEATURE_PILLARS = [
   {
     icon: FileText,
-    title: 'Smart Document Processing',
-    description: 'Extract, validate and generate export documents',
+    titleKey: 'auth.pillar1Title',
+    descKey: 'auth.pillar1Desc',
   },
   {
     icon: BarChart3,
-    title: 'Export Intelligence',
-    description: 'Market insights, HS codes and trade opportunities',
+    titleKey: 'auth.pillar2Title',
+    descKey: 'auth.pillar2Desc',
   },
   {
     icon: ShieldCheck,
-    title: 'Compliance & Validation',
-    description: 'Reduce errors and ensure export compliance',
+    titleKey: 'auth.pillar3Title',
+    descKey: 'auth.pillar3Desc',
   },
   {
     icon: Zap,
-    title: 'Automated Workflows',
-    description: 'Save time with smart automation and notifications',
+    titleKey: 'auth.pillar4Title',
+    descKey: 'auth.pillar4Desc',
   },
 ];
 
@@ -34,9 +35,13 @@ export function AuthShell({
   subtitle,
   children,
   footer,
-  heroTitle = 'AI-Powered Export Operations Platform',
-  heroDescription = 'Manage buyers, orders, shipments, documents, compliance, and global trade — all in one place.',
+  heroTitle,
+  heroDescription,
 }) {
+  const { t } = useLanguage();
+  const resolvedHeroTitle = heroTitle || t('auth.heroTitle');
+  const resolvedHeroDescription = heroDescription || t('auth.heroDescription');
+
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#F5F8FA]">
       <div className="fixed end-4 top-4 z-50">
@@ -65,10 +70,10 @@ export function AuthShell({
             <div className="space-y-3 pt-2">
               <FadeEntrance delay={0.05}>
                 <h2 className="text-3xl font-bold leading-[1.16] tracking-tight text-white xl:text-[34px]">
-                  {heroTitle}
+                  {resolvedHeroTitle}
                 </h2>
                 <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-200/95">
-                  {heroDescription}
+                  {resolvedHeroDescription}
                 </p>
               </FadeEntrance>
             </div>
@@ -77,14 +82,14 @@ export function AuthShell({
               {FEATURE_PILLARS.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <StaggerItem key={item.title}>
+                  <StaggerItem key={item.titleKey}>
                     <div className="flex items-start gap-3">
                       <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#08B6A5]/35 bg-[#08B6A5]/20 text-[#5CE8D5] backdrop-blur-sm">
                         <Icon className="h-4 w-4" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold leading-snug text-white">{item.title}</p>
-                        <p className="text-xs leading-snug text-slate-200/90">{item.description}</p>
+                        <p className="text-sm font-semibold leading-snug text-white">{t(item.titleKey)}</p>
+                        <p className="text-xs leading-snug text-slate-200/90">{t(item.descKey)}</p>
                       </div>
                     </div>
                   </StaggerItem>
@@ -121,18 +126,18 @@ export function AuthShell({
               )}
               <div className="mt-4 flex items-center justify-center gap-4 text-[11px] text-[#718096]">
                 <Link href="/privacy" className="hover:text-[#082B4C] hover:underline">
-                  Privacy Policy
+                  {t('auth.privacyPolicy')}
                 </Link>
                 <span aria-hidden="true">·</span>
                 <Link href="/terms" className="hover:text-[#082B4C] hover:underline">
-                  Terms &amp; Conditions
+                  {t('auth.termsConditions')}
                 </Link>
               </div>
             </div>
 
             <p className="mt-5 flex items-center justify-center gap-1.5 text-xs text-[#718096] lg:hidden">
               <ShieldCheck className="h-3.5 w-3.5 text-[#08B6A5]" />
-              HttpOnly cookie sessions · Company RBAC isolation
+              {t('auth.securityNote')}
             </p>
           </FadeEntrance>
         </div>
