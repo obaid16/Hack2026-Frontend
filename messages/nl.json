@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "code": "nl",
+    "name": "Dutch",
+    "nativeName": "Nederlands",
+    "dir": "ltr",
+    "reviewStatus": "needs_review"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "Over ons",
+    "features": "Functies",
+    "modules": "Modules",
+    "howItWorks": "Hoe het werkt",
+    "aiCapabilities": "AI-mogelijkheden",
+    "industries": "Sectoren",
+    "pricing": "Prijzen",
+    "contact": "Contact",
+    "faq": "FAQ",
+    "dashboard": "Dashboard",
+    "exportAi": "ExportAI",
+    "company": "Bedrijf",
+    "team": "Team & Rollen",
+    "account": "Accountinstellingen",
+    "buyers": "Kopers",
+    "suppliers": "Leveranciers",
+    "products": "Producten",
+    "enquiries": "Aanvragen",
+    "quotations": "Offertes",
+    "orders": "Orders",
+    "shipments": "Zendingen",
+    "documents": "Documenten",
+    "docGen": "Documentgeneratie",
+    "validations": "Validatiecentrum",
+    "intelligence": "Export Intelligence",
+    "automation": "Automatisering",
+    "auditLogs": "Auditlogs",
+    "superAdmin": "Super Admin"
+  },
+  "section": {
+    "Platform": "Platform",
+    "Overview": "Overzicht",
+    "Trade Pipeline": "Handelspijplijn",
+    "Compliance & AI": "Compliance & AI",
+    "System": "Systeem"
+  },
+  "action": {
+    "signIn": "Inloggen",
+    "getStarted": "Aan de slag",
+    "openDashboard": "Dashboard openen",
+    "goToDashboard": "Naar Dashboard",
+    "exploreFeatures": "Bekijk functies",
+    "signOut": "Uitloggen",
+    "save": "Opslaan",
+    "saving": "Opslaan...",
+    "cancel": "Annuleren",
+    "refresh": "Vernieuwen",
+    "askAi": "Vraag AI",
+    "search": "Zoeken",
+    "delete": "Verwijderen",
+    "edit": "Bewerken",
+    "create": "Aanmaken",
+    "back": "Terug",
+    "next": "Volgende",
+    "close": "Sluiten",
+    "confirm": "Bevestigen"
+  },
+  "menu": {
+    "publicOverview": "Publiek overzicht",
+    "profileSessions": "Profiel & Sessies",
+    "companySettings": "Bedrijfsinstellingen"
+  },
+  "hero": {
+    "badge": "Intelligent Exportplatform",
+    "title": "Uw hele exportbedrijf. Eén intelligent platform.",
+    "subtitle": "Beheer kopers, offertes, orders, zendingen en exportdocumenten met automatisering en AI.",
+    "trust1": "Multi-bedrijf RBAC-isolatie",
+    "trust2": "Menselijke controle vóór goedkeuring",
+    "trust3": "A4 PDF-concepten & validatie"
+  },
+  "dashboard": {
+    "title": "Export Operations Dashboard",
+    "defaultSubtitle": "Uw commandocentrum voor export",
+    "quickStart": "Snelstart"
+  },
+  "sa": {
+    "console": "Super Admin Console",
+    "subtitle": "Globaal beheer · Live MongoDB-gegevens",
+    "accountCountry": "Account & Land",
+    "createCompany": "Bedrijf aanmaken",
+    "createAssignAdmin": "Admin aanmaken / toewijzen",
+    "allCompaniesHeading": "Alle geregistreerde bedrijven",
+    "nav": {
+      "overview": "Overzicht",
+      "companies": "Alle bedrijven",
+      "admins": "Adminbeheer",
+      "users": "Alle gebruikers",
+      "roles": "Rollen & rechten",
+      "activity": "Activiteit",
+      "audit": "Auditlogs",
+      "subscriptions": "Abonnementen",
+      "inquiries": "Aanvragen",
+      "settings": "Instellingen"
+    },
+    "kpi": {
+      "totalCompanies": "Totaal bedrijven",
+      "activeCompanies": "Actief",
+      "suspendedCompanies": "Opgeschort",
+      "totalAdmins": "Bedrijfsadmins",
+      "totalUsers": "Gebruikers",
+      "activeUsers": "Actieve gebruikers",
+      "pendingInvitations": "Open uitnodigingen",
+      "totalActivity": "Totale activiteit"
+    }
+  },
+  "account": {
+    "title": "Accountinstellingen",
+    "subtitle": "Beheer uw profiel, land en voorkeurstaal",
+    "fullName": "Volledige naam",
+    "email": "E-mailadres",
+    "phone": "Telefoon",
+    "country": "Land",
+    "selectCountry": "Selecteer land",
+    "language": "Voorkeurstaal",
+    "role": "Platformrol",
+    "workspace": "Actieve werkruimte",
+    "saved": "Profiel en taal opgeslagen",
+    "emailNote": "E-mail kan om veiligheidsredenen niet direct worden gewijzigd."
+  },
+  "auth": {
+    "welcomeBack": "Welkom terug",
+    "signInSubtitle": "Log in bij ExportMate AI",
+    "createAccount": "Account aanmaken",
+    "forgotPassword": "Wachtwoord vergeten?",
+    "noAccount": "Geen account?",
+    "haveAccount": "Al een account?"
+  },
+  "team": {
+    "title": "Team, Uitnodigingen & Rollen",
+    "subtitle": "Beheer leden en rollen binnen deze werkruimte",
+    "singleAdminNote": "Elke werkruimte heeft slechts één Admin."
+  },
+  "exportAI": {
+    "placeholder": "Vraag ExportAI over import en export...",
+    "send": "Verzenden",
+    "stop": "Stop",
+    "newChat": "Nieuwe chat"
+  },
+  "common": {
+    "loading": "Laden...",
+    "empty": "Geen gegevens",
+    "error": "Er ging iets mis",
+    "accessDenied": "Toegang geweigerd",
+    "searchLanguage": "Zoek talen...",
+    "international": "Internationale talen",
+    "indian": "Indiase talen",
+    "reviewNote": "Menselijke controle aanbevolen voor regelgeving"
+  },
+  "lang": {
+    "label": "Taal"
+  }
+}

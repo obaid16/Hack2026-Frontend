@@ -35,10 +35,13 @@ import {
   Workflow,
   X,
 } from 'lucide-react';
+import { FloatingExportAi } from '@/components/ai/FloatingExportAi';
 import { ExportMateLogo } from '@/components/brand/ExportMateLogo';
+import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 import { LoadingSpinner } from '@/components/ui/States';
 import { PERMISSIONS, ROLE_LABELS } from '@/constants/permissions';
 import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { useToast } from '@/context/ToastContext';
 import { apiClient } from '@/lib/apiClient';
 import { populateSampleWorkspace } from '@/lib/demoWorkspace';
@@ -48,37 +51,41 @@ const NAV_GROUPS = [
   {
     section: 'Overview',
     items: [
-      { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-      { href: '/ai-assistant', label: 'AI Export Copilot', icon: Bot, perm: PERMISSIONS.INTELLIGENCE_ASSISTANT_USE },
-      { href: '/company', label: 'Company', icon: Building2 },
+      { href: '/dashboard', label: 'Dashboard', i18nKey: 'nav.dashboard', icon: LayoutDashboard },
+      { href: '/ai-assistant', label: 'ExportAI', i18nKey: 'nav.exportAi', icon: Bot, perm: PERMISSIONS.INTELLIGENCE_ASSISTANT_USE },
+      { href: '/company', label: 'Company', i18nKey: 'nav.company', icon: Building2 },
+      { href: '/team', label: 'Team & Roles', i18nKey: 'nav.team', icon: Users, perm: PERMISSIONS.MEMBERS_READ },
+      { href: '/account', label: 'Account Settings', i18nKey: 'nav.account', icon: Settings },
     ],
   },
   {
     section: 'Trade Pipeline',
     items: [
-      { href: '/buyers', label: 'Buyers', icon: Users, perm: PERMISSIONS.BUYERS_READ },
-      { href: '/suppliers', label: 'Suppliers', icon: Factory, perm: PERMISSIONS.SUPPLIERS_READ },
-      { href: '/products', label: 'Products', icon: Package, perm: PERMISSIONS.PRODUCTS_READ },
-      { href: '/enquiries', label: 'Enquiries', icon: MessageSquareMore, perm: PERMISSIONS.ENQUIRIES_READ },
-      { href: '/quotations', label: 'Quotations', icon: FileSpreadsheet, perm: PERMISSIONS.QUOTATIONS_READ },
-      { href: '/orders', label: 'Orders', icon: ShoppingCart, perm: PERMISSIONS.ORDERS_READ },
-      { href: '/shipments', label: 'Shipments', icon: Ship, perm: PERMISSIONS.SHIPMENTS_READ },
+      { href: '/buyers', label: 'Buyers', i18nKey: 'nav.buyers', icon: Users, perm: PERMISSIONS.BUYERS_READ },
+      { href: '/suppliers', label: 'Suppliers', i18nKey: 'nav.suppliers', icon: Factory, perm: PERMISSIONS.SUPPLIERS_READ },
+      { href: '/products', label: 'Products', i18nKey: 'nav.products', icon: Package, perm: PERMISSIONS.PRODUCTS_READ },
+      { href: '/enquiries', label: 'Enquiries', i18nKey: 'nav.enquiries', icon: MessageSquareMore, perm: PERMISSIONS.ENQUIRIES_READ },
+      { href: '/quotations', label: 'Quotations', i18nKey: 'nav.quotations', icon: FileSpreadsheet, perm: PERMISSIONS.QUOTATIONS_READ },
+      { href: '/orders', label: 'Orders', i18nKey: 'nav.orders', icon: ShoppingCart, perm: PERMISSIONS.ORDERS_READ },
+      { href: '/shipments', label: 'Shipments', i18nKey: 'nav.shipments', icon: Ship, perm: PERMISSIONS.SHIPMENTS_READ },
     ],
   },
   {
     section: 'Compliance & AI',
     items: [
-      { href: '/documents', label: 'Documents', icon: FileText, perm: PERMISSIONS.DOCUMENTS_VIEW },
+      { href: '/documents', label: 'Documents', i18nKey: 'nav.documents', icon: FileText, perm: PERMISSIONS.DOCUMENTS_VIEW },
       {
         href: '/document-generation',
         label: 'Document Generation',
+        i18nKey: 'nav.docGen',
         icon: FileCheck2,
         perm: PERMISSIONS.DOCUMENT_GENERATION_VIEW,
       },
-      { href: '/validations', label: 'Validation Center', icon: CheckSquare, perm: PERMISSIONS.VALIDATIONS_VIEW },
+      { href: '/validations', label: 'Validation Center', i18nKey: 'nav.validations', icon: CheckSquare, perm: PERMISSIONS.VALIDATIONS_VIEW },
       {
         href: '/intelligence',
         label: 'Export Intelligence',
+        i18nKey: 'nav.intelligence',
         icon: Compass,
         anyPerm: [
           PERMISSIONS.INTELLIGENCE_HS_VIEW,
@@ -97,6 +104,7 @@ const NAV_GROUPS = [
       {
         href: '/automation',
         label: 'Automation & Integrations',
+        i18nKey: 'nav.automation',
         icon: Workflow,
         anyPerm: [
           PERMISSIONS.NOTIFICATIONS_VIEW,
@@ -108,7 +116,7 @@ const NAV_GROUPS = [
           PERMISSIONS.INTEGRATIONS_VIEW,
         ],
       },
-      { href: '/audit-logs', label: 'Audit Logs', icon: ShieldCheck, perm: PERMISSIONS.AUDIT_READ },
+      { href: '/audit-logs', label: 'Audit Logs', i18nKey: 'nav.auditLogs', icon: ShieldCheck, perm: PERMISSIONS.AUDIT_READ },
     ],
   },
 ];
@@ -125,6 +133,7 @@ export function AppShell({ title, subtitle, actions = null, breadcrumbs = null, 
   const pathname = usePathname();
   const router = useRouter();
   const toast = useToast();
+  const { t } = useLanguage();
   const prefersReduced = useReducedMotion();
   const {
     loading,
@@ -304,9 +313,8 @@ export function AppShell({ title, subtitle, actions = null, breadcrumbs = null, 
     [memberships]
   );
 
-  const visibleGroups = useMemo(
-    () =>
-      NAV_GROUPS.map((grp) => ({
+  const visibleGroups = useMemo(() => {
+    const groups = NAV_GROUPS.map((grp) => ({
         ...grp,
         items: grp.items.filter((item) => {
           if (!activeCompanyId) return true;
@@ -315,9 +323,15 @@ export function AppShell({ title, subtitle, actions = null, breadcrumbs = null, 
           }
           return !item.perm || can(item.perm);
         }),
-      })).filter((grp) => grp.items.length > 0),
-    [activeCompanyId, can]
-  );
+      })).filter((grp) => grp.items.length > 0);
+      if (user?.platformRole === 'PLATFORM_SUPER_ADMIN') {
+        groups.unshift({
+          section: 'Platform',
+          items: [{ href: '/super-admin/dashboard', label: 'Super Admin', icon: ShieldCheck }],
+        });
+      }
+      return groups;
+    }, [activeCompanyId, can, user?.platformRole]);
 
   const computedBreadcrumbs = useMemo(() => {
     if (Array.isArray(breadcrumbs) && breadcrumbs.length > 0) return breadcrumbs;
@@ -471,6 +485,14 @@ export function AppShell({ title, subtitle, actions = null, breadcrumbs = null, 
                   </select>
                 </div>
               </div>
+            ) : user?.platformRole === 'PLATFORM_SUPER_ADMIN' ? (
+              <Link
+                href="/super-admin/dashboard"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-center rounded-lg border border-[#08B6A5] bg-[#08B6A5]/15 px-3 py-2 text-xs font-semibold text-[#5CE8D5] hover:bg-[#08B6A5]/25"
+              >
+                Global Super Admin Console
+              </Link>
             ) : (
               <Link
                 href="/company"
@@ -489,7 +511,7 @@ export function AppShell({ title, subtitle, actions = null, breadcrumbs = null, 
             <div key={grp.section} className={gIdx > 0 && collapsed ? 'border-t border-white/10 pt-3' : ''}>
               {!collapsed && (
                 <p className="mb-1.5 px-3 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400/80">
-                  {grp.section}
+                  {t(`nav.section.${grp.section}`) !== `nav.section.${grp.section}` ? t(`nav.section.${grp.section}`) : grp.section}
                 </p>
               )}
               <div className="space-y-0.5">
@@ -517,7 +539,7 @@ export function AppShell({ title, subtitle, actions = null, breadcrumbs = null, 
                           active ? 'text-white' : 'text-slate-300 group-hover:text-[#08B6A5]'
                         }`}
                       />
-                      {!collapsed && <span className="truncate">{item.label}</span>}
+                      {!collapsed && <span className="truncate">{item.i18nKey ? t(item.i18nKey) : item.label}</span>}
                     </Link>
                   );
                 })}
@@ -817,6 +839,8 @@ export function AppShell({ title, subtitle, actions = null, breadcrumbs = null, 
                 </AnimatePresence>
               </div>
 
+              <LanguageSwitcher className="hidden sm:inline-flex" />
+
               {/* Profile Menu */}
               <div ref={profileRef} className="relative">
                 <button
@@ -861,7 +885,15 @@ export function AppShell({ title, subtitle, actions = null, breadcrumbs = null, 
                         className="flex items-center gap-2 px-4 py-2 text-xs text-ink-primary hover:bg-surface-canvas"
                       >
                         <Home className="h-3.5 w-3.5 text-ink-secondary" />
-                        Public Product Overview
+                        {t('menu.publicOverview')}
+                      </Link>
+                      <Link
+                        href="/account"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="flex items-center gap-2 px-4 py-2 text-xs text-ink-primary hover:bg-surface-canvas"
+                      >
+                        <Settings className="h-3.5 w-3.5 text-[#08B6A5]" />
+                        {t('nav.account')}
                       </Link>
                       <Link
                         href="/company?tab=security"
@@ -869,7 +901,7 @@ export function AppShell({ title, subtitle, actions = null, breadcrumbs = null, 
                         className="flex items-center gap-2 px-4 py-2 text-xs text-ink-primary hover:bg-surface-canvas"
                       >
                         <ShieldCheck className="h-3.5 w-3.5 text-ink-secondary" />
-                        Profile &amp; Sessions
+                        {t('menu.profileSessions')}
                       </Link>
                       <Link
                         href="/company"
@@ -877,7 +909,7 @@ export function AppShell({ title, subtitle, actions = null, breadcrumbs = null, 
                         className="flex items-center gap-2 px-4 py-2 text-xs text-ink-primary hover:bg-surface-canvas"
                       >
                         <Settings className="h-3.5 w-3.5 text-ink-secondary" />
-                        Company Settings
+                        {t('menu.companySettings')}
                       </Link>
                       <div className="my-1 border-t border-surface-border" />
                       <button
@@ -886,7 +918,7 @@ export function AppShell({ title, subtitle, actions = null, breadcrumbs = null, 
                         className="flex w-full items-center gap-2 px-4 py-2 text-left text-xs font-medium text-rose-600 hover:bg-rose-50"
                       >
                         <LogOut className="h-3.5 w-3.5" />
-                        Sign Out
+                        {t('action.signOut')}
                       </button>
                       <button
                         type="button"
@@ -977,7 +1009,7 @@ export function AppShell({ title, subtitle, actions = null, breadcrumbs = null, 
           </div>
         )}
 
-        {!activeCompanyId && pathname !== '/company' && pathname !== '/dashboard' && (
+        {!activeCompanyId && user?.platformRole !== 'PLATFORM_SUPER_ADMIN' && pathname !== '/company' && pathname !== '/dashboard' && (
           <div className="mx-4 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#8CE2D6] bg-[#DDF7F2]/40 px-4 py-3 text-xs text-[#082B4C] sm:mx-6 lg:mx-8">
             <span>
               Your account does not have an active company workspace yet. Set up your company manually or initialize starter sample data to explore ExportMate AI.
@@ -1006,6 +1038,7 @@ export function AppShell({ title, subtitle, actions = null, breadcrumbs = null, 
           {children}
         </main>
       </div>
+      <FloatingExportAi />
     </div>
   );
 }

@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "code": "te",
+    "name": "Telugu",
+    "nativeName": "తెలుగు",
+    "dir": "ltr",
+    "reviewStatus": "needs_review"
+  },
+  "nav": {
+    "home": "హోమ్",
+    "about": "మా గురించి",
+    "features": "లక్షణాలు",
+    "modules": "మాడ్యూల్స్",
+    "howItWorks": "ఇది ఎలా పనిచేస్తుంది",
+    "aiCapabilities": "AI సామర్థ్యాలు",
+    "industries": "పరిశ్రమలు",
+    "pricing": "ధరలు",
+    "contact": "సంప్రదించండి",
+    "faq": "ప్రశ్నలు",
+    "dashboard": "డ్యాష్‌బోర్డ్",
+    "exportAi": "ExportAI",
+    "company": "కంపెనీ",
+    "team": "బృందం & పాత్రలు",
+    "account": "ఖాతా సెట్టింగ్‌లు",
+    "buyers": "కొనుగోలుదారులు",
+    "suppliers": "సరఫరాదారులు",
+    "products": "ఉత్పత్తులు",
+    "enquiries": "విచారణలు",
+    "quotations": "కొటేషన్లు",
+    "orders": "ఆర్డర్లు",
+    "shipments": "షిప్‌మెంట్లు",
+    "documents": "పత్రాలు",
+    "docGen": "పత్రాల రూపకల్పన",
+    "validations": "ధృవీకరణ కేంద్రం",
+    "intelligence": "ఎగుమతి ఇంటెలిజెన్స్",
+    "automation": "ఆటోమేషన్",
+    "auditLogs": "ఆడిట్ లాగ్స్",
+    "superAdmin": "సూపర్ అడ్మిన్"
+  },
+  "section": {
+    "Platform": "ప్లాట్‌ఫారమ్",
+    "Overview": "సారాంశం",
+    "Trade Pipeline": "వాణిజ్య పైప్‌లైన్",
+    "Compliance & AI": "నిబంధనలు & AI",
+    "System": "సిస్టమ్"
+  },
+  "action": {
+    "signIn": "సైన్ ఇన్",
+    "getStarted": "ప్రారంభించండి",
+    "openDashboard": "డ్యాష్‌బోర్డ్ తెరవండి",
+    "goToDashboard": "డ్యాష్‌బోర్డ్‌కు వెళ్ళండి",
+    "exploreFeatures": "ఫీచర్లను చూడండి",
+    "signOut": "సైన్ అవుట్",
+    "save": "మార్పులు సేవ్ చేయండి",
+    "saving": "సేవ్ అవుతోంది...",
+    "cancel": "రద్దు",
+    "refresh": "రిఫ్రెష్",
+    "askAi": "AIని అడగండి",
+    "search": "వెతకండి",
+    "delete": "తొలగించండి",
+    "edit": "సవరించండి",
+    "create": "సృష్టించండి",
+    "back": "వెనుకకు",
+    "next": "తర్వాత",
+    "close": "మూసివేయండి",
+    "confirm": "నిర్ధారించండి"
+  },
+  "menu": {
+    "publicOverview": "పబ్లిక్ పరిచయం",
+    "profileSessions": "ప్రొఫైల్ & సెషన్లు",
+    "companySettings": "కంపెనీ సెట్టింగ్‌లు"
+  },
+  "hero": {
+    "badge": "తెలివైన ఎగుమతి ఆపరేషన్స్ ప్లాట్‌ఫారమ్",
+    "title": "మీ పూర్తి ఎగుమతి వ్యాపారం. ఒకే స్మార్ట్ ప్లాట్‌ఫారమ్.",
+    "subtitle": "ఆటోమేషన్ మరియు AI సహాయంతో కొనుగోలుదారులు, కొటేషన్లు, ఆర్డర్లు, షిప్‌మెంట్లు మరియు పత్రాలను నిర్వహించండి.",
+    "trust1": "మల్టీ-కంపెనీ RBAC భద్రత",
+    "trust2": "ఆమోదానికి ముందు మానవ సమీక్ష",
+    "trust3": "A4 PDF డ్రాఫ్ట్‌లు & ధృవీకరణ"
+  },
+  "dashboard": {
+    "title": "ఎగుమతి ఆపరేషన్స్ డ్యాష్‌బోర్డ్",
+    "defaultSubtitle": "మీ ఎగుమతి కమాండ్ సెంటర్",
+    "quickStart": "త్వరిత ప్రారంభం"
+  },
+  "sa": {
+    "console": "సూపర్ అడ్మిన్ కన్సోల్",
+    "subtitle": "గ్లోబల్ మల్టీ-టెనెంట్ నిర్వహణ · లైవ్ MongoDB",
+    "accountCountry": "ఖాతా & దేశం",
+    "createCompany": "కంపెనీ సృష్టించండి",
+    "createAssignAdmin": "అడ్మిన్ సృష్టించు / కేటాయించు",
+    "allCompaniesHeading": "నమోదైన అన్ని కంపెనీలు",
+    "nav": {
+      "overview": "సారాంశం",
+      "companies": "అన్ని కంపెనీలు",
+      "admins": "అడ్మిన్ నిర్వహణ",
+      "users": "అన్ని వినియోగదారులు",
+      "roles": "పాత్రలు",
+      "activity": "కార్యకలాపం",
+      "audit": "ఆడిట్",
+      "subscriptions": "సబ్‌స్క్రిప్షన్లు",
+      "inquiries": "సంప్రదింపులు",
+      "settings": "సెట్టింగ్‌లు"
+    },
+    "kpi": {
+      "totalCompanies": "మొత్తం కంపెనీలు",
+      "activeCompanies": "సక్రియం",
+      "suspendedCompanies": "నిలిపివేసినవి",
+      "totalAdmins": "కంపెనీ అడ్మిన్లు",
+      "totalUsers": "మొత్తం వినియోగదారులు",
+      "activeUsers": "సక్రియ వినియోగదారులు",
+      "pendingInvitations": "పెండింగ్ ఆహ్వానాలు",
+      "totalActivity": "మొత్తం కార్యకలాపం"
+    }
+  },
+  "account": {
+    "title": "ఖాతా సెట్టింగ్‌లు",
+    "subtitle": "మీ ప్రొఫైల్, దేశం మరియు ఇష్టపడే భాషను నిర్వహించండి",
+    "fullName": "పూర్తి పేరు",
+    "email": "ఇమెయిల్",
+    "phone": "ఫోన్ నంబర్",
+    "country": "దేశం",
+    "selectCountry": "దేశాన్ని ఎంచుకోండి",
+    "language": "ఇష్టపడే భాష",
+    "role": "పాత్ర",
+    "workspace": "యాక్టివ్ వర్క్‌స్పేస్",
+    "saved": "ఖాతా సెట్టింగ్‌లు సేవ్ చేయబడ్డాయి",
+    "emailNote": "భద్రత కోసం ఇమెయిల్ నేరుగా మార్చలేరు."
+  },
+  "auth": {
+    "welcomeBack": "తిరిగి స్వాగతం",
+    "signInSubtitle": "ExportMate AI ఖాతాలో సైన్ ఇన్ చేయండి",
+    "createAccount": "ఖాతా సృష్టించండి",
+    "forgotPassword": "పాస్‌వర్డ్ మర్చిపోయారా?",
+    "noAccount": "ఖాతా లేదా?",
+    "haveAccount": "ఇప్పటికే ఖాతా ఉందా?"
+  },
+  "team": {
+    "title": "బృందం, ఆహ్వానాలు & పాత్రలు",
+    "subtitle": "ఈ వర్క్‌స్పేస్‌కు మాత్రమే పరిమితమైన పాత్రలను నిర్వహించండి",
+    "singleAdminNote": "ప్రతి వర్క్‌స్పేస్‌కు ఒక్కరే అడ్మిన్ ఉంటారు."
+  },
+  "exportAI": {
+    "placeholder": "ExportAIని ఎగుమతి-దిగుమతి గురించి అడగండి...",
+    "send": "పంపండి",
+    "stop": "ఆపండి",
+    "newChat": "కొత్త చాట్"
+  },
+  "common": {
+    "loading": "లోడ్ అవుతోంది...",
+    "empty": "రికార్డులు లేవు",
+    "error": "ఏదో తప్పు జరిగింది",
+    "accessDenied": "అనుమతి నిరాకరించబడింది",
+    "searchLanguage": "భాషను వెతకండి...",
+    "international": "అంతర్జాతీయ భాషలు",
+    "indian": "భారతీయ భాషలు",
+    "reviewNote": "చట్టపరమైన పదాలకు మానవ సమీక్ష సిఫార్సు చేయబడుతుంది"
+  },
+  "lang": {
+    "label": "భాష"
+  }
+}

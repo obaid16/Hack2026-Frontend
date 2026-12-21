@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "code": "tr",
+    "name": "Turkish",
+    "nativeName": "Türkçe",
+    "dir": "ltr",
+    "reviewStatus": "needs_review"
+  },
+  "nav": {
+    "home": "Ana Sayfa",
+    "about": "Hakkımızda",
+    "features": "Özellikler",
+    "modules": "Modüller",
+    "howItWorks": "Nasıl Çalışır",
+    "aiCapabilities": "Yapay Zeka",
+    "industries": "Sektörler",
+    "pricing": "Fiyatlar",
+    "contact": "İletişim",
+    "faq": "SSS",
+    "dashboard": "Panel",
+    "exportAi": "ExportAI",
+    "company": "Şirket",
+    "team": "Ekip ve Roller",
+    "account": "Hesap Ayarları",
+    "buyers": "Alıcılar",
+    "suppliers": "Tedarikçiler",
+    "products": "Ürünler",
+    "enquiries": "Talepler",
+    "quotations": "Teklifler",
+    "orders": "Siparişler",
+    "shipments": "Gönderiler",
+    "documents": "Belgeler",
+    "docGen": "Belge Oluşturma",
+    "validations": "Doğrulama Merkezi",
+    "intelligence": "İhracat Zekası",
+    "automation": "Otomasyon",
+    "auditLogs": "Denetim Günlüğü",
+    "superAdmin": "Süper Admin"
+  },
+  "section": {
+    "Platform": "Platform",
+    "Overview": "Genel Bakış",
+    "Trade Pipeline": "Ticaret Akışı",
+    "Compliance & AI": "Uyum ve YZ",
+    "System": "Sistem"
+  },
+  "action": {
+    "signIn": "Giriş Yap",
+    "getStarted": "Başla",
+    "openDashboard": "Paneli Aç",
+    "goToDashboard": "Panele Git",
+    "exploreFeatures": "Özellikleri Keşfet",
+    "signOut": "Çıkış Yap",
+    "save": "Değişiklikleri Kaydet",
+    "saving": "Kaydediliyor...",
+    "cancel": "İptal",
+    "refresh": "Yenile",
+    "askAi": "YZ’ye Sor",
+    "search": "Ara",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "create": "Oluştur",
+    "back": "Geri",
+    "next": "İleri",
+    "close": "Kapat",
+    "confirm": "Onayla"
+  },
+  "menu": {
+    "publicOverview": "Genel Ürün Tanıtımı",
+    "profileSessions": "Profil ve Oturumlar",
+    "companySettings": "Şirket Ayarları"
+  },
+  "hero": {
+    "badge": "Akıllı İhracat Operasyon Platformu",
+    "title": "Tüm İhracat İşiniz. Tek Akıllı Platform.",
+    "subtitle": "Otomasyon ve YZ desteğiyle alıcı, teklif, sipariş, sevkiyat ve belgeleri yönetin.",
+    "trust1": "Çok şirketli RBAC izolasyonu",
+    "trust2": "Onay öncesi insan incelemesi",
+    "trust3": "A4 PDF taslakları ve doğrulama"
+  },
+  "dashboard": {
+    "title": "İhracat Operasyon Paneli",
+    "defaultSubtitle": "İhracat Komuta Merkeziniz",
+    "quickStart": "Hızlı Başlangıç"
+  },
+  "sa": {
+    "console": "Süper Admin Konsolu",
+    "subtitle": "Küresel çok kiracılı yönetim · Canlı MongoDB kayıtları",
+    "accountCountry": "Hesap ve Ülke",
+    "createCompany": "Şirket Oluştur",
+    "createAssignAdmin": "Admin Oluştur / Ata",
+    "allCompaniesHeading": "Tüm Kayıtlı Şirketler",
+    "nav": {
+      "overview": "Genel Bakış",
+      "companies": "Tüm Şirketler",
+      "admins": "Admin Yönetimi",
+      "users": "Tüm Kullanıcılar",
+      "roles": "Roller ve İzinler",
+      "activity": "Aktivite",
+      "audit": "Denetim",
+      "subscriptions": "Abonelikler",
+      "inquiries": "İletişim Talepleri",
+      "settings": "Ayarlar"
+    },
+    "kpi": {
+      "totalCompanies": "Toplam Şirket",
+      "activeCompanies": "Aktif Şirket",
+      "suspendedCompanies": "Askıdaki",
+      "totalAdmins": "Şirket Adminleri",
+      "totalUsers": "Kayıtlı Kullanıcı",
+      "activeUsers": "Aktif Kullanıcı",
+      "pendingInvitations": "Bekleyen Davet",
+      "totalActivity": "Toplam Aktivite"
+    }
+  },
+  "account": {
+    "title": "Hesap Ayarları",
+    "subtitle": "Profilinizi, ülkenizi ve tercih edilen dili yönetin",
+    "fullName": "Ad Soyad",
+    "email": "E-posta",
+    "phone": "Telefon",
+    "country": "Ülke",
+    "selectCountry": "Ülke seçin",
+    "language": "Tercih Edilen Dil",
+    "role": "Platform Rolü",
+    "workspace": "Aktif Çalışma Alanı",
+    "saved": "Hesap ayarları kaydedildi",
+    "emailNote": "Güvenlik nedeniyle e-posta doğrudan değiştirilemez."
+  },
+  "auth": {
+    "welcomeBack": "Tekrar hoş geldiniz",
+    "signInSubtitle": "ExportMate AI hesabınıza giriş yapın",
+    "createAccount": "Hesap Oluştur",
+    "forgotPassword": "Şifrenizi mi unuttunuz?",
+    "noAccount": "Hesabınız yok mu?",
+    "haveAccount": "Zaten hesabınız var mı?"
+  },
+  "team": {
+    "title": "Ekip, Davetler ve Roller",
+    "subtitle": "Yalnızca bu çalışma alanındaki rolleri yönetin",
+    "singleAdminNote": "Her çalışma alanında yalnızca bir Admin bulunur."
+  },
+  "exportAI": {
+    "placeholder": "ExportAI’ye dış ticaret hakkında soru sorun...",
+    "send": "Gönder",
+    "stop": "Durdur",
+    "newChat": "Yeni Sohbet"
+  },
+  "common": {
+    "loading": "Yükleniyor...",
+    "empty": "Kayıt bulunamadı",
+    "error": "Bir hata oluştu",
+    "accessDenied": "Erişim reddedildi",
+    "searchLanguage": "Dil ara...",
+    "international": "Uluslararası Diller",
+    "indian": "Hint Dilleri",
+    "reviewNote": "Yasal terimler için insan doğrulaması önerilir"
+  },
+  "lang": {
+    "label": "Dil"
+  }
+}

@@ -215,6 +215,19 @@ export function readServerAuthCookies() {
   };
 }
 
+const RETRY_DELAYS_MS = [1000, 2000, 3500];
+
+export function isTransientHtmlGatewayResponse(res, payload = null) {
+  if (!res || (res.status !== 502 && res.status !== 503 && res.status !== 504)) {
+    return false;
+  }
+  const contentType = (res.headers?.get?.('content-type') || '').toLowerCase();
+  if (!contentType.includes('application/json')) {
+    return true;
+  }
+  return typeof payload?.raw === 'string';
+}
+
 export async function backendJsonRequest(path, { method = 'GET', accessToken, companyId, body, timeoutMs } = {}) {
   const headers = {
     'Content-Type': 'application/json',
@@ -223,7 +236,7 @@ export async function backendJsonRequest(path, { method = 'GET', accessToken, co
   if (companyId) headers['x-company-id'] = String(companyId);
 
   const upperMethod = String(method || 'GET').toUpperCase();
-  const canRetry = upperMethod === 'GET' || upperMethod === 'HEAD';
+  const isIdempotent = upperMethod === 'GET' || upperMethod === 'HEAD';
   const url = `${getBackendBaseUrl()}${path.startsWith('/') ? path : `/${path}`}`;
   const reqInit = {
     method: upperMethod,
@@ -232,24 +245,22 @@ export async function backendJsonRequest(path, { method = 'GET', accessToken, co
     cache: 'no-store',
   };
 
-  for (let attempt = 0; attempt < (canRetry ? 2 : 1); attempt += 1) {
+  const maxAttempts = 1 + RETRY_DELAYS_MS.length;
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
     try {
       const res = await fetch(url, {
         ...reqInit,
         signal: createBackendTimeoutSignal(timeoutMs),
       });
       const payload = await parseJsonSafe(res);
-      const isHtmlGatewayError =
-        (res.status === 502 || res.status === 503 || res.status === 504) &&
-        typeof payload?.raw === 'string';
-      if (canRetry && attempt === 0 && isHtmlGatewayError) {
-        await new Promise((r) => setTimeout(r, 700));
+      if (attempt < RETRY_DELAYS_MS.length && isTransientHtmlGatewayResponse(res, payload)) {
+        await new Promise((r) => setTimeout(r, RETRY_DELAYS_MS[attempt]));
         continue;
       }
       return { res, payload };
     } catch (err) {
-      if (canRetry && attempt === 0 && !isBackendTimeoutError(err)) {
-        await new Promise((r) => setTimeout(r, 700));
+      if (isIdempotent && attempt < RETRY_DELAYS_MS.length && !isBackendTimeoutError(err)) {
+        await new Promise((r) => setTimeout(r, RETRY_DELAYS_MS[attempt]));
         continue;
       }
       throw err;

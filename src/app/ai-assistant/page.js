@@ -9,28 +9,34 @@ import {
   Check,
   Copy,
   Eraser,
+  FileDown,
+  FileSpreadsheet,
   History,
   Loader2,
   MessageSquarePlus,
+  Paperclip,
   Pencil,
   RefreshCw,
   RotateCcw,
   Send,
   ShieldCheck,
-  Sparkles,
   Trash2,
   X,
 } from 'lucide-react';
 import { AiResponseRenderer } from '@/components/ai/AiResponseRenderer';
+import { CsvDatasetModal } from '@/components/ai/CsvDatasetModal';
+import { ExportAiLogo } from '@/components/ai/ExportAiLogo';
 import { DocumentAnalyzerSection } from '@/components/ai/DocumentAnalyzerSection';
 import { AppShell } from '@/components/layout/AppShell';
 import { ConfirmDialog } from '@/components/ui/Modal';
 import { ErrorAlert } from '@/components/ui/States';
 import { PERMISSIONS } from '@/constants/permissions';
 import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { useToast } from '@/context/ToastContext';
 import { handleTabListKeyDown, useQueryTab } from '@/hooks/useQueryTab';
 import { apiClient } from '@/lib/apiClient';
+import { downloadAssistantPdf } from '@/lib/exportAiPdf';
 import { formatDate } from '@/lib/format';
 
 const SUGGESTED_QUESTIONS = [
@@ -57,7 +63,9 @@ const CONTEXT_TYPES = [
 function AiAssistantWorkspace() {
   const searchParams = useSearchParams();
   const toast = useToast();
+  const { language } = useLanguage();
   const { activeCompanyId, activeCompany, can } = useAuth();
+  const [pdfIndex, setPdfIndex] = useState(null);
   const canRef = useRef(can);
   canRef.current = can;
 
@@ -79,6 +87,11 @@ function AiAssistantWorkspace() {
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deletingConversation, setDeletingConversation] = useState(false);
 
+  const [attachedCsv, setAttachedCsv] = useState(null);
+  const [uploadingCsv, setUploadingCsv] = useState(false);
+  const [previewDataset, setPreviewDataset] = useState(null);
+  const csvInputRef = useRef(null);
+
   const [scopeType, setScopeType] = useState(searchParams.get('entityType') || '');
   const [scopeId, setScopeId] = useState(searchParams.get('entityId') || '');
   const [scopeEntities, setScopeEntities] = useState({
@@ -91,6 +104,16 @@ function AiAssistantWorkspace() {
   });
 
   const messagesContainerRef = useRef(null);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const loadWorkspace = useCallback(async () => {
     if (!activeCompanyId) {
@@ -194,6 +217,7 @@ function AiAssistantWorkspace() {
       const payload = {
         question: q,
         ...(activeConversation?._id ? { conversationId: activeConversation._id } : {}),
+        ...(attachedCsv?._id ? { csvDatasetIds: [attachedCsv._id] } : {}),
         ...(scopeType && scopeId
           ? { contextScope: { entityType: scopeType, entityId: scopeId } }
           : {}),
@@ -295,6 +319,40 @@ function AiAssistantWorkspace() {
     }
   };
 
+  const handleCsvUpload = async (file) => {
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith('.csv')) {
+      toast.error('Please upload a .csv file');
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      toast.error('CSV file exceeds the 10 MB limit');
+      return;
+    }
+    setUploadingCsv(true);
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      if (activeConversation?._id) fd.append('conversationId', activeConversation._id);
+      const res = await apiClient.post('/intelligence/csv-datasets', fd, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      const ds = res?.data?.dataset;
+      if (ds) {
+        setAttachedCsv(ds);
+        toast.success(`CSV ready: ${ds.originalFileName} (${ds.rowCount} rows)`);
+        if (ds.status === 'NEEDS_MAPPING') {
+          setPreviewDataset(ds);
+        }
+      }
+    } catch (err) {
+      toast.error(err.message || 'CSV upload failed');
+    } finally {
+      setUploadingCsv(false);
+      if (csvInputRef.current) csvInputRef.current.value = '';
+    }
+  };
+
   const handleCopyMessage = async (text, index) => {
     try {
       if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
@@ -302,9 +360,31 @@ function AiAssistantWorkspace() {
       }
       setCopiedIndex(index);
       toast.success('Response copied to clipboard');
-      setTimeout(() => setCopiedIndex((cur) => (cur === index ? null : cur)), 2000);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(
+        () => setCopiedIndex((cur) => (cur === index ? null : cur)),
+        2000
+      );
     } catch {
       toast.error('Clipboard copy unavailable in this browser');
+    }
+  };
+
+  const handleDownloadPdf = async (text, index) => {
+    if (pdfIndex !== null) return;
+    setPdfIndex(index);
+    try {
+      await downloadAssistantPdf({
+        title: activeConversation?.title || `ExportAI Report - ${activeCompany?.companyName || 'ExportMate'}`,
+        content: text,
+        language,
+        companyId: activeCompanyId,
+      });
+      toast.success('PDF downloaded');
+    } catch (err) {
+      toast.error(err.message || 'Unable to generate PDF');
+    } finally {
+      setPdfIndex(null);
     }
   };
 
@@ -334,8 +414,8 @@ function AiAssistantWorkspace() {
 
   return (
     <AppShell
-      title="AI Export Copilot"
-      subtitle="Ask export trade questions or inspect your live orders, shipments, documents, and HS codes"
+      title="ExportAI"
+      subtitle="Your AI Trade Assistant — natural conversations, CSV business data analysis, and live trade guidance"
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <div
@@ -628,12 +708,12 @@ function AiAssistantWorkspace() {
             <div ref={messagesContainerRef} className="flex-1 space-y-5 overflow-y-auto px-4 py-5 sm:px-6">
               {messages.length === 0 ? (
                 <div className="mx-auto max-w-2xl space-y-5 py-8 text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#082B4C] text-[#5CE8D5] shadow-sm">
-                    <Sparkles className="h-6 w-6" />
+                  <div className="mx-auto flex justify-center">
+                    <ExportAiLogo size="lg" showOnline />
                   </div>
                   <div className="space-y-1.5">
                     <h2 className="text-lg font-bold text-[#082B4C]">
-                      How can I help with your export operations?
+                      How can ExportAI help today?
                     </h2>
                     <p className="text-xs leading-relaxed text-ink-secondary">
                       Ask trade questions (Incoterms, export docs, customs, HS classification) or inspect your live orders, shipments, quotations, and compliance status.
@@ -678,7 +758,7 @@ function AiAssistantWorkspace() {
                         ) : (
                           <AiResponseRenderer
                             response={msg}
-                            title="ExportMate Copilot"
+                            title="ExportAI"
                             compact
                             headerActions={
                               <>
@@ -699,6 +779,17 @@ function AiAssistantWorkspace() {
                                       Copy
                                     </>
                                   )}
+                                </button>
+
+                                <button
+                                  type="button"
+                                  aria-label="Download PDF"
+                                  disabled={pdfIndex === index}
+                                  onClick={() => handleDownloadPdf(msg.content, index)}
+                                  className="inline-flex items-center gap-1 rounded-full border border-surface-border bg-white px-2 py-0.5 text-[10px] font-medium text-[#082B4C] hover:border-[#08B6A5] disabled:opacity-50"
+                                >
+                                  {pdfIndex === index ? <Loader2 className="h-3 w-3 animate-spin" /> : <FileDown className="h-3 w-3" />}
+                                  {pdfIndex === index ? 'Generating...' : 'Download PDF'}
                                 </button>
 
                                 {isLatestAssistant && (
@@ -761,6 +852,21 @@ function AiAssistantWorkspace() {
               )}
             </div>
 
+            {/* Attachment Preview */}
+            {attachedCsv && (
+              <div className="flex flex-wrap items-center gap-2 border-t border-surface-border bg-[#F8FAFC] px-4 py-2 sm:px-5">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#08B6A5]/45 bg-[#DDF7F2]/50 px-3 py-1 text-xs font-medium text-[#082B4C]">
+                  <FileSpreadsheet className="h-3.5 w-3.5 text-[#078F85]" />
+                  <button type="button" onClick={() => setPreviewDataset(attachedCsv)} className="hover:underline">
+                    {attachedCsv.originalFileName} ({attachedCsv.rowCount} rows)
+                  </button>
+                  <button type="button" aria-label="Detach CSV dataset" onClick={() => setAttachedCsv(null)} className="text-ink-secondary hover:text-rose-600">
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
+
             {/* Clean Input Composer */}
             <div className="border-t border-surface-border bg-white px-4 py-3 sm:px-5">
               <form
@@ -768,15 +874,38 @@ function AiAssistantWorkspace() {
                   e.preventDefault();
                   sendQuestion();
                 }}
-                className="flex gap-2"
+                className="flex items-end gap-2"
               >
                 <input
-                  type="text"
+                  ref={csvInputRef}
+                  type="file"
+                  accept=".csv,text/csv"
+                  className="hidden"
+                  onChange={(e) => handleCsvUpload(e.target.files?.[0])}
+                />
+                <button
+                  type="button"
+                  title="Upload CSV dataset"
+                  aria-label="Upload CSV dataset"
+                  disabled={uploadingCsv || sending || regenerating}
+                  onClick={() => csvInputRef.current?.click()}
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-surface-border bg-[#F8FAFC] text-ink-secondary hover:border-[#08B6A5] hover:bg-[#DDF7F2]/40 hover:text-[#078F85] disabled:opacity-50"
+                >
+                  {uploadingCsv ? <Loader2 className="h-4 w-4 animate-spin" /> : <Paperclip className="h-4 w-4" />}
+                </button>
+                <textarea
+                  rows={1}
                   aria-label="Ask ExportMate Copilot"
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}
-                  placeholder="Ask ExportMate Copilot about orders, shipments, HS codes, or compliance..."
-                  className="min-w-0 flex-1 rounded-xl border border-surface-border bg-[#F8FAFC] px-4 py-2.5 text-sm text-ink-primary placeholder:text-ink-secondary focus:border-[#08B6A5] focus:bg-white focus:outline-none"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                      e.preventDefault();
+                      sendQuestion();
+                    }
+                  }}
+                  placeholder="Ask ExportAI anything about your import-export business..."
+                  className="max-h-32 min-w-0 flex-1 resize-none rounded-xl border border-surface-border bg-[#F8FAFC] px-4 py-2.5 text-sm text-ink-primary placeholder:text-ink-secondary focus:border-[#08B6A5] focus:bg-white focus:outline-none"
                 />
                 {lastFailedAction && (
                   <button
@@ -824,6 +953,18 @@ function AiAssistantWorkspace() {
         confirmLabel="Delete Conversation"
         danger
         loading={deletingConversation}
+      />
+      <CsvDatasetModal
+        open={Boolean(previewDataset)}
+        onClose={() => setPreviewDataset(null)}
+        dataset={previewDataset}
+        onUpdated={(updated) => {
+          setAttachedCsv(updated);
+          setPreviewDataset(updated);
+        }}
+        onDeleted={(id) => {
+          if (attachedCsv?._id === id) setAttachedCsv(null);
+        }}
       />
     </AppShell>
   );

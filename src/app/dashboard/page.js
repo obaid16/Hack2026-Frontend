@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   Activity,
   AlertTriangle,
@@ -51,6 +52,7 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 import { PERMISSIONS } from '@/constants/permissions';
 import { DOCUMENT_STATUS } from '@/constants/statuses';
 import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { useToast } from '@/context/ToastContext';
 import { apiClient } from '@/lib/apiClient';
 import { populateSampleWorkspace } from '@/lib/demoWorkspace';
@@ -97,7 +99,9 @@ const SUGGESTED_PROMPTS = [
 ];
 
 export default function DashboardPage() {
+  const router = useRouter();
   const {
+    loading: authLoading,
     user,
     activeCompanyId,
     activeCompany,
@@ -105,6 +109,14 @@ export default function DashboardPage() {
     switchCompany,
     refreshSession,
   } = useAuth();
+  const { t } = useLanguage();
+  const isSuperAdmin = user?.platformRole === 'PLATFORM_SUPER_ADMIN';
+
+  useEffect(() => {
+    if (!authLoading && isSuperAdmin) {
+      router.replace('/super-admin/dashboard');
+    }
+  }, [authLoading, isSuperAdmin, router]);
   const toast = useToast();
 
   const [loading, setLoading] = useState(true);
@@ -137,6 +149,10 @@ export default function DashboardPage() {
   canRef.current = can;
 
   const loadDashboard = useCallback(async () => {
+    if (isSuperAdmin) {
+      setLoading(false);
+      return;
+    }
     if (!activeCompanyId) {
       setLoading(false);
       return;
@@ -230,7 +246,7 @@ export default function DashboardPage() {
     } finally {
       setLoading(false);
     }
-  }, [activeCompanyId]);
+  }, [activeCompanyId, isSuperAdmin]);
 
   useEffect(() => {
     loadDashboard();
@@ -780,13 +796,24 @@ export default function DashboardPage() {
     }
   };
 
+  if (isSuperAdmin) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#F5F8FA]">
+        <div className="flex items-center gap-2 text-sm text-[#082B4C]">
+          <Loader2 className="h-5 w-5 animate-spin text-[#08B6A5]" />
+          Redirecting to Global Super Admin Dashboard...
+        </div>
+      </div>
+    );
+  }
+
   return (
     <AppShell
-      title="Export Operations Dashboard"
+      title={t('dashboard.title')}
       subtitle={
         activeCompany
           ? `${activeCompany.companyName} · ${activeCompany.country || 'International Trade'}`
-          : 'Your Export Operations Command Center'
+          : t('dashboard.defaultSubtitle')
       }
       actions={
         <div className="flex flex-wrap items-center gap-2">
@@ -796,7 +823,7 @@ export default function DashboardPage() {
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#08B6A5]/40 bg-[#DDF7F2]/60 px-3 py-1.5 text-xs font-semibold text-[#078F85] transition-colors hover:bg-[#DDF7F2]"
             >
               <Bot className="h-3.5 w-3.5" />
-              Ask AI Copilot
+              {t('action.askAi')}
             </Link>
           )}
           <button
@@ -806,7 +833,7 @@ export default function DashboardPage() {
             className="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-white px-3 py-1.5 text-xs font-semibold text-ink-primary transition-colors hover:bg-surface-canvas"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-            Refresh
+            {t('action.refresh')}
           </button>
         </div>
       }

@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "code": "mr",
+    "name": "Marathi",
+    "nativeName": "मराठी",
+    "dir": "ltr",
+    "reviewStatus": "needs_review"
+  },
+  "nav": {
+    "home": "मुख्यपृष्ठ",
+    "about": "आमच्याबद्दल",
+    "features": "वैशिष्ट्ये",
+    "modules": "मॉड्यूल्स",
+    "howItWorks": "हे कसे चालते",
+    "aiCapabilities": "AI क्षमता",
+    "industries": "उद्योग",
+    "pricing": "किंमत",
+    "contact": "संपर्क",
+    "faq": "नेहमीचे प्रश्न",
+    "dashboard": "डॅशबोर्ड",
+    "exportAi": "ExportAI",
+    "company": "कंपनी",
+    "team": "टीम आणि भूमिका",
+    "account": "खाते सेटिंग्ज",
+    "buyers": "खरेदीदार",
+    "suppliers": "पुरवठादार",
+    "products": "उत्पादने",
+    "enquiries": "चौकशी",
+    "quotations": "कोटेशन",
+    "orders": "ऑर्डर",
+    "shipments": "शिपमेंट",
+    "documents": "कागदपत्रे",
+    "docGen": "दस्तऐवज निर्मिती",
+    "validations": "पडताळणी केंद्र",
+    "intelligence": "एक्सपोर्ट इंटेलिजन्स",
+    "automation": "ऑटोमेशन",
+    "auditLogs": "ऑडिट लॉग",
+    "superAdmin": "सुपर अ‍ॅडमिन"
+  },
+  "section": {
+    "Platform": "प्लॅटफॉर्म",
+    "Overview": "आढावा",
+    "Trade Pipeline": "व्यापार पाइपलाइन",
+    "Compliance & AI": "अनुपालन आणि AI",
+    "System": "सिस्टम"
+  },
+  "action": {
+    "signIn": "साइन इन",
+    "getStarted": "सुरू करा",
+    "openDashboard": "डॅशबोर्ड उघडा",
+    "goToDashboard": "डॅशबोर्डवर जा",
+    "exploreFeatures": "वैशिष्ट्ये पहा",
+    "signOut": "साइन आउट",
+    "save": "बदल जतन करा",
+    "saving": "जतन होत आहे...",
+    "cancel": "रद्द करा",
+    "refresh": "रिफ्रेश",
+    "askAi": "AI ला विचारा",
+    "search": "शोधा",
+    "delete": "हटवा",
+    "edit": "संपादित करा",
+    "create": "तयार करा",
+    "back": "मागे",
+    "next": "पुढे",
+    "close": "बंद करा",
+    "confirm": "पुष्टी करा"
+  },
+  "menu": {
+    "publicOverview": "उत्पादन आढावा",
+    "profileSessions": "प्रोफाइल आणि सत्रे",
+    "companySettings": "कंपनी सेटिंग्ज"
+  },
+  "hero": {
+    "badge": "इंटेलिजेंट एक्सपोर्ट ऑपरेशन्स प्लॅटफॉर्म",
+    "title": "तुमचा संपूर्ण निर्यात व्यवसाय. एक स्मार्ट प्लॅटफॉर्म.",
+    "subtitle": "ऑटोमेशन आणि AI मदतीने खरेदीदार, कोटेशन, ऑर्डर, शिपमेंट आणि कागदपत्रे व्यवस्थापित करा.",
+    "trust1": "मल्टी-कंपनी RBAC सुरक्षा",
+    "trust2": "मंजुरीपूर्वी मानवी पुनरावलोकन",
+    "trust3": "A4 PDF मसुदे आणि पडताळणी"
+  },
+  "dashboard": {
+    "title": "निर्यात संचालन डॅशबोर्ड",
+    "defaultSubtitle": "तुमचे निर्यात कमांड सेंटर",
+    "quickStart": "त्वरित सुरुवात"
+  },
+  "sa": {
+    "console": "सुपर अ‍ॅडमिन कन्सोल",
+    "subtitle": "जागतिक मल्टी-टेनंट प्रशासन · थेट MongoDB नोंदी",
+    "accountCountry": "खाते आणि देश",
+    "createCompany": "कंपनी तयार करा",
+    "createAssignAdmin": "अ‍ॅडमिन तयार / नियुक्त करा",
+    "allCompaniesHeading": "सर्व नोंदणीकृत कंपन्या",
+    "nav": {
+      "overview": "आढावा",
+      "companies": "सर्व कंपन्या",
+      "admins": "अ‍ॅडमिन व्यवस्थापन",
+      "users": "सर्व वापरकर्ते",
+      "roles": "भूमिका आणि परवानग्या",
+      "activity": "हालचाली",
+      "audit": "ऑडिट लॉग",
+      "subscriptions": "सदस्यत्व",
+      "inquiries": "संपर्क चौकशी",
+      "settings": "सेटिंग्ज"
+    },
+    "kpi": {
+      "totalCompanies": "एकूण कंपन्या",
+      "activeCompanies": "सक्रिय कंपन्या",
+      "suspendedCompanies": "निलंबित कंपन्या",
+      "totalAdmins": "कंपनी अ‍ॅडमिन",
+      "totalUsers": "नोंदणीकृत वापरकर्ते",
+      "activeUsers": "सक्रिय वापरकर्ते",
+      "pendingInvitations": "प्रलंबित निमंत्रणे",
+      "totalActivity": "एकूण हालचाली"
+    }
+  },
+  "account": {
+    "title": "खाते सेटिंग्ज",
+    "subtitle": "तुमचे प्रोफाइल, देश आणि पसंतीची भाषा व्यवस्थापित करा",
+    "fullName": "पूर्ण नाव",
+    "email": "ईमेल पत्ता",
+    "phone": "फोन नंबर",
+    "country": "देश",
+    "selectCountry": "देश निवडा",
+    "language": "पसंतीची भाषा",
+    "role": "भूमिका",
+    "workspace": "सक्रिय कार्यक्षेत्र",
+    "saved": "खाते सेटिंग्ज जतन केल्या",
+    "emailNote": "सुरक्षेसाठी ईमेल थेट बदलता येत नाही."
+  },
+  "auth": {
+    "welcomeBack": "पुन्हा स्वागत आहे",
+    "signInSubtitle": "तुमच्या ExportMate AI खात्यात साइन इन करा",
+    "createAccount": "खाते तयार करा",
+    "forgotPassword": "पासवर्ड विसरलात?",
+    "noAccount": "खाते नाही का?",
+    "haveAccount": "आधीच खाते आहे का?"
+  },
+  "team": {
+    "title": "टीम, निमंत्रणे आणि भूमिका",
+    "subtitle": "केवळ या कार्यक्षेत्रासाठी सदस्य व भूमिका व्यवस्थापित करा",
+    "singleAdminNote": "प्रत्येक कार्यक्षेत्रात फक्त एकच अ‍ॅडमिन असतो."
+  },
+  "exportAI": {
+    "placeholder": "ExportAI ला आयात-निर्यात व्यवसायाबद्दल विचारा...",
+    "send": "पाठवा",
+    "stop": "थांबवा",
+    "newChat": "नवीन चॅट"
+  },
+  "common": {
+    "loading": "लोड होत आहे...",
+    "empty": "कोणतीही नोंद नाही",
+    "error": "काहीतरी चुकले",
+    "accessDenied": "प्रवेश नाकारला",
+    "searchLanguage": "भाषा शोधा...",
+    "international": "आंतरराष्ट्रीय भाषा",
+    "indian": "भारतीय भाषा",
+    "reviewNote": "कायदेशीर संज्ञांसाठी मानवी पडताळणी आवश्यक"
+  },
+  "lang": {
+    "label": "भाषा"
+  }
+}

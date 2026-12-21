@@ -6,6 +6,7 @@ import {
   getBackendBaseUrl,
   isBackendTimeoutError,
   isSecureRequest,
+  isTransientHtmlGatewayResponse,
   readServerAuthCookies,
   refreshAccessTokens,
   resolveProxyTimeoutMs,
@@ -86,23 +87,22 @@ async function handleProxy(request, context) {
     }
 
     const canRetryIdempotent = method === 'GET' || method === 'HEAD';
+    const retryDelays = [1000, 2000, 3500];
     let backendRes;
-    try {
-      backendRes = await forwardRequest(accessToken);
-      if (
-        canRetryIdempotent &&
-        (backendRes.status === 502 || backendRes.status === 503) &&
-        !(backendRes.headers.get('content-type') || '').includes('application/json')
-      ) {
-        await new Promise((r) => setTimeout(r, 800));
+    for (let attempt = 0; attempt <= retryDelays.length; attempt += 1) {
+      try {
         backendRes = await forwardRequest(accessToken);
-      }
-    } catch (firstErr) {
-      if (canRetryIdempotent && !isBackendTimeoutError(firstErr)) {
-        await new Promise((r) => setTimeout(r, 800));
-        backendRes = await forwardRequest(accessToken);
-      } else {
-        throw firstErr;
+        if (attempt < retryDelays.length && isTransientHtmlGatewayResponse(backendRes)) {
+          await new Promise((r) => setTimeout(r, retryDelays[attempt]));
+          continue;
+        }
+        break;
+      } catch (reqErr) {
+        if (canRetryIdempotent && attempt < retryDelays.length && !isBackendTimeoutError(reqErr)) {
+          await new Promise((r) => setTimeout(r, retryDelays[attempt]));
+          continue;
+        }
+        throw reqErr;
       }
     }
 
@@ -120,11 +120,7 @@ async function handleProxy(request, context) {
       }
     }
 
-    const upstreamContentType = (backendRes.headers.get('content-type') || '').toLowerCase();
-    if (
-      (backendRes.status === 502 || backendRes.status === 503) &&
-      !upstreamContentType.includes('application/json')
-    ) {
+    if (isTransientHtmlGatewayResponse(backendRes)) {
       return errorJsonResponse(
         502,
         'Backend service is waking up or temporarily unavailable. Please retry in a few seconds.',

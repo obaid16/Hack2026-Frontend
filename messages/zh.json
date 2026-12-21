@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "code": "zh",
+    "name": "Chinese (Simplified)",
+    "nativeName": "中文 (简体)",
+    "dir": "ltr",
+    "reviewStatus": "needs_review"
+  },
+  "nav": {
+    "home": "首页",
+    "about": "关于我们",
+    "features": "功能",
+    "modules": "模块",
+    "howItWorks": "工作流程",
+    "aiCapabilities": "AI 能力",
+    "industries": "行业",
+    "pricing": "定价",
+    "contact": "联系我们",
+    "faq": "常见问题",
+    "dashboard": "仪表盘",
+    "exportAi": "ExportAI",
+    "company": "公司",
+    "team": "团队与角色",
+    "account": "账户设置",
+    "buyers": "买家",
+    "suppliers": "供应商",
+    "products": "产品",
+    "enquiries": "询盘",
+    "quotations": "报价单",
+    "orders": "订单",
+    "shipments": "货运",
+    "documents": "单据",
+    "docGen": "单据生成",
+    "validations": "校验中心",
+    "intelligence": "出口智能",
+    "automation": "自动化与集成",
+    "auditLogs": "审计日志",
+    "superAdmin": "超级管理员"
+  },
+  "section": {
+    "Platform": "平台",
+    "Overview": "概览",
+    "Trade Pipeline": "贸易流程",
+    "Compliance & AI": "合规与 AI",
+    "System": "系统"
+  },
+  "action": {
+    "signIn": "登录",
+    "getStarted": "立即开始",
+    "openDashboard": "打开仪表盘",
+    "goToDashboard": "前往仪表盘",
+    "exploreFeatures": "探索功能",
+    "signOut": "退出登录",
+    "save": "保存更改",
+    "saving": "保存中...",
+    "cancel": "取消",
+    "refresh": "刷新",
+    "askAi": "询问 AI 助手",
+    "search": "搜索",
+    "delete": "删除",
+    "edit": "编辑",
+    "create": "创建",
+    "back": "返回",
+    "next": "下一步",
+    "close": "关闭",
+    "confirm": "确认"
+  },
+  "menu": {
+    "publicOverview": "产品概览",
+    "profileSessions": "个人资料与会话",
+    "companySettings": "公司设置"
+  },
+  "hero": {
+    "badge": "智能出口运营平台",
+    "title": "您的全部出口业务。一个智能平台。",
+    "subtitle": "通过智能自动化与 AI 助手管理买家、报价单、订单、货运和出口单据。",
+    "trust1": "多公司 RBAC 隔离",
+    "trust2": "审批前人工复核",
+    "trust3": "A4 PDF 草稿与校验"
+  },
+  "dashboard": {
+    "title": "出口运营仪表盘",
+    "defaultSubtitle": "您的出口运营指挥中心",
+    "quickStart": "工作区快速开始"
+  },
+  "sa": {
+    "console": "超级管理员控制台",
+    "subtitle": "全局多租户平台管理 · 实时 MongoDB 数据",
+    "accountCountry": "账户与国家",
+    "createCompany": "创建公司",
+    "createAssignAdmin": "创建 / 分配管理员",
+    "allCompaniesHeading": "所有注册公司",
+    "nav": {
+      "overview": "概览",
+      "companies": "所有公司",
+      "admins": "管理员管理",
+      "users": "所有用户",
+      "roles": "角色与权限",
+      "activity": "平台动态",
+      "audit": "审计日志",
+      "subscriptions": "订阅管理",
+      "inquiries": "联系咨询",
+      "settings": "平台设置"
+    },
+    "kpi": {
+      "totalCompanies": "公司总数",
+      "activeCompanies": "活跃公司",
+      "suspendedCompanies": "已暂停公司",
+      "totalAdmins": "公司管理员",
+      "totalUsers": "注册用户总数",
+      "activeUsers": "活跃用户",
+      "pendingInvitations": "待接受邀请",
+      "totalActivity": "平台活动总数"
+    }
+  },
+  "account": {
+    "title": "账户设置",
+    "subtitle": "管理您的个人资料、国家/地区及平台偏好语言",
+    "fullName": "全名",
+    "email": "电子邮箱",
+    "phone": "电话号码",
+    "country": "国家 / 地区",
+    "selectCountry": "请选择您的国家/地区",
+    "language": "偏好语言",
+    "role": "平台角色",
+    "workspace": "当前工作区",
+    "saved": "账户资料与语言偏好已保存",
+    "emailNote": "出于安全考虑，无法直接修改电子邮箱。"
+  },
+  "auth": {
+    "welcomeBack": "欢迎回来",
+    "signInSubtitle": "登录您的 ExportMate AI 账户",
+    "createAccount": "创建账户",
+    "forgotPassword": "忘记密码？",
+    "noAccount": "还没有账户？",
+    "haveAccount": "已有账户？"
+  },
+  "team": {
+    "title": "团队、邀请与角色",
+    "subtitle": "仅在此工作区管理成员和自定义角色",
+    "singleAdminNote": "每个工作区仅限一名管理员。"
+  },
+  "exportAI": {
+    "placeholder": "向 ExportAI 询问任何进出口业务问题...",
+    "send": "发送",
+    "stop": "停止",
+    "newChat": "新对话"
+  },
+  "common": {
+    "loading": "加载中...",
+    "empty": "暂无记录",
+    "error": "出错了",
+    "accessDenied": "无访问权限",
+    "searchLanguage": "搜索语言...",
+    "international": "国际语言",
+    "indian": "印度语言",
+    "reviewNote": "法规术语建议人工确认"
+  },
+  "lang": {
+    "label": "语言"
+  }
+}

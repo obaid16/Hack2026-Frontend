@@ -89,7 +89,24 @@ function normalizeAxiosError(error) {
 
 apiClient.interceptors.response.use(
   (response) => response.data,
-  (error) => Promise.reject(normalizeAxiosError(error))
+  async (error) => {
+    const config = error?.config;
+    const method = (config?.method || 'get').toLowerCase();
+    const status = error?.response?.status;
+    const isTransientGateway = status === 502 || status === 503;
+    const isNetworkError = !error?.response && error?.code !== 'ECONNABORTED';
+    if (
+      config &&
+      (method === 'get' || method === 'head') &&
+      !config._retriedGateway &&
+      (isTransientGateway || isNetworkError)
+    ) {
+      config._retriedGateway = true;
+      await new Promise((r) => setTimeout(r, 1200));
+      return apiClient.request(config);
+    }
+    return Promise.reject(normalizeAxiosError(error));
+  }
 );
 
 authClient.interceptors.response.use(

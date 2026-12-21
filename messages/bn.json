@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "code": "bn",
+    "name": "Bengali",
+    "nativeName": "বাংলা",
+    "dir": "ltr",
+    "reviewStatus": "needs_review"
+  },
+  "nav": {
+    "home": "হোম",
+    "about": "আমাদের সম্পর্কে",
+    "features": "বৈশিষ্ট্য",
+    "modules": "মডিউল",
+    "howItWorks": "কীভাবে কাজ করে",
+    "aiCapabilities": "AI ক্ষমতা",
+    "industries": "শিল্প",
+    "pricing": "মূল্য",
+    "contact": "যোগাযোগ",
+    "faq": "প্রশ্নোত্তর",
+    "dashboard": "ড্যাশবোর্ড",
+    "exportAi": "ExportAI",
+    "company": "কোম্পানি",
+    "team": "টিম ও ভূমিকা",
+    "account": "অ্যাকাউন্ট সেটিংস",
+    "buyers": "ক্রেতা",
+    "suppliers": "সরবরাহকারী",
+    "products": "পণ্য",
+    "enquiries": "অনুসন্ধান",
+    "quotations": "কোটেশন",
+    "orders": "অর্ডার",
+    "shipments": "শিপমেন্ট",
+    "documents": "নথিপত্র",
+    "docGen": "নথি তৈরি",
+    "validations": "যাচাই কেন্দ্র",
+    "intelligence": "এক্সপোর্ট ইন্টেলিজেন্স",
+    "automation": "অটোমেশন",
+    "auditLogs": "অডিট লগ",
+    "superAdmin": "সুপার অ্যাডমিন"
+  },
+  "section": {
+    "Platform": "প্ল্যাটফর্ম",
+    "Overview": "সারসংক্ষেপ",
+    "Trade Pipeline": "বাণিজ্য পাইপলাইন",
+    "Compliance & AI": "কমপ্লায়েন্স ও AI",
+    "System": "সিস্টেম"
+  },
+  "action": {
+    "signIn": "সাইন ইন",
+    "getStarted": "শুরু করুন",
+    "openDashboard": "ড্যাশবোর্ড খুলুন",
+    "goToDashboard": "ড্যাশবোর্ডে যান",
+    "exploreFeatures": "বৈশিষ্ট্য দেখুন",
+    "signOut": "সাইন আউট",
+    "save": "পরিবর্তন সংরক্ষণ করুন",
+    "saving": "সংরক্ষণ হচ্ছে...",
+    "cancel": "বাতিল",
+    "refresh": "রিফ্রেশ",
+    "askAi": "AI-কে জিজ্ঞাসা করুন",
+    "search": "খুঁজুন",
+    "delete": "মুছুন",
+    "edit": "সম্পাদনা",
+    "create": "তৈরি করুন",
+    "back": "পিছনে",
+    "next": "পরবর্তী",
+    "close": "বন্ধ",
+    "confirm": "নিশ্চিত করুন"
+  },
+  "menu": {
+    "publicOverview": "পণ্য সারসংক্ষেপ",
+    "profileSessions": "প্রোফাইল ও সেশন",
+    "companySettings": "কোম্পানি সেটিংস"
+  },
+  "hero": {
+    "badge": "বুদ্ধিমান রপ্তানি অপারেশন প্ল্যাটফর্ম",
+    "title": "আপনার সম্পূর্ণ রপ্তানি ব্যবসা। একটি স্মার্ট প্ল্যাটফর্ম।",
+    "subtitle": "অটোমেশন ও AI সহায়তায় ক্রেতা, কোটেশন, অর্ডার, শিপমেন্ট ও নথিপত্র পরিচালনা করুন।",
+    "trust1": "মাল্টি-কোম্পানি RBAC নিরাপত্তা",
+    "trust2": "অনুমোদনের আগে মানব পর্যালোচনা",
+    "trust3": "A4 PDF খসড়া ও যাচাই"
+  },
+  "dashboard": {
+    "title": "রপ্তানি অপারেশন ড্যাশবোর্ড",
+    "defaultSubtitle": "আপনার রপ্তানি কমান্ড সেন্টার",
+    "quickStart": "দ্রুত শুরু"
+  },
+  "sa": {
+    "console": "সুপার অ্যাডমিন কনসোল",
+    "subtitle": "গ্লোবাল মাল্টি-টেন্যান্ট প্রশাসন · লাইভ MongoDB ডেটা",
+    "accountCountry": "অ্যাকাউন্ট ও দেশ",
+    "createCompany": "কোম্পানি তৈরি করুন",
+    "createAssignAdmin": "অ্যাডমিন তৈরি / নিয়োগ",
+    "allCompaniesHeading": "সকল নিবন্ধিত কোম্পানি",
+    "nav": {
+      "overview": "সারসংক্ষেপ",
+      "companies": "সকল কোম্পানি",
+      "admins": "অ্যাডমিন ব্যবস্থাপনা",
+      "users": "সকল ব্যবহারকারী",
+      "roles": "ভূমিকা ও অনুমতি",
+      "activity": "কার্যকলাপ",
+      "audit": "অডিট লগ",
+      "subscriptions": "সাবস্ক্রিপশন",
+      "inquiries": "যোগাযোগ অনুসন্ধান",
+      "settings": "সেটিংস"
+    },
+    "kpi": {
+      "totalCompanies": "মোট কোম্পানি",
+      "activeCompanies": "সক্রিয়",
+      "suspendedCompanies": "স্থগিত",
+      "totalAdmins": "কোম্পানি অ্যাডমিন",
+      "totalUsers": "মোট ব্যবহারকারী",
+      "activeUsers": "সক্রিয় ব্যবহারকারী",
+      "pendingInvitations": "অপেক্ষমাণ আমন্ত্রণ",
+      "totalActivity": "মোট কার্যকলাপ"
+    }
+  },
+  "account": {
+    "title": "অ্যাকাউন্ট সেটিংস",
+    "subtitle": "আপনার প্রোফাইল, দেশ ও পছন্দের ভাষা পরিচালনা করুন",
+    "fullName": "পূর্ণ নাম",
+    "email": "ইমেইল ঠিকানা",
+    "phone": "ফোন নম্বর",
+    "country": "দেশ",
+    "selectCountry": "দেশ নির্বাচন করুন",
+    "language": "পছন্দের ভাষা",
+    "role": "প্ল্যাটফর্ম ভূমিকা",
+    "workspace": "সক্রিয় ওয়ার্কস্পেস",
+    "saved": "অ্যাকাউন্ট সেটিংস সংরক্ষিত হয়েছে",
+    "emailNote": "নিরাপত্তার কারণে ইমেইল সরাসরি পরিবর্তন করা যায় না।"
+  },
+  "auth": {
+    "welcomeBack": "পুনরায় স্বাগতম",
+    "signInSubtitle": "আপনার ExportMate AI অ্যাকাউন্টে সাইন ইন করুন",
+    "createAccount": "অ্যাকাউন্ট তৈরি করুন",
+    "forgotPassword": "পাসওয়ার্ড ভুলে গেছেন?",
+    "noAccount": "অ্যাকাউন্ট নেই?",
+    "haveAccount": "ইতিমধ্যেই অ্যাকাউন্ট আছে?"
+  },
+  "team": {
+    "title": "টিম, আমন্ত্রণ ও ভূমিকা",
+    "subtitle": "শুধুমাত্র এই ওয়ার্কস্পেসের সদস্য ও ভূমিকা পরিচালনা করুন",
+    "singleAdminNote": "প্রতিটি ওয়ার্কস্পেসে কেবল একজন অ্যাডমিন থাকে।"
+  },
+  "exportAI": {
+    "placeholder": "ExportAI-কে আমদানি-রপ্তানি সম্পর্কে জিজ্ঞাসা করুন...",
+    "send": "পাঠান",
+    "stop": "থামুন",
+    "newChat": "নতুন চ্যাট"
+  },
+  "common": {
+    "loading": "লোড হচ্ছে...",
+    "empty": "কোনো রেকর্ড নেই",
+    "error": "কিছু ভুল হয়েছে",
+    "accessDenied": "প্রবেশাধিকার নেই",
+    "searchLanguage": "ভাষা খুঁজুন...",
+    "international": "আন্তর্জাতিক ভাষা",
+    "indian": "ভারতীয় ভাষা",
+    "reviewNote": "আইনি শব্দের জন্য মানব যাচাই সুপারিশ করা হয়"
+  },
+  "lang": {
+    "label": "ভাষা"
+  }
+}

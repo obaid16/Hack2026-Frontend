@@ -3,6 +3,11 @@ const CURRENCY_LOCALES = {
   GBP: 'en-GB',
   EUR: 'en-IE',
   USD: 'en-US',
+  AED: 'en-AE',
+  JPY: 'ja-JP',
+  CNY: 'zh-CN',
+  CAD: 'en-CA',
+  AUD: 'en-AU',
 };
 
 export function normalizeCurrencyCode(currency) {
@@ -12,18 +17,29 @@ export function normalizeCurrencyCode(currency) {
   return code;
 }
 
-export function formatNumber(value, decimals = 2) {
+export function formatNumber(value, decimals = 2, locale = 'en-US') {
   if (value === null || value === undefined || typeof value === 'boolean') return '—';
   if (typeof value === 'string' && value.trim() === '') return '—';
   const num = Number(value);
   if (!Number.isFinite(num)) return '—';
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat(locale || 'en-US', {
     minimumFractionDigits: 0,
     maximumFractionDigits: decimals,
   }).format(num);
 }
 
-export function formatCurrency(amount, currency) {
+export function formatPercent(value, decimals = 1, locale = 'en-US') {
+  if (value === null || value === undefined || typeof value === 'boolean') return '—';
+  const num = Number(value);
+  if (!Number.isFinite(num)) return '—';
+  return new Intl.NumberFormat(locale || 'en-US', {
+    style: 'percent',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: decimals,
+  }).format(num / 100);
+}
+
+export function formatCurrency(amount, currency, localeOverride = null) {
   if (amount === null || amount === undefined || typeof amount === 'boolean') return '—';
   if (typeof amount === 'string' && amount.trim() === '') return '—';
   const num = Number(amount);
@@ -32,11 +48,11 @@ export function formatCurrency(amount, currency) {
   const code = normalizeCurrencyCode(currency);
   if (!code) {
     const rawCur = typeof currency === 'string' ? currency.trim() : '';
-    const formatted = formatNumber(num, 2);
+    const formatted = formatNumber(num, 2, localeOverride || 'en-US');
     return rawCur ? `${formatted} (${rawCur})` : `${formatted} (Unassigned Currency)`;
   }
 
-  const locale = CURRENCY_LOCALES[code] || 'en-US';
+  const locale = localeOverride || CURRENCY_LOCALES[code] || 'en-US';
   try {
     return new Intl.NumberFormat(locale, {
       style: 'currency',
@@ -49,14 +65,15 @@ export function formatCurrency(amount, currency) {
   }
 }
 
-export function formatDate(value, withTime = false) {
+export function formatDate(value, withTime = false, locale = 'en-US', timeZone = undefined) {
   if (!value) return '—';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return String(value);
-  return date.toLocaleDateString('en-US', {
+  return date.toLocaleDateString(locale || 'en-US', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
+    ...(timeZone ? { timeZone } : {}),
     ...(withTime ? { hour: '2-digit', minute: '2-digit' } : {}),
   });
 }

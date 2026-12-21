@@ -220,7 +220,7 @@ describe('Phase 10 Stage 2 Task 3 – RBAC, URL Tab Sync, Forms & AppShell', () 
 
     window.history.replaceState(null, '', '/ai-assistant?tab=chat');
     fireEvent(window, new PopStateEvent('popstate'));
-    expect(await screen.findByPlaceholderText(/Ask ExportMate Copilot/i)).toBeInTheDocument();
+    expect(await screen.findByPlaceholderText(/Ask ExportAI/i)).toBeInTheDocument();
   });
 
   it('6. Business and Intelligence forms expose all editable payload fields visibly and submit exact user values', async () => {

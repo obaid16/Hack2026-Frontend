@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "code": "fr",
+    "name": "French",
+    "nativeName": "Français",
+    "dir": "ltr",
+    "reviewStatus": "needs_review"
+  },
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "features": "Fonctionnalités",
+    "modules": "Modules",
+    "howItWorks": "Fonctionnement",
+    "aiCapabilities": "Capacités IA",
+    "industries": "Secteurs",
+    "pricing": "Tarifs",
+    "contact": "Contact",
+    "faq": "FAQ",
+    "dashboard": "Tableau de bord",
+    "exportAi": "ExportAI",
+    "company": "Entreprise",
+    "team": "Équipe et Rôles",
+    "account": "Paramètres du Compte",
+    "buyers": "Acheteurs",
+    "suppliers": "Fournisseurs",
+    "products": "Produits",
+    "enquiries": "Demandes",
+    "quotations": "Devis",
+    "orders": "Commandes",
+    "shipments": "Expéditions",
+    "documents": "Documents",
+    "docGen": "Génération de Documents",
+    "validations": "Centre de Validation",
+    "intelligence": "Intelligence Export",
+    "automation": "Automatisation",
+    "auditLogs": "Journal d’Audit",
+    "superAdmin": "Super Admin"
+  },
+  "section": {
+    "Platform": "Plateforme",
+    "Overview": "Aperçu",
+    "Trade Pipeline": "Pipeline Commercial",
+    "Compliance & AI": "Conformité & IA",
+    "System": "Système"
+  },
+  "action": {
+    "signIn": "Connexion",
+    "getStarted": "Commencer",
+    "openDashboard": "Ouvrir le Tableau de Bord",
+    "goToDashboard": "Aller au Tableau de Bord",
+    "exploreFeatures": "Explorer les Fonctions",
+    "signOut": "Déconnexion",
+    "save": "Enregistrer",
+    "saving": "Enregistrement...",
+    "cancel": "Annuler",
+    "refresh": "Actualiser",
+    "askAi": "Demander à l’IA",
+    "search": "Rechercher",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "create": "Créer",
+    "back": "Retour",
+    "next": "Suivant",
+    "close": "Fermer",
+    "confirm": "Confirmer"
+  },
+  "menu": {
+    "publicOverview": "Présentation Publique",
+    "profileSessions": "Profil et Sessions",
+    "companySettings": "Paramètres Entreprise"
+  },
+  "hero": {
+    "badge": "Plateforme Intelligente des Opérations Export",
+    "title": "Toute votre Activité Export. Une Plateforme Intelligente.",
+    "subtitle": "Gérez acheteurs, devis, commandes, expéditions et documents d’export avec automatisation et IA.",
+    "trust1": "Isolation RBAC multi-entreprises",
+    "trust2": "Validation humaine avant approbation",
+    "trust3": "Brouillons PDF A4 et contrôle"
+  },
+  "dashboard": {
+    "title": "Tableau de Bord Export",
+    "defaultSubtitle": "Votre Centre de Commande Export",
+    "quickStart": "Démarrage Rapide"
+  },
+  "sa": {
+    "console": "Console Super Admin",
+    "subtitle": "Administration globale multi-locataires · Données MongoDB en direct",
+    "accountCountry": "Compte et Pays",
+    "createCompany": "Créer une Entreprise",
+    "createAssignAdmin": "Créer / Assigner Admin",
+    "allCompaniesHeading": "Toutes les Entreprises Enregistrées",
+    "nav": {
+      "overview": "Aperçu",
+      "companies": "Toutes les Entreprises",
+      "admins": "Gestion des Admins",
+      "users": "Tous les Utilisateurs",
+      "roles": "Rôles et Permissions",
+      "activity": "Activité Plateforme",
+      "audit": "Journal d’Audit",
+      "subscriptions": "Abonnements",
+      "inquiries": "Demandes de Contact",
+      "settings": "Paramètres Plateforme"
+    },
+    "kpi": {
+      "totalCompanies": "Total Entreprises",
+      "activeCompanies": "Entreprises Actives",
+      "suspendedCompanies": "Entreprises Suspendues",
+      "totalAdmins": "Admins Entreprise",
+      "totalUsers": "Utilisateurs Inscrits",
+      "activeUsers": "Utilisateurs Actifs",
+      "pendingInvitations": "Invitations en Attente",
+      "totalActivity": "Activité Totale"
+    }
+  },
+  "account": {
+    "title": "Paramètres du Compte",
+    "subtitle": "Gérez votre profil, votre pays et la langue préférée",
+    "fullName": "Nom Complet",
+    "email": "Adresse E-mail",
+    "phone": "Téléphone",
+    "country": "Pays",
+    "selectCountry": "Sélectionnez votre pays",
+    "language": "Langue Préférée",
+    "role": "Rôle Plateforme",
+    "workspace": "Espace Actif",
+    "saved": "Profil et préférences linguistiques enregistrés",
+    "emailNote": "L’adresse e-mail ne peut pas être modifiée directement pour des raisons de sécurité."
+  },
+  "auth": {
+    "welcomeBack": "Bon retour",
+    "signInSubtitle": "Connectez-vous à votre compte ExportMate AI",
+    "createAccount": "Créer un Compte",
+    "forgotPassword": "Mot de passe oublié ?",
+    "noAccount": "Pas encore de compte ?",
+    "haveAccount": "Vous avez déjà un compte ?"
+  },
+  "team": {
+    "title": "Équipe, Invitations et Rôles",
+    "subtitle": "Gérez les membres, invitations et rôles limités à cet espace",
+    "singleAdminNote": "Chaque espace dispose d’un seul Admin. Les rôles personnalisés s’appliquent uniquement ici."
+  },
+  "exportAI": {
+    "placeholder": "Posez une question à ExportAI sur votre commerce international...",
+    "send": "Envoyer",
+    "stop": "Arrêter",
+    "newChat": "Nouveau Chat"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "empty": "Aucun enregistrement",
+    "error": "Une erreur est survenue",
+    "accessDenied": "Accès refusé",
+    "searchLanguage": "Rechercher une langue...",
+    "international": "Langues Internationales",
+    "indian": "Langues Indiennes",
+    "reviewNote": "Vérification humaine recommandée pour les termes réglementaires"
+  },
+  "lang": {
+    "label": "Langue"
+  }
+}

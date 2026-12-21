@@ -10,7 +10,7 @@ import {
   setAuthCookies,
 } from '@/lib/serverAuth';
 
-export const maxDuration = 30;
+export const maxDuration = 60;
 
 function unauthenticatedSessionResponse(request, { clearCookies = false } = {}) {
   const res = NextResponse.json({

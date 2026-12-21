@@ -7,12 +7,14 @@ import { ArrowRight, Building2, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-
 import { AuthShell } from '@/components/auth/AuthShell';
 import { ErrorAlert } from '@/components/ui/States';
 import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { useToast } from '@/context/ToastContext';
 
 function LoginForm({ demoEnabled = false }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const toast = useToast();
+  const { t } = useLanguage();
   const { authenticated, user, login, logout, demoLogin } = useAuth();
 
   const [email, setEmail] = useState('');
@@ -24,13 +26,23 @@ function LoginForm({ demoEnabled = false }) {
   const [error, setError] = useState('');
 
   const explicitNext = searchParams.get('next');
-  const nextUrl = explicitNext || '/dashboard';
+
+  const resolveDestination = (targetUser) => {
+    const isSuper = targetUser?.platformRole === 'PLATFORM_SUPER_ADMIN';
+    if (isSuper) {
+      if (explicitNext && explicitNext.startsWith('/super-admin')) return explicitNext;
+      return '/super-admin/dashboard';
+    }
+    if (explicitNext && !explicitNext.startsWith('/super-admin')) return explicitNext;
+    return '/dashboard';
+  };
 
   useEffect(() => {
     if (authenticated && explicitNext) {
-      router.replace(explicitNext);
+      router.replace(resolveDestination(user));
     }
-  }, [authenticated, explicitNext, router]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authenticated, explicitNext, router, user?.platformRole]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -42,9 +54,9 @@ function LoginForm({ demoEnabled = false }) {
 
     setSubmitting(true);
     try {
-      await login({ email: email.trim(), password, rememberMe });
+      const data = await login({ email: email.trim(), password, rememberMe });
       toast.success('Signed in to ExportMate AI');
-      router.replace(nextUrl);
+      router.replace(resolveDestination(data?.user));
     } catch (err) {
       setError(err.message || 'Invalid credentials');
     } finally {
@@ -57,9 +69,9 @@ function LoginForm({ demoEnabled = false }) {
     setError('');
     setDemoLoading(true);
     try {
-      await demoLogin();
+      const data = await demoLogin();
       toast.success('Signed into isolated demo workspace');
-      router.replace(nextUrl);
+      router.replace(resolveDestination(data?.user));
     } catch (err) {
       setError(err.message || 'Demo access is unavailable');
     } finally {
@@ -69,8 +81,8 @@ function LoginForm({ demoEnabled = false }) {
 
   return (
     <AuthShell
-      title="Welcome Back 👋"
-      subtitle="Sign in to your ExportMate AI account"
+      title={`${t('auth.welcomeBack')} 👋`}
+      subtitle={t('auth.signInSubtitle')}
       footer={
         <span>
           Don&apos;t have an account?{' '}
@@ -88,10 +100,10 @@ function LoginForm({ demoEnabled = false }) {
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
               <Link
-                href="/dashboard"
+                href={user?.platformRole === 'PLATFORM_SUPER_ADMIN' ? '/super-admin/dashboard' : '/dashboard'}
                 className="rounded-lg bg-[#08B6A5] px-3 py-1.5 font-semibold text-white hover:bg-[#078F85]"
               >
-                Continue to Dashboard
+                {user?.platformRole === 'PLATFORM_SUPER_ADMIN' ? 'Open Super Admin Dashboard' : 'Continue to Dashboard'}
               </Link>
               <button
                 type="button"

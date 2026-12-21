@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "code": "ru",
+    "name": "Russian",
+    "nativeName": "Русский",
+    "dir": "ltr",
+    "reviewStatus": "needs_review"
+  },
+  "nav": {
+    "home": "Главная",
+    "about": "О нас",
+    "features": "Функции",
+    "modules": "Модули",
+    "howItWorks": "Как это работает",
+    "aiCapabilities": "Возможности ИИ",
+    "industries": "Отрасли",
+    "pricing": "Тарифы",
+    "contact": "Контакты",
+    "faq": "FAQ",
+    "dashboard": "Панель",
+    "exportAi": "ExportAI",
+    "company": "Компания",
+    "team": "Команда и роли",
+    "account": "Настройки аккаунта",
+    "buyers": "Покупатели",
+    "suppliers": "Поставщики",
+    "products": "Товары",
+    "enquiries": "Запросы",
+    "quotations": "Предложения",
+    "orders": "Заказы",
+    "shipments": "Отгрузки",
+    "documents": "Документы",
+    "docGen": "Генерация документов",
+    "validations": "Центр проверки",
+    "intelligence": "Экспортная аналитика",
+    "automation": "Автоматизация",
+    "auditLogs": "Журнал аудита",
+    "superAdmin": "Супер-админ"
+  },
+  "section": {
+    "Platform": "Платформа",
+    "Overview": "Обзор",
+    "Trade Pipeline": "Торговая воронка",
+    "Compliance & AI": "Комплаенс и ИИ",
+    "System": "Система"
+  },
+  "action": {
+    "signIn": "Войти",
+    "getStarted": "Начать",
+    "openDashboard": "Открыть панель",
+    "goToDashboard": "К панели",
+    "exploreFeatures": "Смотреть функции",
+    "signOut": "Выйти",
+    "save": "Сохранить",
+    "saving": "Сохранение...",
+    "cancel": "Отмена",
+    "refresh": "Обновить",
+    "askAi": "Спросить ИИ",
+    "search": "Поиск",
+    "delete": "Удалить",
+    "edit": "Изменить",
+    "create": "Создать",
+    "back": "Назад",
+    "next": "Далее",
+    "close": "Закрыть",
+    "confirm": "Подтвердить"
+  },
+  "menu": {
+    "publicOverview": "Обзор продукта",
+    "profileSessions": "Профиль и сессии",
+    "companySettings": "Настройки компании"
+  },
+  "hero": {
+    "badge": "Интеллектуальная платформа экспортных операций",
+    "title": "Весь экспортный бизнес. Одна умная платформа.",
+    "subtitle": "Управляйте покупателями, котировками, заказами, отгрузками и документами с автоматизацией и ИИ.",
+    "trust1": "Изоляция RBAC для компаний",
+    "trust2": "Проверка человеком до утверждения",
+    "trust3": "Черновики PDF A4 и контроль"
+  },
+  "dashboard": {
+    "title": "Панель экспортных операций",
+    "defaultSubtitle": "Ваш центр управления экспортом",
+    "quickStart": "Быстрый старт"
+  },
+  "sa": {
+    "console": "Консоль супер-админа",
+    "subtitle": "Глобальное управление платформой · Данные MongoDB",
+    "accountCountry": "Аккаунт и страна",
+    "createCompany": "Создать компанию",
+    "createAssignAdmin": "Создать / назначить админа",
+    "allCompaniesHeading": "Все зарегистрированные компании",
+    "nav": {
+      "overview": "Обзор",
+      "companies": "Все компании",
+      "admins": "Администраторы",
+      "users": "Все пользователи",
+      "roles": "Роли и права",
+      "activity": "Активность",
+      "audit": "Аудит",
+      "subscriptions": "Подписки",
+      "inquiries": "Обращения",
+      "settings": "Настройки"
+    },
+    "kpi": {
+      "totalCompanies": "Всего компаний",
+      "activeCompanies": "Активные",
+      "suspendedCompanies": "Приостановлены",
+      "totalAdmins": "Админы компаний",
+      "totalUsers": "Пользователей",
+      "activeUsers": "Активные",
+      "pendingInvitations": "Ожидающие приглашения",
+      "totalActivity": "Вся активность"
+    }
+  },
+  "account": {
+    "title": "Настройки аккаунта",
+    "subtitle": "Управление профилем, страной и языком",
+    "fullName": "Полное имя",
+    "email": "Эл. почта",
+    "phone": "Телефон",
+    "country": "Страна",
+    "selectCountry": "Выберите страну",
+    "language": "Предпочитаемый язык",
+    "role": "Роль платформы",
+    "workspace": "Активное пространство",
+    "saved": "Настройки аккаунта сохранены",
+    "emailNote": "Эл. почту нельзя изменить напрямую в целях безопасности."
+  },
+  "auth": {
+    "welcomeBack": "С возвращением",
+    "signInSubtitle": "Войдите в ExportMate AI",
+    "createAccount": "Создать аккаунт",
+    "forgotPassword": "Забыли пароль?",
+    "noAccount": "Нет аккаунта?",
+    "haveAccount": "Уже есть аккаунт?"
+  },
+  "team": {
+    "title": "Команда, приглашения и роли",
+    "subtitle": "Управление участниками и ролями этого пространства",
+    "singleAdminNote": "В каждом пространстве только один администратор."
+  },
+  "exportAI": {
+    "placeholder": "Спросите ExportAI о международной торговле...",
+    "send": "Отправить",
+    "stop": "Стоп",
+    "newChat": "Новый чат"
+  },
+  "common": {
+    "loading": "Загрузка...",
+    "empty": "Нет записей",
+    "error": "Произошла ошибка",
+    "accessDenied": "Доступ запрещён",
+    "searchLanguage": "Поиск языка...",
+    "international": "Международные языки",
+    "indian": "Индийские языки",
+    "reviewNote": "Рекомендуется проверка юридических терминов"
+  },
+  "lang": {
+    "label": "Язык"
+  }
+}

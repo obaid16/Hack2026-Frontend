@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "code": "ar",
+    "name": "Arabic",
+    "nativeName": "العربية",
+    "dir": "rtl",
+    "reviewStatus": "needs_review"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "about": "من نحن",
+    "features": "الميزات",
+    "modules": "الوحدات",
+    "howItWorks": "كيف يعمل",
+    "aiCapabilities": "قدرات الذكاء الاصطناعي",
+    "industries": "القطاعات",
+    "pricing": "الأسعار",
+    "contact": "اتصل بنا",
+    "faq": "الأسئلة الشائعة",
+    "dashboard": "لوحة التحكم",
+    "exportAi": "ExportAI",
+    "company": "الشركة",
+    "team": "الفريق والأدوار",
+    "account": "إعدادات الحساب",
+    "buyers": "المشترون",
+    "suppliers": "الموردون",
+    "products": "المنتجات",
+    "enquiries": "الاستفسارات",
+    "quotations": "عروض الأسعار",
+    "orders": "الطلبات",
+    "shipments": "الشحنات",
+    "documents": "المستندات",
+    "docGen": "إنشاء المستندات",
+    "validations": "مركز التحقق",
+    "intelligence": "ذكاء التصدير",
+    "automation": "الأتمتة والتكاملات",
+    "auditLogs": "سجلات التدقيق",
+    "superAdmin": "المشرف العام"
+  },
+  "section": {
+    "Platform": "المنصة",
+    "Overview": "نظرة عامة",
+    "Trade Pipeline": "مسار التجارة",
+    "Compliance & AI": "الامتثال والذكاء الاصطناعي",
+    "System": "النظام"
+  },
+  "action": {
+    "signIn": "تسجيل الدخول",
+    "getStarted": "ابدأ الآن",
+    "openDashboard": "فتح لوحة التحكم",
+    "goToDashboard": "الانتقال إلى لوحة التحكم",
+    "exploreFeatures": "استكشاف الميزات",
+    "signOut": "تسجيل الخروج",
+    "save": "حفظ التغييرات",
+    "saving": "جارٍ الحفظ...",
+    "cancel": "إلغاء",
+    "refresh": "تحديث",
+    "askAi": "اسأل الذكاء الاصطناعي",
+    "search": "بحث",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "create": "إنشاء",
+    "back": "رجوع",
+    "next": "التالي",
+    "close": "إغلاق",
+    "confirm": "تأكيد"
+  },
+  "menu": {
+    "publicOverview": "نظرة عامة على المنتج",
+    "profileSessions": "الملف والجلسات",
+    "companySettings": "إعدادات الشركة"
+  },
+  "hero": {
+    "badge": "منصة ذكية لعمليات التصدير",
+    "title": "كامل أعمال التصدير الخاصة بك. منصة ذكية واحدة.",
+    "subtitle": "أدر المشترين وعروض الأسعار والطلبات والشحنات ومستندات التصدير باستخدام الأتمتة والذكاء الاصطناعي.",
+    "trust1": "عزل صلاحيات متعدد الشركات",
+    "trust2": "مراجعة بشرية قبل الاعتماد",
+    "trust3": "مسودات PDF A4 والتحقق"
+  },
+  "dashboard": {
+    "title": "لوحة عمليات التصدير",
+    "defaultSubtitle": "مركز قيادة عمليات التصدير الخاص بك",
+    "quickStart": "البدء السريع لمساحة العمل"
+  },
+  "sa": {
+    "console": "لوحة المشرف العام",
+    "subtitle": "إدارة عالمية متعددة الشركات · سجلات MongoDB الحية",
+    "accountCountry": "الحساب والدولة",
+    "createCompany": "إنشاء شركة",
+    "createAssignAdmin": "إنشاء / تعيين مدير",
+    "allCompaniesHeading": "جميع الشركات المسجلة",
+    "nav": {
+      "overview": "نظرة عامة",
+      "companies": "جميع الشركات",
+      "admins": "إدارة المديرين",
+      "users": "جميع المستخدمين",
+      "roles": "الأدوار والصلاحيات",
+      "activity": "نشاط المنصة",
+      "audit": "سجلات التدقيق",
+      "subscriptions": "الاشتراكات",
+      "inquiries": "استفسارات التواصل",
+      "settings": "إعدادات المنصة"
+    },
+    "kpi": {
+      "totalCompanies": "إجمالي الشركات",
+      "activeCompanies": "الشركات النشطة",
+      "suspendedCompanies": "الشركات المعلقة",
+      "totalAdmins": "مديرو الشركات",
+      "totalUsers": "إجمالي المستخدمين",
+      "activeUsers": "المستخدمون النشطون",
+      "pendingInvitations": "الدعوات المعلقة",
+      "totalActivity": "إجمالي نشاط المنصة"
+    }
+  },
+  "account": {
+    "title": "إعدادات الحساب",
+    "subtitle": "إدارة ملفك الشخصي والدولة واللغة المفضلة للمنصة",
+    "fullName": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الهاتف",
+    "country": "الدولة",
+    "selectCountry": "اختر دولتك",
+    "language": "اللغة المفضلة",
+    "role": "دور المنصة",
+    "workspace": "مساحة العمل النشطة",
+    "saved": "تم حفظ الملف الشخصي وتفضيلات اللغة",
+    "emailNote": "لا يمكن تغيير البريد الإلكتروني مباشرة لأسباب أمنية."
+  },
+  "auth": {
+    "welcomeBack": "مرحباً بعودتك",
+    "signInSubtitle": "سجّل الدخول إلى حساب ExportMate AI",
+    "createAccount": "إنشاء حساب",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "noAccount": "ليس لديك حساب؟",
+    "haveAccount": "لديك حساب بالفعل؟"
+  },
+  "team": {
+    "title": "الفريق والدعوات والأدوار",
+    "subtitle": "إدارة أعضاء الفريق والأدوار ضمن مساحة العمل هذه فقط",
+    "singleAdminNote": "لكل مساحة عمل مدير واحد فقط."
+  },
+  "exportAI": {
+    "placeholder": "اسأل ExportAI أي شيء عن الاستيراد والتصدير...",
+    "send": "إرسال",
+    "stop": "إيقاف",
+    "newChat": "محادثة جديدة"
+  },
+  "common": {
+    "loading": "جارٍ التحميل...",
+    "empty": "لا توجد سجلات",
+    "error": "حدث خطأ ما",
+    "accessDenied": "تم رفض الوصول",
+    "searchLanguage": "ابحث عن لغة...",
+    "international": "اللغات الدولية",
+    "indian": "اللغات الهندية",
+    "reviewNote": "يوصى بالمراجعة البشرية للمصطلحات القانونية"
+  },
+  "lang": {
+    "label": "اللغة"
+  }
+}

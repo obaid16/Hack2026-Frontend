@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "code": "ur",
+    "name": "Urdu",
+    "nativeName": "اردو",
+    "dir": "rtl",
+    "reviewStatus": "needs_review"
+  },
+  "nav": {
+    "home": "ہوم",
+    "about": "ہمارے بارے میں",
+    "features": "خصوصیات",
+    "modules": "ماڈیولز",
+    "howItWorks": "یہ کیسے کام کرتا ہے",
+    "aiCapabilities": "AI صلاحیتیں",
+    "industries": "صنعتیں",
+    "pricing": "قیمتیں",
+    "contact": "رابطہ",
+    "faq": "سوالات",
+    "dashboard": "ڈیش بورڈ",
+    "exportAi": "ExportAI",
+    "company": "کمپنی",
+    "team": "ٹیم اور کردار",
+    "account": "اکاؤنٹ ترتیبات",
+    "buyers": "خریدار",
+    "suppliers": "سپلائرز",
+    "products": "مصنوعات",
+    "enquiries": "پوچھ گچھ",
+    "quotations": "کوٹیشنز",
+    "orders": "آرڈرز",
+    "shipments": "شپمنٹس",
+    "documents": "دستاویزات",
+    "docGen": "دستاویز کی تیاری",
+    "validations": "تصدیقی مرکز",
+    "intelligence": "ایکسپورٹ انٹیلی جنس",
+    "automation": "آٹومیشن",
+    "auditLogs": "آڈٹ لاگز",
+    "superAdmin": "سپر ایڈمن"
+  },
+  "section": {
+    "Platform": "پلیٹ فارم",
+    "Overview": "جائزہ",
+    "Trade Pipeline": "تجارتی پائپ لائن",
+    "Compliance & AI": "تعمیل اور AI",
+    "System": "سسٹم"
+  },
+  "action": {
+    "signIn": "سائن ان",
+    "getStarted": "شروع کریں",
+    "openDashboard": "ڈیش بورڈ کھولیں",
+    "goToDashboard": "ڈیش بورڈ پر جائیں",
+    "exploreFeatures": "خصوصیات دیکھیں",
+    "signOut": "سائن آؤٹ",
+    "save": "تبدیلیاں محفوظ کریں",
+    "saving": "محفوظ ہو رہا ہے...",
+    "cancel": "منسوخ کریں",
+    "refresh": "تازہ کریں",
+    "askAi": "AI سے پوچھیں",
+    "search": "تلاش کریں",
+    "delete": "حذف کریں",
+    "edit": "ترمیم",
+    "create": "بنائیں",
+    "back": "واپس",
+    "next": "آگے",
+    "close": "بند کریں",
+    "confirm": "تصدیق کریں"
+  },
+  "menu": {
+    "publicOverview": "پبلک پروڈکٹ جائزہ",
+    "profileSessions": "پروفائل اور سیشنز",
+    "companySettings": "کمپنی ترتیبات"
+  },
+  "hero": {
+    "badge": "ذہین ایکسپورٹ آپریشنز پلیٹ فارم",
+    "title": "آپ کا پورا برآمدی کاروبار۔ ایک ذہین پلیٹ فارم۔",
+    "subtitle": "آٹومیشن اور AI کی مدد سے خریداروں، کوٹیشنز، آرڈرز، شپمنٹس اور دستاویزات کا نظم کریں۔",
+    "trust1": "ملٹی کمپنی RBAC تحفظ",
+    "trust2": "منظوری سے پہلے انسانی جائزہ",
+    "trust3": "A4 PDF ڈرافٹس اور تصدیق"
+  },
+  "dashboard": {
+    "title": "برآمدی آپریشنز ڈیش بورڈ",
+    "defaultSubtitle": "آپ کا برآمدی کمانڈ سینٹر",
+    "quickStart": "فوری آغاز"
+  },
+  "sa": {
+    "console": "سپر ایڈمن کنسول",
+    "subtitle": "عالمی ملٹی ٹیننٹ انتظام · لائیو MongoDB ریکارڈز",
+    "accountCountry": "اکاؤنٹ اور ملک",
+    "createCompany": "کمپنی بنائیں",
+    "createAssignAdmin": "ایڈمن بنائیں / تفویض کریں",
+    "allCompaniesHeading": "تمام رجسٹرڈ کمپنیاں",
+    "nav": {
+      "overview": "جائزہ",
+      "companies": "تمام کمپنیاں",
+      "admins": "ایڈمن انتظام",
+      "users": "تمام صارفین",
+      "roles": "کردار اور اجازتیں",
+      "activity": "پلیٹ فارم سرگرمی",
+      "audit": "آڈٹ لاگز",
+      "subscriptions": "سبسکرپشنز",
+      "inquiries": "رابطہ سوالات",
+      "settings": "ترتیبات"
+    },
+    "kpi": {
+      "totalCompanies": "کل کمپنیاں",
+      "activeCompanies": "فعال کمپنیاں",
+      "suspendedCompanies": "معطل کمپنیاں",
+      "totalAdmins": "کمپنی ایڈمنز",
+      "totalUsers": "کل صارفین",
+      "activeUsers": "فعال صارفین",
+      "pendingInvitations": "زیر التواء دعوت نامے",
+      "totalActivity": "کل سرگرمی"
+    }
+  },
+  "account": {
+    "title": "اکاؤنٹ ترتیبات",
+    "subtitle": "اپنا پروفائل، ملک اور پسندیدہ زبان منظم کریں",
+    "fullName": "پورا نام",
+    "email": "ای میل پتہ",
+    "phone": "فون نمبر",
+    "country": "ملک",
+    "selectCountry": "ملک منتخب کریں",
+    "language": "پسندیدہ زبان",
+    "role": "کردار",
+    "workspace": "فعال ورک اسپیس",
+    "saved": "اکاؤنٹ ترتیبات محفوظ ہوگئیں",
+    "emailNote": "حفاظت کے لیے ای میل براہ راست تبدیل نہیں کی جا سکتی۔"
+  },
+  "auth": {
+    "welcomeBack": "دوبارہ خوش آمدید",
+    "signInSubtitle": "اپنے ExportMate AI اکاؤنٹ میں سائن ان کریں",
+    "createAccount": "اکاؤنٹ بنائیں",
+    "forgotPassword": "پاس ورڈ بھول گئے؟",
+    "noAccount": "اکاؤنٹ نہیں ہے؟",
+    "haveAccount": "پہلے سے اکاؤنٹ ہے؟"
+  },
+  "team": {
+    "title": "ٹیم، دعوت نامے اور کردار",
+    "subtitle": "صرف اس ورک اسپیس کے اراکین اور کردار منظم کریں",
+    "singleAdminNote": "ہر ورک اسپیس میں صرف ایک ایڈمن ہوتا ہے۔"
+  },
+  "exportAI": {
+    "placeholder": "ExportAI سے درآمد اور برآمد کے بارے میں پوچھیں...",
+    "send": "بھیجیں",
+    "stop": "روکیں",
+    "newChat": "نئی چیٹ"
+  },
+  "common": {
+    "loading": "لوڈ ہو رہا ہے...",
+    "empty": "کوئی ریکارڈ نہیں",
+    "error": "کچھ غلط ہوگیا",
+    "accessDenied": "رسائی مسترد",
+    "searchLanguage": "زبان تلاش کریں...",
+    "international": "بین الاقوامی زبانیں",
+    "indian": "بھارتی زبانیں",
+    "reviewNote": "قانونی اصطلاحات کے لیے انسانی تصدیق تجویز کی جاتی ہے"
+  },
+  "lang": {
+    "label": "زبان"
+  }
+}

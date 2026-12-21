@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "code": "hi",
+    "name": "Hindi",
+    "nativeName": "हिन्दी",
+    "dir": "ltr",
+    "reviewStatus": "needs_review"
+  },
+  "nav": {
+    "home": "होम",
+    "about": "हमारे बारे में",
+    "features": "विशेषताएँ",
+    "modules": "मॉड्यूल",
+    "howItWorks": "यह कैसे काम करता है",
+    "aiCapabilities": "AI क्षमताएँ",
+    "industries": "उद्योग",
+    "pricing": "मूल्य निर्धारण",
+    "contact": "संपर्क",
+    "faq": "सामान्य प्रश्न",
+    "dashboard": "डैशबोर्ड",
+    "exportAi": "ExportAI",
+    "company": "कंपनी",
+    "team": "टीम और भूमिकाएँ",
+    "account": "खाता सेटिंग्स",
+    "buyers": "खरीदार",
+    "suppliers": "आपूर्तिकर्ता",
+    "products": "उत्पाद",
+    "enquiries": "पूछताछ",
+    "quotations": "कोटेशन",
+    "orders": "ऑर्डर",
+    "shipments": "शिपमेंट",
+    "documents": "दस्तावेज़",
+    "docGen": "दस्तावेज़ निर्माण",
+    "validations": "सत्यापन केंद्र",
+    "intelligence": "एक्सपोर्ट इंटेलिजेंस",
+    "automation": "ऑटोमेशन और इंटीग्रेशन",
+    "auditLogs": "ऑडिट लॉग",
+    "superAdmin": "सुपर एडमिन"
+  },
+  "section": {
+    "Platform": "प्लेटफ़ॉर्म",
+    "Overview": "सारांश",
+    "Trade Pipeline": "व्यापार पाइपलाइन",
+    "Compliance & AI": "अनुपालन और AI",
+    "System": "सिस्टम"
+  },
+  "action": {
+    "signIn": "साइन इन",
+    "getStarted": "शुरू करें",
+    "openDashboard": "डैशबोर्ड खोलें",
+    "goToDashboard": "डैशबोर्ड पर जाएँ",
+    "exploreFeatures": "विशेषताएँ देखें",
+    "signOut": "साइन आउट",
+    "save": "परिवर्तन सहेजें",
+    "saving": "सहेजा जा रहा है...",
+    "cancel": "रद्द करें",
+    "refresh": "रिफ्रेश",
+    "askAi": "AI कोपायलट से पूछें",
+    "search": "खोजें",
+    "delete": "हटाएँ",
+    "edit": "संपादित करें",
+    "create": "बनाएँ",
+    "back": "वापस",
+    "next": "आगे",
+    "close": "बंद करें",
+    "confirm": "पुष्टि करें"
+  },
+  "menu": {
+    "publicOverview": "पब्लिक उत्पाद परिचय",
+    "profileSessions": "प्रोफ़ाइल और सत्र",
+    "companySettings": "कंपनी सेटिंग्स"
+  },
+  "hero": {
+    "badge": "इंटेलिजेंट एक्सपोर्ट ऑपरेशन्स प्लेटफ़ॉर्म",
+    "title": "आपका पूरा निर्यात व्यवसाय। एक स्मार्ट प्लेटफ़ॉर्म।",
+    "subtitle": "स्मार्ट ऑटोमेशन और AI सहायता के साथ खरीदार, कोटेशन, ऑर्डर, शिपमेंट और निर्यात दस्तावेज़ प्रबंधित करें।",
+    "trust1": "मल्टी-कंपनी RBAC सुरक्षा",
+    "trust2": "स्वीकृति से पहले मानव समीक्षा",
+    "trust3": "A4 PDF ड्राफ़्ट और सत्यापन"
+  },
+  "dashboard": {
+    "title": "निर्यात संचालन डैशबोर्ड",
+    "defaultSubtitle": "आपका निर्यात संचालन कमांड सेंटर",
+    "quickStart": "कार्यक्षेत्र त्वरित शुरुआत"
+  },
+  "sa": {
+    "console": "सुपर एडमिन कंसोल",
+    "subtitle": "ग्लोबल मल्टी-टेनेंट प्लेटफ़ॉर्म प्रशासन · लाइव MongoDB रिकॉर्ड",
+    "accountCountry": "खाता और देश",
+    "createCompany": "कंपनी बनाएँ",
+    "createAssignAdmin": "एडमिन बनाएँ / नियुक्त करें",
+    "allCompaniesHeading": "सभी पंजीकृत कंपनियाँ",
+    "nav": {
+      "overview": "सारांश",
+      "companies": "सभी कंपनियाँ",
+      "admins": "एडमिन प्रबंधन",
+      "users": "सभी उपयोगकर्ता",
+      "roles": "भूमिकाएँ और अनुमतियाँ",
+      "activity": "प्लेटफ़ॉर्म गतिविधि",
+      "audit": "ऑडिट लॉग",
+      "subscriptions": "सदस्यताएँ",
+      "inquiries": "संपर्क पूछताछ",
+      "settings": "प्लेटफ़ॉर्म सेटिंग्स"
+    },
+    "kpi": {
+      "totalCompanies": "कुल कंपनियाँ",
+      "activeCompanies": "सक्रिय कंपनियाँ",
+      "suspendedCompanies": "निलंबित कंपनियाँ",
+      "totalAdmins": "कुल कंपनी एडमिन",
+      "totalUsers": "कुल पंजीकृत उपयोगकर्ता",
+      "activeUsers": "सक्रिय उपयोगकर्ता",
+      "pendingInvitations": "लंबित निमंत्रण",
+      "totalActivity": "कुल प्लेटफ़ॉर्म गतिविधि"
+    }
+  },
+  "account": {
+    "title": "खाता सेटिंग्स",
+    "subtitle": "अपनी प्रोफ़ाइल, देश और पसंदीदा भाषा प्रबंधित करें",
+    "fullName": "पूरा नाम",
+    "email": "ईमेल पता",
+    "phone": "फ़ोन नंबर",
+    "country": "देश",
+    "selectCountry": "अपना देश चुनें",
+    "language": "पसंदीदा भाषा",
+    "role": "प्लेटफ़ॉर्म भूमिका",
+    "workspace": "सक्रिय कार्यक्षेत्र",
+    "saved": "खाता प्रोफ़ाइल और भाषा प्राथमिकताएँ सहेजी गईं",
+    "emailNote": "सुरक्षा के लिए ईमेल सीधे बदला नहीं जा सकता।"
+  },
+  "auth": {
+    "welcomeBack": "वापसी पर स्वागत है",
+    "signInSubtitle": "अपने ExportMate AI खाते में साइन इन करें",
+    "createAccount": "खाता बनाएँ",
+    "forgotPassword": "पासवर्ड भूल गए?",
+    "noAccount": "खाता नहीं है?",
+    "haveAccount": "पहले से खाता है?"
+  },
+  "team": {
+    "title": "टीम, निमंत्रण और भूमिकाएँ",
+    "subtitle": "केवल इस कार्यक्षेत्र के सदस्य और भूमिकाएँ प्रबंधित करें",
+    "singleAdminNote": "प्रत्येक कार्यक्षेत्र में केवल एक एडमिन होता है।"
+  },
+  "exportAI": {
+    "placeholder": "ExportAI से अपने आयात-निर्यात व्यवसाय के बारे में पूछें...",
+    "send": "भेजें",
+    "stop": "रोकें",
+    "newChat": "नई चैट"
+  },
+  "common": {
+    "loading": "लोड हो रहा है...",
+    "empty": "कोई रिकॉर्ड नहीं मिला",
+    "error": "कुछ गलत हो गया",
+    "accessDenied": "पहुँच अस्वीकृत",
+    "searchLanguage": "भाषा खोजें...",
+    "international": "अंतर्राष्ट्रीय भाषाएँ",
+    "indian": "भारतीय भाषाएँ",
+    "reviewNote": "कानूनी शब्दों के लिए मानव सत्यापन अनुशंसित"
+  },
+  "lang": {
+    "label": "भाषा"
+  }
+}

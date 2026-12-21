@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "code": "ja",
+    "name": "Japanese",
+    "nativeName": "日本語",
+    "dir": "ltr",
+    "reviewStatus": "needs_review"
+  },
+  "nav": {
+    "home": "ホーム",
+    "about": "会社概要",
+    "features": "機能",
+    "modules": "モジュール",
+    "howItWorks": "仕組み",
+    "aiCapabilities": "AI機能",
+    "industries": "業種",
+    "pricing": "料金",
+    "contact": "お問い合わせ",
+    "faq": "FAQ",
+    "dashboard": "ダッシュボード",
+    "exportAi": "ExportAI",
+    "company": "会社",
+    "team": "チームと権限",
+    "account": "アカウント設定",
+    "buyers": "バイヤー",
+    "suppliers": "サプライヤー",
+    "products": "製品",
+    "enquiries": "引き合い",
+    "quotations": "見積書",
+    "orders": "注文",
+    "shipments": "出荷",
+    "documents": "書類",
+    "docGen": "書類作成",
+    "validations": "検証センター",
+    "intelligence": "輸出インテリジェンス",
+    "automation": "自動化",
+    "auditLogs": "監査ログ",
+    "superAdmin": "スーパー管理者"
+  },
+  "section": {
+    "Platform": "プラットフォーム",
+    "Overview": "概要",
+    "Trade Pipeline": "貿易パイプライン",
+    "Compliance & AI": "コンプライアンスとAI",
+    "System": "システム"
+  },
+  "action": {
+    "signIn": "ログイン",
+    "getStarted": "始める",
+    "openDashboard": "ダッシュボードを開く",
+    "goToDashboard": "ダッシュボードへ",
+    "exploreFeatures": "機能を見る",
+    "signOut": "ログアウト",
+    "save": "変更を保存",
+    "saving": "保存中...",
+    "cancel": "キャンセル",
+    "refresh": "更新",
+    "askAi": "AIに質問",
+    "search": "検索",
+    "delete": "削除",
+    "edit": "編集",
+    "create": "作成",
+    "back": "戻る",
+    "next": "次へ",
+    "close": "閉じる",
+    "confirm": "確認"
+  },
+  "menu": {
+    "publicOverview": "公開製品概要",
+    "profileSessions": "プロフィールとセッション",
+    "companySettings": "会社設定"
+  },
+  "hero": {
+    "badge": "インテリジェント輸出運用プラットフォーム",
+    "title": "輸出業務すべてを、ひとつのスマートなプラットフォームで。",
+    "subtitle": "自動化とAI支援でバイヤー、見積、注文、出荷、輸出書類を一元管理。",
+    "trust1": "マルチ企業RBAC分離",
+    "trust2": "承認前の人間レビュー",
+    "trust3": "A4 PDF下書きと検証"
+  },
+  "dashboard": {
+    "title": "輸出運用ダッシュボード",
+    "defaultSubtitle": "輸出運用コマンドセンター",
+    "quickStart": "クイックスタート"
+  },
+  "sa": {
+    "console": "スーパー管理コンソール",
+    "subtitle": "グローバル・マルチテナント管理 · リアルタイムMongoDB",
+    "accountCountry": "アカウントと国",
+    "createCompany": "会社を作成",
+    "createAssignAdmin": "管理者を作成 / 割当",
+    "allCompaniesHeading": "登録済み企業一覧",
+    "nav": {
+      "overview": "概要",
+      "companies": "全企業",
+      "admins": "管理者管理",
+      "users": "全ユーザー",
+      "roles": "ロールと権限",
+      "activity": "プラットフォーム活動",
+      "audit": "監査ログ",
+      "subscriptions": "サブスク",
+      "inquiries": "問い合わせ",
+      "settings": "設定"
+    },
+    "kpi": {
+      "totalCompanies": "総企業数",
+      "activeCompanies": "稼働企業",
+      "suspendedCompanies": "停止企業",
+      "totalAdmins": "企業管理者",
+      "totalUsers": "登録ユーザー数",
+      "activeUsers": "アクティブユーザー",
+      "pendingInvitations": "未承認招待",
+      "totalActivity": "総アクティビティ"
+    }
+  },
+  "account": {
+    "title": "アカウント設定",
+    "subtitle": "プロフィール、国、優先言語を管理",
+    "fullName": "氏名",
+    "email": "メールアドレス",
+    "phone": "電話番号",
+    "country": "国",
+    "selectCountry": "国を選択",
+    "language": "優先言語",
+    "role": "ロール",
+    "workspace": "現在のワークスペース",
+    "saved": "アカウント設定を保存しました",
+    "emailNote": "セキュリティのためメールは直接変更できません。"
+  },
+  "auth": {
+    "welcomeBack": "おかえりなさい",
+    "signInSubtitle": "ExportMate AIアカウントにログイン",
+    "createAccount": "アカウント作成",
+    "forgotPassword": "パスワードをお忘れですか？",
+    "noAccount": "アカウントをお持ちでない方",
+    "haveAccount": "既にアカウントをお持ちの方"
+  },
+  "team": {
+    "title": "チーム・招待・ロール",
+    "subtitle": "このワークスペース内のメンバーとロールを管理",
+    "singleAdminNote": "各ワークスペースの管理者は1名のみです。"
+  },
+  "exportAI": {
+    "placeholder": "輸出入業務についてExportAIに質問...",
+    "send": "送信",
+    "stop": "停止",
+    "newChat": "新規チャット"
+  },
+  "common": {
+    "loading": "読み込み中...",
+    "empty": "記録がありません",
+    "error": "エラーが発生しました",
+    "accessDenied": "アクセス拒否",
+    "searchLanguage": "言語を検索...",
+    "international": "国際言語",
+    "indian": "インドの言語",
+    "reviewNote": "法規用語は専門家による確認を推奨します"
+  },
+  "lang": {
+    "label": "言語"
+  }
+}

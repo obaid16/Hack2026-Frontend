@@ -14,6 +14,7 @@ import {
   RefreshCw,
   ShieldCheck,
 } from 'lucide-react';
+import { CsvChartCard } from '@/components/ai/CsvChartCard';
 import { LoadingSpinner } from '@/components/ui/States';
 import { formatDate, safeExternalUrl } from '@/lib/format';
 
@@ -362,20 +363,41 @@ export function normalizeAiResponse(response) {
       ? response.officialSources
       : [];
 
-  const citations = rawCitations
+  const webSources = Array.isArray(response.webSources) ? response.webSources : [];
+  const mergedCitations = [
+    ...rawCitations,
+    ...webSources
+      .filter((ws) => ws && ws.url)
+      .map((ws) => ({
+        label: ws.title || ws.sourceName || 'Web Source',
+        kind: 'WEB_GROUNDING',
+        url: ws.url,
+        lastVerifiedDate: ws.retrievedAt || null,
+      })),
+  ];
+
+  const seenUrls = new Set();
+  const citations = mergedCitations
     .map((c) => {
       if (typeof c === 'string') {
         return { label: c, kind: '', url: null, verifiedDate: null };
       }
       if (!c || typeof c !== 'object') return null;
+      const safeUrl = safeExternalUrl(c.url || c.sourceUrl);
+      if (safeUrl) {
+        if (seenUrls.has(safeUrl)) return null;
+        seenUrls.add(safeUrl);
+      }
       return {
         label: c.label || c.title || c.sourceName || c.kind || 'Reference Source',
         kind: c.kind || '',
-        url: safeExternalUrl(c.url || c.sourceUrl),
-        verifiedDate: c.lastVerifiedDate || null,
+        url: safeUrl,
+        verifiedDate: c.lastVerifiedDate || c.retrievedAt || null,
       };
     })
     .filter(Boolean);
+
+  const charts = Array.isArray(response.charts) ? response.charts : [];
 
   return {
     content: typeof content === 'string' ? content : String(content || ''),
@@ -393,6 +415,7 @@ export function normalizeAiResponse(response) {
     estimatedCalculations,
     recommendations,
     citations,
+    charts,
   };
 }
 
@@ -582,20 +605,43 @@ export function AiResponseRenderer({
 
       {bodyContent && <AiMarkdownContent content={bodyContent} />}
 
-      {showMissingWarnings && normalized.missingWarnings.length > 0 && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50/75 px-3 py-2 text-[11px] text-amber-900">
-          <p className="mb-1 flex items-center gap-1 font-semibold">
-            <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-600" />
-            {missingTitle}
-          </p>
-          <ul className="list-disc space-y-0.5 pl-4">
-            {normalized.missingWarnings.slice(0, compact ? 5 : 10).map((m, mi) => (
-              <li key={mi} className="break-words">
-                {m}
-              </li>
-            ))}
-          </ul>
+      {normalized.charts.length > 0 && (
+        <div className="space-y-2.5">
+          {normalized.charts.map((chart, ci) => (
+            <CsvChartCard key={ci} chart={chart} />
+          ))}
         </div>
+      )}
+
+      {showMissingWarnings && normalized.missingWarnings.length > 0 && (
+        compact ? (
+          <details className="group rounded-lg border border-amber-200 bg-amber-50/75 px-3 py-1.5 text-[11px] text-amber-900">
+            <summary className="flex cursor-pointer list-none items-center gap-1.5 font-semibold">
+              <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-600" />
+              <span>Information requiring verification ({normalized.missingWarnings.length})</span>
+              <span className="ml-auto text-[10px] font-normal text-amber-700 group-open:hidden">▾</span>
+            </summary>
+            <ul className="mt-1.5 list-disc space-y-0.5 pl-4">
+              {normalized.missingWarnings.slice(0, 8).map((m, mi) => (
+                <li key={mi} className="break-words">{m}</li>
+              ))}
+            </ul>
+          </details>
+        ) : (
+          <div className="rounded-xl border border-amber-200 bg-amber-50/75 px-3 py-2 text-[11px] text-amber-900">
+            <p className="mb-1 flex items-center gap-1 font-semibold">
+              <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-600" />
+              {missingTitle}
+            </p>
+            <ul className="list-disc space-y-0.5 pl-4">
+              {normalized.missingWarnings.slice(0, 10).map((m, mi) => (
+                <li key={mi} className="break-words">
+                  {m}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
       )}
 
       {showRecommendations && normalized.recommendations.length > 0 && (

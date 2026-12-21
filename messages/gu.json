@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "code": "gu",
+    "name": "Gujarati",
+    "nativeName": "ગુજરાતી",
+    "dir": "ltr",
+    "reviewStatus": "needs_review"
+  },
+  "nav": {
+    "home": "હોમ",
+    "about": "અમારા વિશે",
+    "features": "વિશેષતાઓ",
+    "modules": "મોડ્યુલ્સ",
+    "howItWorks": "કેવી રીતે કામ કરે છે",
+    "aiCapabilities": "AI ક્ષમતાઓ",
+    "industries": "ઉદ્યોગો",
+    "pricing": "કિંમત",
+    "contact": "સંપર્ક",
+    "faq": "પ્રશ્નો",
+    "dashboard": "ડેશબોર્ડ",
+    "exportAi": "ExportAI",
+    "company": "કંપની",
+    "team": "ટીમ અને ભૂમિકાઓ",
+    "account": "ખાતા સેટિંગ્સ",
+    "buyers": "ખરીદદારો",
+    "suppliers": "સપ્લાયર્સ",
+    "products": "ઉત્પાદનો",
+    "enquiries": "પૂછપરછ",
+    "quotations": "ક્વોટેશન",
+    "orders": "ઓર્ડર",
+    "shipments": "શિપમેન્ટ",
+    "documents": "દસ્તાવેજો",
+    "docGen": "દસ્તાવેજ નિર્માણ",
+    "validations": "ચકાસણી કેન્દ્ર",
+    "intelligence": "એક્સપોર્ટ ઇન્ટેલિજન્સ",
+    "automation": "ઓટોમેશન",
+    "auditLogs": "ઓડિટ લોગ",
+    "superAdmin": "સુપર એડમિન"
+  },
+  "section": {
+    "Platform": "પ્લેટફોર્મ",
+    "Overview": "ઝાંખી",
+    "Trade Pipeline": "વેપાર પાઈપલાઈન",
+    "Compliance & AI": "પાલન અને AI",
+    "System": "સિસ્ટમ"
+  },
+  "action": {
+    "signIn": "સાઇન ઇન",
+    "getStarted": "શરૂ કરો",
+    "openDashboard": "ડેશબોર્ડ ખોલો",
+    "goToDashboard": "ડેશબોર્ડ પર જાઓ",
+    "exploreFeatures": "વિશેષતાઓ જુઓ",
+    "signOut": "સાઇન આઉટ",
+    "save": "ફેરફારો સાચવો",
+    "saving": "સાચવી રહ્યું છે...",
+    "cancel": "રદ કરો",
+    "refresh": "રિફ્રેશ",
+    "askAi": "AI ને પૂછો",
+    "search": "શોધો",
+    "delete": "કાઢી નાખો",
+    "edit": "સંપાદિત કરો",
+    "create": "બનાવો",
+    "back": "પાછળ",
+    "next": "આગળ",
+    "close": "બંધ કરો",
+    "confirm": "ખાતરી કરો"
+  },
+  "menu": {
+    "publicOverview": "જાહેર ઉત્પાદન ઝાંખી",
+    "profileSessions": "પ્રોફાઇલ અને સત્રો",
+    "companySettings": "કંપની સેટિંગ્સ"
+  },
+  "hero": {
+    "badge": "ઇન્ટેલિજન્ટ એક્સપોર્ટ ઓપરેશન્સ પ્લેટફોર્મ",
+    "title": "તમારો સમગ્ર નિકાસ વ્યવસાય. એક સ્માર્ટ પ્લેટફોર્મ.",
+    "subtitle": "ઓટોમેશન અને AI સહાયથી ખરીદદારો, ક્વોટેશન, ઓર્ડર, શિપમેન્ટ અને દસ્તાવેજોનું સંચાલન કરો.",
+    "trust1": "મલ્ટિ-કંપની RBAC સુરક્ષા",
+    "trust2": "મંજૂરી પહેલાં માનવ સમીક્ષા",
+    "trust3": "A4 PDF ડ્રાફ્ટ અને ચકાસણી"
+  },
+  "dashboard": {
+    "title": "નિકાસ કામગીરી ડેશબોર્ડ",
+    "defaultSubtitle": "તમારું નિકાસ કમાન્ડ સેન્ટર",
+    "quickStart": "ઝડપી શરૂઆત"
+  },
+  "sa": {
+    "console": "સુપર એડમિન કન્સોલ",
+    "subtitle": "ગ્લોબલ મલ્ટિ-ટેનન્ટ સંચાલન · લાઇવ MongoDB",
+    "accountCountry": "ખાતું અને દેશ",
+    "createCompany": "કંપની બનાવો",
+    "createAssignAdmin": "એડમિન બનાવો / સોંપો",
+    "allCompaniesHeading": "તમામ નોંધાયેલ કંપનીઓ",
+    "nav": {
+      "overview": "ઝાંખી",
+      "companies": "તમામ કંપનીઓ",
+      "admins": "એડમિન સંચાલન",
+      "users": "તમામ વપરાશકર્તાઓ",
+      "roles": "ભૂમિકાઓ",
+      "activity": "પ્રવૃત્તિ",
+      "audit": "ઓડિટ લોગ",
+      "subscriptions": "સબ્સ્ક્રિપ્શન",
+      "inquiries": "પૂછપરછ",
+      "settings": "સેટિંગ્સ"
+    },
+    "kpi": {
+      "totalCompanies": "કુલ કંપનીઓ",
+      "activeCompanies": "સક્રિય",
+      "suspendedCompanies": "સ્થગિત",
+      "totalAdmins": "કંપની એડમિન",
+      "totalUsers": "કુલ વપરાશકર્તાઓ",
+      "activeUsers": "સક્રિય વપરાશકર્તાઓ",
+      "pendingInvitations": "બાકી આમંત્રણો",
+      "totalActivity": "કુલ પ્રવૃત્તિ"
+    }
+  },
+  "account": {
+    "title": "ખાતા સેટિંગ્સ",
+    "subtitle": "તમારી પ્રોફાઇલ, દેશ અને પસંદગીની ભાષા મેનેજ કરો",
+    "fullName": "પૂરું નામ",
+    "email": "ઇમેઇલ",
+    "phone": "ફોન નંબર",
+    "country": "દેશ",
+    "selectCountry": "દેશ પસંદ કરો",
+    "language": "પસંદગીની ભાષા",
+    "role": "ભૂમિકા",
+    "workspace": "સક્રિય વર્કસ્પેસ",
+    "saved": "ખાતા સેટિંગ્સ સાચવવામાં આવી",
+    "emailNote": "સુરક્ષા માટે ઇમેઇલ સીધો બદલી શકાતો નથી."
+  },
+  "auth": {
+    "welcomeBack": "ફરી સ્વાગત છે",
+    "signInSubtitle": "ExportMate AI ખાતામાં સાઇન ઇન કરો",
+    "createAccount": "ખાતું બનાવો",
+    "forgotPassword": "પાસવર્ડ ભૂલી ગયા?",
+    "noAccount": "ખાતું નથી?",
+    "haveAccount": "પહેલેથી ખાતું છે?"
+  },
+  "team": {
+    "title": "ટીમ, આમંત્રણો અને ભૂમિકાઓ",
+    "subtitle": "ફક્ત આ વર્કસ્પેસ પૂરતા સભ્યો અને ભૂમિકાઓ સંચાલિત કરો",
+    "singleAdminNote": "દરેક વર્કસ્પેસમાં માત્ર એક જ એડમિન હોય છે."
+  },
+  "exportAI": {
+    "placeholder": "ExportAI ને આયાત-નિકાસ વિશે પૂછો...",
+    "send": "મોકલો",
+    "stop": "રોકો",
+    "newChat": "નવી ચેટ"
+  },
+  "common": {
+    "loading": "લોડ થઈ રહ્યું છે...",
+    "empty": "કોઈ રેકોર્ડ નથી",
+    "error": "કંઈક ખોટું થયું",
+    "accessDenied": "પ્રવેશ નકારાયો",
+    "searchLanguage": "ભાષા શોધો...",
+    "international": "આંતરરાષ્ટ્રીય ભાષાઓ",
+    "indian": "ભારતીય ભાષાઓ",
+    "reviewNote": "કાનૂની શબ્દો માટે માનવ ચકાસણી ભલામણ કરાય છે"
+  },
+  "lang": {
+    "label": "ભાષા"
+  }
+}

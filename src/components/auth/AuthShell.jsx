@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { BarChart3, FileText, ShieldCheck, Zap } from 'lucide-react';
 import { ExportMateLogo } from '@/components/brand/ExportMateLogo';
+import { LanguageSwitcher } from '@/components/language/LanguageSwitcher';
+import { FadeEntrance, StaggerGrid, StaggerItem } from '@/components/motion/MotionPrimitives';
 
 const FEATURE_PILLARS = [
   {
@@ -37,6 +39,9 @@ export function AuthShell({
 }) {
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#F5F8FA]">
+      <div className="fixed end-4 top-4 z-50">
+        <LanguageSwitcher />
+      </div>
       {/* Full-bleed curved maritime background on desktop */}
       <div
         className="pointer-events-none absolute inset-0 hidden bg-cover bg-center bg-no-repeat lg:block"
@@ -58,30 +63,34 @@ export function AuthShell({
             </Link>
 
             <div className="space-y-3 pt-2">
-              <h2 className="text-3xl font-bold leading-[1.16] tracking-tight text-white xl:text-[34px]">
-                {heroTitle}
-              </h2>
-              <p className="max-w-sm text-sm leading-relaxed text-slate-200/95">
-                {heroDescription}
-              </p>
+              <FadeEntrance delay={0.05}>
+                <h2 className="text-3xl font-bold leading-[1.16] tracking-tight text-white xl:text-[34px]">
+                  {heroTitle}
+                </h2>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-200/95">
+                  {heroDescription}
+                </p>
+              </FadeEntrance>
             </div>
 
-            <div className="space-y-3 pt-1">
+            <StaggerGrid className="space-y-3 pt-1" stagger={0.07}>
               {FEATURE_PILLARS.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title} className="flex items-start gap-3">
-                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#08B6A5]/35 bg-[#08B6A5]/20 text-[#5CE8D5] backdrop-blur-sm">
-                      <Icon className="h-4 w-4" />
+                  <StaggerItem key={item.title}>
+                    <div className="flex items-start gap-3">
+                      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#08B6A5]/35 bg-[#08B6A5]/20 text-[#5CE8D5] backdrop-blur-sm">
+                        <Icon className="h-4 w-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold leading-snug text-white">{item.title}</p>
+                        <p className="text-xs leading-snug text-slate-200/90">{item.description}</p>
+                      </div>
                     </div>
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold leading-snug text-white">{item.title}</p>
-                      <p className="text-xs leading-snug text-slate-200/90">{item.description}</p>
-                    </div>
-                  </div>
+                  </StaggerItem>
                 );
               })}
-            </div>
+            </StaggerGrid>
           </div>
 
           {/* Bottom spacing keeps ship & gantry crane artwork clear below text */}
@@ -90,7 +99,7 @@ export function AuthShell({
 
         {/* Right Elevated Auth Card over light wave zone */}
         <div className="flex min-h-screen flex-col justify-center px-4 py-8 sm:px-8 lg:col-span-7 lg:pl-16 xl:pl-24">
-          <div className="mx-auto w-full max-w-[440px]">
+          <FadeEntrance delay={0.08} className="mx-auto w-full max-w-[440px]">
             <div className="rounded-2xl border border-[#E5EDF2] bg-white/95 p-7 shadow-[0_20px_50px_-15px_rgba(8,43,76,0.16)] backdrop-blur-sm sm:p-9">
               <div className="mb-5 flex justify-center">
                 <Link href="/">
@@ -125,7 +134,7 @@ export function AuthShell({
               <ShieldCheck className="h-3.5 w-3.5 text-[#08B6A5]" />
               HttpOnly cookie sessions · Company RBAC isolation
             </p>
-          </div>
+          </FadeEntrance>
         </div>
       </div>
     </div>

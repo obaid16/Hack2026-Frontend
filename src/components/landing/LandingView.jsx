@@ -35,17 +35,30 @@ import {
   X,
 } from 'lucide-react';
 import { ExportMateLogo } from '@/components/brand/ExportMateLogo';
-import { FadeEntrance, RevealSection, StaggerGrid, StaggerItem } from '@/components/motion/MotionPrimitives';
+import {
+  FadeEntrance,
+  FloatingAccent,
+  HoverCard,
+  RevealSection,
+  ScaleIn,
+  ScrollProgressBar,
+  StaggerGrid,
+  StaggerItem,
+} from '@/components/motion/MotionPrimitives';
+import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 import { Modal } from '@/components/ui/Modal';
 import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 
 const NAV_LINKS = [
-  { href: '#home', label: 'Home' },
-  { href: '#features', label: 'Features' },
-  { href: '#how-it-works', label: 'How It Works' },
-  { href: '#ai-capabilities', label: 'AI Capabilities' },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/', label: 'Home' },
+  { href: '/features', label: 'Features' },
+  { href: '/modules', label: 'Modules' },
+  { href: '/how-it-works', label: 'How It Works' },
+  { href: '/ai-capabilities', label: 'AI Capabilities' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 const PAIN_POINTS = [
@@ -256,7 +269,19 @@ const WHY_ADVANTAGES = [
 ];
 
 export default function LandingView() {
-  const { authenticated } = useAuth();
+  const { authenticated, user } = useAuth();
+  const { t } = useLanguage();
+  const dashboardHref = user?.platformRole === 'PLATFORM_SUPER_ADMIN' ? '/super-admin/dashboard' : '/dashboard';
+  const navLabelKey = {
+    '/': 'nav.home',
+    '/features': 'nav.features',
+    '/modules': 'nav.modules',
+    '/how-it-works': 'nav.howItWorks',
+    '/ai-capabilities': 'nav.aiCapabilities',
+    '/pricing': 'nav.pricing',
+    '/about': 'nav.about',
+    '/contact': 'nav.contact',
+  };
   const prefersReduced = useReducedMotion();
 
   const [scrolled, setScrolled] = useState(false);
@@ -287,6 +312,7 @@ export default function LandingView() {
 
   return (
     <div id="home" className="min-h-screen bg-[#F5F8FA] text-[#172B43]">
+      <ScrollProgressBar />
       {/* 1. Sticky Navigation */}
       <header
         className={`sticky top-0 z-40 transition-all duration-200 ${
@@ -300,25 +326,26 @@ export default function LandingView() {
             <ExportMateLogo variant="light" />
           </Link>
 
-          <nav className="hidden items-center gap-6 text-sm font-medium text-[#172B43] lg:flex" aria-label="Primary Navigation">
+          <nav className="hidden items-center gap-5 text-sm font-medium text-[#172B43] lg:flex" aria-label="Primary Navigation">
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className="transition-colors hover:text-[#08B6A5]"
               >
-                {link.label}
-              </a>
+                {navLabelKey[link.href] ? t(navLabelKey[link.href]) : link.label}
+              </Link>
             ))}
           </nav>
 
           <div className="hidden items-center gap-2.5 lg:flex">
+            <LanguageSwitcher />
             {authenticated ? (
               <Link
-                href="/dashboard"
+                href={dashboardHref}
                 className="inline-flex items-center gap-2 rounded-lg bg-[#08B6A5] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#078F85]"
               >
-                Go to Dashboard
+                {t('action.goToDashboard')}
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             ) : (
@@ -327,13 +354,13 @@ export default function LandingView() {
                   href="/login"
                   className="rounded-lg border border-[#E5EDF2] bg-white px-4 py-2 text-xs font-semibold text-[#082B4C] transition-colors hover:border-[#08B6A5] hover:text-[#078F85]"
                 >
-                  Sign In
+                  {t('action.signIn')}
                 </Link>
                 <Link
                   href="/register"
                   className="inline-flex items-center gap-1.5 rounded-lg bg-[#08B6A5] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#078F85]"
                 >
-                  Get Started
+                  {t('action.getStarted')}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </>
@@ -388,20 +415,34 @@ export default function LandingView() {
               </div>
               <nav className="mt-5 flex flex-1 flex-col gap-1.5" aria-label="Mobile Navigation">
                 {NAV_LINKS.map((link) => (
-                  <a
+                  <Link
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
                     className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#172B43] hover:bg-[#DDF7F2]/50 hover:text-[#078F85]"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 ))}
+                <Link
+                  href="/industries"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#172B43] hover:bg-[#DDF7F2]/50 hover:text-[#078F85]"
+                >
+                  Industries
+                </Link>
+                <Link
+                  href="/faq"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#172B43] hover:bg-[#DDF7F2]/50 hover:text-[#078F85]"
+                >
+                  FAQ
+                </Link>
               </nav>
               <div className="space-y-2 border-t border-[#E5EDF2] pt-4">
                 {authenticated ? (
                   <Link
-                    href="/dashboard"
+                    href={dashboardHref}
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#08B6A5] px-4 py-2.5 text-xs font-semibold text-white"
                   >
@@ -435,50 +476,54 @@ export default function LandingView() {
       {/* 2. Hero Section */}
       <section className="relative overflow-hidden border-b border-[#E5EDF2] bg-gradient-to-b from-white via-[#F5F8FA] to-[#F5F8FA] py-14 sm:py-20 lg:py-24">
         <div
-          className="pointer-events-none absolute -right-28 -top-28 h-96 w-96 rounded-full bg-[#08B6A5]/10 blur-3xl"
+          className="animate-float-slow pointer-events-none absolute -right-28 -top-28 h-96 w-96 rounded-full bg-[#08B6A5]/15 blur-3xl"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -left-28 bottom-0 h-80 w-80 rounded-full bg-[#082B4C]/8 blur-3xl"
+          className="animate-float-slow-alt pointer-events-none absolute -left-28 bottom-0 h-80 w-80 rounded-full bg-[#082B4C]/10 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="animate-pulse-glow pointer-events-none absolute left-1/2 top-10 h-64 w-64 -translate-x-1/2 rounded-full bg-[#5CE8D5]/10 blur-3xl"
           aria-hidden="true"
         />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
           <FadeEntrance className="space-y-6 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#08B6A5]/30 bg-[#DDF7F2]/80 px-3.5 py-1 text-xs font-semibold text-[#078F85]">
-              <Sparkles className="h-3.5 w-3.5" />
-              Intelligent Export Operations Platform
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#08B6A5]/30 bg-[#DDF7F2]/80 px-3.5 py-1 text-xs font-semibold text-[#078F85] shadow-xs">
+              <Sparkles className="h-3.5 w-3.5 animate-pulse" />
+              {t('hero.badge')}
             </div>
 
             <h1 className="text-3xl font-bold leading-[1.15] tracking-tight text-[#082B4C] sm:text-4xl lg:text-[46px]">
-              Your Entire Export Business. One Intelligent Platform.
+              {t('hero.title')}
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-[#718096] sm:text-lg">
-              Manage buyers, quotations, orders, shipments and export documents with intelligent automation and AI-powered assistance.
+              {t('hero.subtitle')}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
-                href={authenticated ? '/dashboard' : '/register'}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#08B6A5] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#078F85] hover:shadow-md"
+                href={authenticated ? dashboardHref : '/register'}
+                className="group inline-flex items-center gap-2 rounded-xl bg-[#08B6A5] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#078F85] hover:shadow-md active:scale-[0.98]"
               >
-                {authenticated ? 'Open Dashboard' : 'Get Started'}
-                <ArrowRight className="h-4 w-4" />
+                {authenticated ? t('action.openDashboard') : t('action.getStarted')}
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
               <a
                 href="#features"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#E5EDF2] bg-white px-6 py-3 text-sm font-semibold text-[#082B4C] shadow-xs transition-colors hover:border-[#08B6A5] hover:text-[#078F85]"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#E5EDF2] bg-white px-6 py-3 text-sm font-semibold text-[#082B4C] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#08B6A5] hover:text-[#078F85] active:scale-[0.98]"
               >
-                Explore Features
+                {t('action.exploreFeatures')}
               </a>
             </div>
 
             <div className="grid grid-cols-1 gap-2.5 pt-2 text-xs text-[#172B43] sm:grid-cols-3">
               {[
-                'Multi-company RBAC isolation',
-                'Human review before approval',
-                'A4 PDF drafts & validation',
+                t('hero.trust1'),
+                t('hero.trust2'),
+                t('hero.trust3'),
               ].map((badge) => (
                 <div key={badge} className="flex items-center gap-1.5 font-medium text-[#718096]">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-[#08B6A5]" />
@@ -489,68 +534,71 @@ export default function LandingView() {
           </FadeEntrance>
 
           {/* Hero Maritime + Product Workflow Showcase */}
-          <FadeEntrance delay={0.1} className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-2xl border border-[#E5EDF2] bg-[#082B4C] p-3 shadow-[0_24px_60px_-20px_rgba(8,43,76,0.3)] sm:p-4">
-              <div className="relative h-56 overflow-hidden rounded-xl sm:h-64">
-                <Image
-                  src="/brand/auth-hero-bg.jpg"
-                  alt="International container port and cargo operations"
-                  fill
-                  className="origin-[8%_92%] scale-[2.05] object-cover object-left-bottom"
-                  priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#061D35] via-[#061D35]/45 to-[#082B4C]/35" />
-                <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3 text-white">
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5CE8D5]">
-                      PO-to-Delivery Control Center
-                    </p>
-                    <p className="text-sm font-bold sm:text-base">
-                      Centralized Export & Compliance Pipeline
-                    </p>
+          <ScaleIn delay={0.12} className="lg:col-span-6">
+            <FloatingAccent distance={6} duration={7}>
+              <div className="group relative overflow-hidden rounded-2xl border border-[#E5EDF2] bg-[#082B4C] p-3 shadow-[0_24px_60px_-20px_rgba(8,43,76,0.3)] transition-shadow duration-300 hover:shadow-[0_28px_70px_-18px_rgba(8,182,165,0.28)] sm:p-4">
+                <div className="relative h-56 overflow-hidden rounded-xl sm:h-64">
+                  <Image
+                    src="/brand/auth-hero-bg.jpg"
+                    alt="International container port and cargo operations"
+                    fill
+                    className="origin-[8%_92%] scale-[2.05] object-cover object-left-bottom transition-transform duration-700 ease-out group-hover:scale-[2.12]"
+                    priority
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#061D35] via-[#061D35]/45 to-[#082B4C]/35" />
+                  <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3 text-white">
+                    <div>
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5CE8D5]">
+                        PO-to-Delivery Control Center
+                      </p>
+                      <p className="text-sm font-bold sm:text-base">
+                        Centralized Export & Compliance Pipeline
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08B6A5] px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">
+                      <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" aria-hidden="true" />
+                      Human-Verified Workflow
+                    </span>
                   </div>
-                  <span className="rounded-full bg-[#08B6A5] px-2.5 py-1 text-[11px] font-semibold text-white">
-                    Human-Verified Workflow
-                  </span>
+                </div>
+
+                {/* Clean Product Architecture Snapshot Cards */}
+                <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  {[
+                    {
+                      label: 'Trade Pipeline',
+                      detail: 'Buyers → Enquiries → Quotations → Orders',
+                      icon: ShoppingCart,
+                    },
+                    {
+                      label: 'Document Vault + AI',
+                      detail: 'OCR Extraction + Page Evidence Review',
+                      icon: FileText,
+                    },
+                    {
+                      label: 'Consistency Engine',
+                      detail: 'Cross-Document Validation & PDF Drafts',
+                      icon: CheckSquare,
+                    },
+                  ].map((tile) => {
+                    const Icon = tile.icon;
+                    return (
+                      <div
+                        key={tile.label}
+                        className="rounded-xl border border-white/10 bg-[#102B50]/85 p-3 text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#08B6A5]/50 hover:bg-[#102B50]"
+                      >
+                        <div className="mb-1.5 flex items-center gap-2 text-[#5CE8D5]">
+                          <Icon className="h-4 w-4 shrink-0" />
+                          <span className="text-xs font-semibold">{tile.label}</span>
+                        </div>
+                        <p className="text-[11px] leading-snug text-slate-300">{tile.detail}</p>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
-
-              {/* Clean Product Architecture Snapshot Cards */}
-              <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                {[
-                  {
-                    label: 'Trade Pipeline',
-                    detail: 'Buyers → Enquiries → Quotations → Orders',
-                    icon: ShoppingCart,
-                  },
-                  {
-                    label: 'Document Vault + AI',
-                    detail: 'OCR Extraction + Page Evidence Review',
-                    icon: FileText,
-                  },
-                  {
-                    label: 'Consistency Engine',
-                    detail: 'Cross-Document Validation & PDF Drafts',
-                    icon: CheckSquare,
-                  },
-                ].map((tile) => {
-                  const Icon = tile.icon;
-                  return (
-                    <div
-                      key={tile.label}
-                      className="rounded-xl border border-white/10 bg-[#102B50]/85 p-3 text-white"
-                    >
-                      <div className="mb-1.5 flex items-center gap-2 text-[#5CE8D5]">
-                        <Icon className="h-4 w-4 shrink-0" />
-                        <span className="text-xs font-semibold">{tile.label}</span>
-                      </div>
-                      <p className="text-[11px] leading-snug text-slate-300">{tile.detail}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </FadeEntrance>
+            </FloatingAccent>
+          </ScaleIn>
         </div>
       </section>
 
@@ -620,34 +668,36 @@ export default function LandingView() {
             </p>
           </RevealSection>
 
-          <StaggerGrid className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerGrid inView className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {PLATFORM_FEATURES.map((feat) => {
               const Icon = feat.icon;
               return (
                 <StaggerItem key={feat.title}>
-                  <Link
-                    href={authenticated ? feat.href : `/login?next=${encodeURIComponent(feat.href)}`}
-                    className="group flex h-full flex-col justify-between rounded-2xl border border-[#E5EDF2] bg-[#F5F8FA]/50 p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#08B6A5] hover:bg-white hover:shadow-elevated"
-                  >
-                    <div>
-                      <div className="mb-3 flex items-center justify-between gap-2">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DDF7F2] text-[#078F85] transition-colors group-hover:bg-[#08B6A5] group-hover:text-white">
-                          <Icon className="h-5 w-5" />
+                  <HoverCard className="h-full">
+                    <Link
+                      href={authenticated ? feat.href : `/login?next=${encodeURIComponent(feat.href)}`}
+                      className="group flex h-full flex-col justify-between rounded-2xl border border-[#E5EDF2] bg-[#F5F8FA]/50 p-5 transition-all duration-200 hover:border-[#08B6A5] hover:bg-white hover:shadow-elevated"
+                    >
+                      <div>
+                        <div className="mb-3 flex items-center justify-between gap-2">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DDF7F2] text-[#078F85] transition-all duration-200 group-hover:scale-105 group-hover:bg-[#08B6A5] group-hover:text-white">
+                            <Icon className="h-5 w-5" />
+                          </div>
+                          <span className="rounded-full border border-[#E5EDF2] bg-white px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#718096]">
+                            {feat.category}
+                          </span>
                         </div>
-                        <span className="rounded-full border border-[#E5EDF2] bg-white px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#718096]">
-                          {feat.category}
-                        </span>
+                        <h3 className="text-base font-bold text-[#082B4C]">{feat.title}</h3>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#718096]">
+                          {feat.description}
+                        </p>
                       </div>
-                      <h3 className="text-base font-bold text-[#082B4C]">{feat.title}</h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#718096]">
-                        {feat.description}
-                      </p>
-                    </div>
-                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#078F85] group-hover:text-[#08B6A5]">
-                      Explore module
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </Link>
+                      <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#078F85] group-hover:text-[#08B6A5]">
+                        Explore module
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                      </span>
+                    </Link>
+                  </HoverCard>
                 </StaggerItem>
               );
             })}
@@ -671,18 +721,20 @@ export default function LandingView() {
             </p>
           </RevealSection>
 
-          <StaggerGrid className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerGrid inView className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {AI_CAPABILITIES.map((cap) => {
               const Icon = cap.icon;
               return (
                 <StaggerItem key={cap.title}>
-                  <div className="h-full rounded-2xl border border-white/10 bg-[#102B50]/75 p-5 transition-colors hover:border-[#08B6A5]/50">
-                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#08B6A5]/20 text-[#5CE8D5]">
-                      <Icon className="h-5 w-5" />
+                  <HoverCard className="h-full">
+                    <div className="group h-full rounded-2xl border border-white/10 bg-[#102B50]/75 p-5 transition-colors duration-200 hover:border-[#08B6A5]/60 hover:bg-[#102B50]">
+                      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#08B6A5]/20 text-[#5CE8D5] transition-transform duration-200 group-hover:scale-105">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <h3 className="text-sm font-bold text-white">{cap.title}</h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{cap.detail}</p>
                     </div>
-                    <h3 className="text-sm font-bold text-white">{cap.title}</h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{cap.detail}</p>
-                  </div>
+                  </HoverCard>
                 </StaggerItem>
               );
             })}
@@ -721,10 +773,10 @@ export default function LandingView() {
           </p>
         </RevealSection>
 
-        <StaggerGrid className="mt-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+        <StaggerGrid inView className="mt-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5" stagger={0.045}>
           {WORKFLOW_STEPS.map((step, index) => (
             <StaggerItem key={step}>
-              <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E5EDF2] bg-white p-4 shadow-card">
+              <div className="hover-lift flex h-full flex-col justify-between rounded-2xl border border-[#E5EDF2] bg-white p-4 shadow-card hover:border-[#08B6A5]/60 hover:shadow-elevated">
                 <div className="flex items-center justify-between">
                   <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#082B4C] text-xs font-bold text-white">
                     {index + 1}
@@ -752,12 +804,12 @@ export default function LandingView() {
             </h2>
           </RevealSection>
 
-          <StaggerGrid className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerGrid inView className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {WHY_ADVANTAGES.map((adv) => {
               const Icon = adv.icon;
               return (
                 <StaggerItem key={adv.title}>
-                  <div className="h-full rounded-2xl border border-[#E5EDF2] bg-[#F5F8FA]/60 p-6">
+                  <div className="hover-lift h-full rounded-2xl border border-[#E5EDF2] bg-[#F5F8FA]/60 p-6 hover:border-[#08B6A5]/60 hover:bg-white hover:shadow-elevated">
                     <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#DDF7F2] text-[#078F85]">
                       <Icon className="h-5 w-5" />
                     </div>
@@ -773,31 +825,35 @@ export default function LandingView() {
 
       {/* 8. Final CTA */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <RevealSection className="overflow-hidden rounded-3xl bg-gradient-to-r from-[#082B4C] via-[#102B50] to-[#082B4C] px-6 py-12 text-center text-white shadow-elevated sm:px-12">
-          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Make Your Export Operations Smarter.
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
-            Create your company workspace or sign in to explore orders, shipments, documents, deterministic validation, and AI assistance.
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link
-              href={authenticated ? '/dashboard' : '/register'}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#08B6A5] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#078F85]"
-            >
-              Start Using ExportMate AI
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            {!authenticated && (
+        <ScaleIn className="animate-gradient-drift relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#082B4C] via-[#103864] to-[#082B4C] px-6 py-12 text-center text-white shadow-elevated sm:px-12">
+          <div className="animate-pulse-glow pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-[#08B6A5]/25 blur-3xl" aria-hidden="true" />
+          <div className="animate-float-slow pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-[#5CE8D5]/15 blur-3xl" aria-hidden="true" />
+          <div className="relative z-10">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              Make Your Export Operations Smarter.
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
+              Create your company workspace or sign in to explore orders, shipments, documents, deterministic validation, and AI assistance.
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
               <Link
-                href="/login"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+                href={authenticated ? dashboardHref : '/register'}
+                className="group inline-flex items-center gap-2 rounded-xl bg-[#08B6A5] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#078F85] hover:shadow-lg active:scale-[0.98]"
               >
-                Sign In to Existing Account
+                Start Using ExportMate AI
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
-            )}
+              {!authenticated && (
+                <Link
+                  href="/login"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20 active:scale-[0.98]"
+                >
+                  Sign In to Existing Account
+                </Link>
+              )}
+            </div>
           </div>
-        </RevealSection>
+        </ScaleIn>
       </section>
 
       {/* 9. Footer */}
@@ -813,9 +869,11 @@ export default function LandingView() {
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">Product</h3>
             <ul className="mt-3 space-y-2 text-xs">
-              <li><a href="#home" className="hover:text-[#5CE8D5]">Overview</a></li>
-              <li><a href="#how-it-works" className="hover:text-[#5CE8D5]">How It Works</a></li>
-              <li><a href="#ai-capabilities" className="hover:text-[#5CE8D5]">AI Export Copilot</a></li>
+              <li><Link href="/features" className="hover:text-[#5CE8D5]">Features</Link></li>
+              <li><Link href="/how-it-works" className="hover:text-[#5CE8D5]">How It Works</Link></li>
+              <li><Link href="/ai-capabilities" className="hover:text-[#5CE8D5]">AI Export Copilot</Link></li>
+              <li><Link href="/pricing" className="hover:text-[#5CE8D5]">Pricing</Link></li>
+              <li><Link href="/industries" className="hover:text-[#5CE8D5]">Industries</Link></li>
               <li><Link href="/login" className="hover:text-[#5CE8D5]">Sign In</Link></li>
               <li><Link href="/register" className="hover:text-[#5CE8D5]">Create Account</Link></li>
             </ul>
@@ -824,10 +882,12 @@ export default function LandingView() {
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">Core Modules</h3>
             <ul className="mt-3 space-y-2 text-xs">
-              <li><a href="#features" className="hover:text-[#5CE8D5]">Buyers, Products &amp; Orders</a></li>
-              <li><a href="#features" className="hover:text-[#5CE8D5]">Shipments &amp; Tracking</a></li>
-              <li><a href="#features" className="hover:text-[#5CE8D5]">Document Vault &amp; PDFs</a></li>
-              <li><a href="#features" className="hover:text-[#5CE8D5]">Validation Center</a></li>
+              <li><Link href="/modules/buyers-suppliers" className="hover:text-[#5CE8D5]">Buyers &amp; Suppliers</Link></li>
+              <li><Link href="/modules/orders" className="hover:text-[#5CE8D5]">Orders &amp; Quotations</Link></li>
+              <li><Link href="/modules/shipments" className="hover:text-[#5CE8D5]">Shipments &amp; Tracking</Link></li>
+              <li><Link href="/modules/documents" className="hover:text-[#5CE8D5]">Document Vault &amp; PDFs</Link></li>
+              <li><Link href="/modules/validation" className="hover:text-[#5CE8D5]">Validation Center</Link></li>
+              <li><Link href="/faq" className="hover:text-[#5CE8D5]">FAQ</Link></li>
             </ul>
           </div>
 

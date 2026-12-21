@@ -4,6 +4,10 @@ export const COMPANY_ROLES = {
   EXPORTER_OPERATOR: 'EXPORTER_OPERATOR',
   DOCUMENTATION_EXECUTIVE: 'DOCUMENTATION_EXECUTIVE',
   REVIEWER_APPROVER: 'REVIEWER_APPROVER',
+  MANAGER: 'MANAGER',
+  SALES_TEAM: 'SALES_TEAM',
+  OPERATIONS_TEAM: 'OPERATIONS_TEAM',
+  VIEWER: 'VIEWER',
 };
 
 export const ROLE_LABELS = {
@@ -12,6 +16,10 @@ export const ROLE_LABELS = {
   EXPORTER_OPERATOR: 'Exporter / Operator',
   DOCUMENTATION_EXECUTIVE: 'Documentation Executive',
   REVIEWER_APPROVER: 'Reviewer / Approver',
+  MANAGER: 'Manager',
+  SALES_TEAM: 'Sales Team',
+  OPERATIONS_TEAM: 'Operations Team',
+  VIEWER: 'Viewer',
   PLATFORM_SUPER_ADMIN: 'Platform Super Admin',
 };
 

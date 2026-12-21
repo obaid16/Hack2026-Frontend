@@ -2,6 +2,7 @@ import { DM_Sans, Inter } from 'next/font/google';
 import './globals.css';
 import { MotionProvider } from '@/components/motion/MotionPrimitives';
 import { AuthProvider } from '@/context/AuthContext';
+import { LanguageProvider } from '@/context/LanguageContext';
 import { ToastProvider } from '@/context/ToastContext';
 
 const dmSans = DM_Sans({
@@ -20,6 +21,31 @@ export const metadata = {
   title: 'ExportMate AI — AI-Powered Export Operations',
   description:
     'Enterprise SaaS platform for export trade documentation, OCR & AI extraction, cross-document validation, compliance intelligence, and workflow automation.',
+  alternates: {
+    canonical: '/',
+    languages: {
+      en: '/en',
+      es: '/es',
+      fr: '/fr',
+      de: '/de',
+      pt: '/pt',
+      ar: '/ar',
+      zh: '/zh',
+      ja: '/ja',
+      ko: '/ko',
+      ru: '/ru',
+      it: '/it',
+      nl: '/nl',
+      tr: '/tr',
+      hi: '/hi',
+      mr: '/mr',
+      bn: '/bn',
+      ta: '/ta',
+      te: '/te',
+      gu: '/gu',
+      ur: '/ur',
+    },
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -27,9 +53,11 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${dmSans.variable} ${inter.variable}`}>
       <body className="bg-surface-canvas font-sans text-ink-primary antialiased">
         <MotionProvider>
-          <ToastProvider>
-            <AuthProvider>{children}</AuthProvider>
-          </ToastProvider>
+          <LanguageProvider>
+            <ToastProvider>
+              <AuthProvider>{children}</AuthProvider>
+            </ToastProvider>
+          </LanguageProvider>
         </MotionProvider>
       </body>
     </html>

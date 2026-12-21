@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "code": "de",
+    "name": "German",
+    "nativeName": "Deutsch",
+    "dir": "ltr",
+    "reviewStatus": "needs_review"
+  },
+  "nav": {
+    "home": "Startseite",
+    "about": "Über uns",
+    "features": "Funktionen",
+    "modules": "Module",
+    "howItWorks": "So funktioniert es",
+    "aiCapabilities": "KI-Funktionen",
+    "industries": "Branchen",
+    "pricing": "Preise",
+    "contact": "Kontakt",
+    "faq": "FAQ",
+    "dashboard": "Dashboard",
+    "exportAi": "ExportAI",
+    "company": "Unternehmen",
+    "team": "Team & Rollen",
+    "account": "Kontoeinstellungen",
+    "buyers": "Käufer",
+    "suppliers": "Lieferanten",
+    "products": "Produkte",
+    "enquiries": "Anfragen",
+    "quotations": "Angebote",
+    "orders": "Bestellungen",
+    "shipments": "Sendungen",
+    "documents": "Dokumente",
+    "docGen": "Dokumentenerstellung",
+    "validations": "Validierungszentrum",
+    "intelligence": "Export-Intelligenz",
+    "automation": "Automatisierung",
+    "auditLogs": "Prüfprotokolle",
+    "superAdmin": "Super Admin"
+  },
+  "section": {
+    "Platform": "Plattform",
+    "Overview": "Übersicht",
+    "Trade Pipeline": "Handels-Pipeline",
+    "Compliance & AI": "Compliance & KI",
+    "System": "System"
+  },
+  "action": {
+    "signIn": "Anmelden",
+    "getStarted": "Loslegen",
+    "openDashboard": "Dashboard öffnen",
+    "goToDashboard": "Zum Dashboard",
+    "exploreFeatures": "Funktionen entdecken",
+    "signOut": "Abmelden",
+    "save": "Änderungen speichern",
+    "saving": "Speichert...",
+    "cancel": "Abbrechen",
+    "refresh": "Aktualisieren",
+    "askAi": "KI fragen",
+    "search": "Suchen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "create": "Erstellen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "close": "Schließen",
+    "confirm": "Bestätigen"
+  },
+  "menu": {
+    "publicOverview": "Öffentliche Übersicht",
+    "profileSessions": "Profil & Sitzungen",
+    "companySettings": "Unternehmenseinstellungen"
+  },
+  "hero": {
+    "badge": "Intelligente Exportbetriebsplattform",
+    "title": "Ihr gesamtes Exportgeschäft. Eine intelligente Plattform.",
+    "subtitle": "Verwalten Sie Käufer, Angebote, Bestellungen, Sendungen und Exportdokumente mit Automatisierung und KI.",
+    "trust1": "Mandantenfähige RBAC-Trennung",
+    "trust2": "Menschliche Prüfung vor Freigabe",
+    "trust3": "A4-PDF-Entwürfe & Validierung"
+  },
+  "dashboard": {
+    "title": "Exportbetriebs-Dashboard",
+    "defaultSubtitle": "Ihre Export-Schaltzentrale",
+    "quickStart": "Schnellstart"
+  },
+  "sa": {
+    "console": "Super-Admin-Konsole",
+    "subtitle": "Globale Mandantenverwaltung · Live-MongoDB-Daten",
+    "accountCountry": "Konto & Land",
+    "createCompany": "Unternehmen erstellen",
+    "createAssignAdmin": "Admin erstellen / zuweisen",
+    "allCompaniesHeading": "Alle registrierten Unternehmen",
+    "nav": {
+      "overview": "Übersicht",
+      "companies": "Alle Unternehmen",
+      "admins": "Admin-Verwaltung",
+      "users": "Alle Benutzer",
+      "roles": "Rollen & Rechte",
+      "activity": "Plattformaktivität",
+      "audit": "Prüfprotokolle",
+      "subscriptions": "Abonnements",
+      "inquiries": "Kontaktanfragen",
+      "settings": "Plattformeinstellungen"
+    },
+    "kpi": {
+      "totalCompanies": "Unternehmen gesamt",
+      "activeCompanies": "Aktive Unternehmen",
+      "suspendedCompanies": "Gesperrte Unternehmen",
+      "totalAdmins": "Unternehmens-Admins",
+      "totalUsers": "Registrierte Benutzer",
+      "activeUsers": "Aktive Benutzer",
+      "pendingInvitations": "Offene Einladungen",
+      "totalActivity": "Gesamtaktivität"
+    }
+  },
+  "account": {
+    "title": "Kontoeinstellungen",
+    "subtitle": "Verwalten Sie Ihr Profil, Land und Ihre bevorzugte Sprache",
+    "fullName": "Vollständiger Name",
+    "email": "E-Mail-Adresse",
+    "phone": "Telefonnummer",
+    "country": "Land",
+    "selectCountry": "Land auswählen",
+    "language": "Bevorzugte Sprache",
+    "role": "Plattformrolle",
+    "workspace": "Aktiver Arbeitsbereich",
+    "saved": "Profil und Sprachauswahl gespeichert",
+    "emailNote": "Die E-Mail-Adresse kann aus Sicherheitsgründen nicht direkt geändert werden."
+  },
+  "auth": {
+    "welcomeBack": "Willkommen zurück",
+    "signInSubtitle": "Melden Sie sich bei ExportMate AI an",
+    "createAccount": "Konto erstellen",
+    "forgotPassword": "Passwort vergessen?",
+    "noAccount": "Noch kein Konto?",
+    "haveAccount": "Bereits ein Konto?"
+  },
+  "team": {
+    "title": "Team, Einladungen & Rollen",
+    "subtitle": "Verwalten Sie Teammitglieder und Rollen für diesen Arbeitsbereich",
+    "singleAdminNote": "Jeder Arbeitsbereich hat genau einen Admin. Benutzerdefinierte Rollen gelten nur hier."
+  },
+  "exportAI": {
+    "placeholder": "Fragen Sie ExportAI zu Ihrem Import-Export-Geschäft...",
+    "send": "Senden",
+    "stop": "Stopp",
+    "newChat": "Neuer Chat"
+  },
+  "common": {
+    "loading": "Lädt...",
+    "empty": "Keine Einträge gefunden",
+    "error": "Etwas ist schiefgelaufen",
+    "accessDenied": "Zugriff verweigert",
+    "searchLanguage": "Sprachen suchen...",
+    "international": "Internationale Sprachen",
+    "indian": "Indische Sprachen",
+    "reviewNote": "Menschliche Prüfung für Rechtsbegriffe empfohlen"
+  },
+  "lang": {
+    "label": "Sprache"
+  }
+}
