@@ -130,13 +130,25 @@ export function AiMarkdownContent({ content, className = '' }) {
           .split('|')
           .map((cell) => cell.trim());
 
-      const headers = parseRow(trimmed);
+      const rawHeaders = parseRow(trimmed);
       i += 2;
-      const rows = [];
+      const rawRows = [];
       while (i < lines.length && lines[i].trim().startsWith('|')) {
-        rows.push(parseRow(lines[i]));
+        rawRows.push(parseRow(lines[i]));
         i += 1;
       }
+      // Drop orphaned header columns (e.g. stray trailing LLM tokens) where every body row is empty
+      const keepIndices = rawHeaders
+        .map((h, idx) => ({ h, idx }))
+        .filter(({ h, idx }) => {
+          if (rawRows.length === 0) return Boolean(h);
+          return rawRows.some((r) => Boolean(String(r[idx] ?? '').trim()));
+        })
+        .map(({ idx }) => idx);
+      const headers = keepIndices.length > 0 ? keepIndices.map((idx) => rawHeaders[idx]) : rawHeaders;
+      const rows = keepIndices.length > 0
+        ? rawRows.map((r) => keepIndices.map((idx) => r[idx] ?? ''))
+        : rawRows;
       blocks.push({ type: 'table', headers, rows });
       continue;
     }

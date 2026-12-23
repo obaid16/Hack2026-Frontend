@@ -129,4 +129,21 @@ describe('Floating ExportAI Chatbot & CSV Charts', () => {
     expect(screen.getByText('Unit: USD')).toBeInTheDocument();
     expect(screen.getByTestId('recharts-bar')).toBeInTheDocument();
   });
+
+  it('drops orphaned trailing Markdown table header columns with stray LLM tokens', async () => {
+    const { AiMarkdownContent } = await import('@/components/ai/AiResponseRenderer');
+    const md = [
+      '| Field / Input | Why It Matters | What to Verify | కీల |',
+      '| --- | --- | --- | --- |',
+      '| Incoterm | Determines risk transfer | Check FOB vs CIF |',
+      '| COGS | Pricing baseline | Verify factory cost |',
+    ].join('\n');
+
+    render(<AiMarkdownContent content={md} />);
+    expect(screen.getByRole('columnheader', { name: 'Field / Input' })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: 'Why It Matters' })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: 'What to Verify' })).toBeInTheDocument();
+    expect(screen.queryByRole('columnheader', { name: /కీల/ })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('columnheader')).toHaveLength(3);
+  });
 });
