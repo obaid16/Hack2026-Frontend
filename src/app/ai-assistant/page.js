@@ -760,6 +760,7 @@ function AiAssistantWorkspace() {
                             response={msg}
                             title="ExportAI"
                             compact
+                            chatMode
                             headerActions={
                               <>
                                 <button

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { PublicSiteShell } from '@/components/marketing/PublicSiteShell';
+import { CountryCurrencyPreview } from '@/components/marketing/CountryCurrencyPreview';
 import { HoverCard, StaggerGrid, StaggerItem } from '@/components/motion/MotionPrimitives';
 import { PRICING_PLANS } from '@/lib/marketingData';
 
@@ -21,7 +22,10 @@ export default function PricingPage() {
           </p>
         </div>
       </section>
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 pb-6 pt-10 sm:px-6 lg:px-8">
+        <CountryCurrencyPreview />
+      </section>
+      <section className="mx-auto max-w-7xl px-4 pb-14 pt-6 sm:px-6 lg:px-8">
         <StaggerGrid inView className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PRICING_PLANS.map((plan) => (
             <StaggerItem key={plan.name}>

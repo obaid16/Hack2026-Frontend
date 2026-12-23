@@ -22,6 +22,7 @@ import { useToast } from '@/context/ToastContext';
 import { handleTabListKeyDown, useQueryTab } from '@/hooks/useQueryTab';
 import { apiClient } from '@/lib/apiClient';
 import { formatDate } from '@/lib/format';
+import { COUNTRIES, formatCurrencyLabel, getCurrencyForCountry } from '@/lib/countries';
 
 const EMPTY_COMPANY_FORM = {
   companyName: '',
@@ -35,7 +36,7 @@ const EMPTY_COMPANY_FORM = {
   iecCode: '',
   registrationNumber: '',
   eoriNumber: '',
-  defaultCurrency: 'USD',
+  defaultCurrency: 'INR',
   defaultIncoterm: 'FOB',
   timezone: 'UTC',
   documentPrefix: 'EM',
@@ -46,7 +47,7 @@ const EMPTY_CREATE_COMPANY_FORM = {
   country: 'India',
   line1: '',
   city: '',
-  defaultCurrency: 'USD',
+  defaultCurrency: 'INR',
   defaultIncoterm: 'FOB',
 };
 
@@ -110,7 +111,7 @@ function CompanyManagementContent() {
       iecCode: activeCompany.businessIdentifiers?.iecCode || '',
       registrationNumber: activeCompany.businessIdentifiers?.registrationNumber || '',
       eoriNumber: activeCompany.businessIdentifiers?.eoriNumber || '',
-      defaultCurrency: activeCompany.settings?.defaultCurrency || 'USD',
+      defaultCurrency: activeCompany.settings?.defaultCurrency || getCurrencyForCountry(activeCompany.country),
       defaultIncoterm: activeCompany.settings?.defaultIncoterm || 'FOB',
       timezone: activeCompany.settings?.timezone || 'UTC',
       documentPrefix: activeCompany.settings?.documentPrefix || 'EM',
@@ -478,20 +479,39 @@ function CompanyManagementContent() {
                   </div>
                   <div>
                     <label htmlFor="profile-country" className="block text-xs font-semibold text-slate-700">Country *</label>
-                    <input
+                    <select
                       id="profile-country"
-                      type="text"
                       aria-required="true"
                       aria-invalid={profileErrors.country ? 'true' : undefined}
                       aria-describedby={profileErrors.country ? 'profile-country-err' : undefined}
                       disabled={!can(PERMISSIONS.COMPANY_UPDATE)}
                       value={form.country}
                       onChange={(e) => {
-                        setForm({ ...form, country: e.target.value });
-                        setProfileErrors((prev) => ({ ...prev, country: undefined }));
+                        const nextCountry = e.target.value;
+                        const mappedCurrency = getCurrencyForCountry(nextCountry);
+                        setForm({
+                          ...form,
+                          country: nextCountry,
+                          defaultCurrency: mappedCurrency,
+                        });
+                        setProfileErrors((prev) => ({
+                          ...prev,
+                          country: undefined,
+                          defaultCurrency: undefined,
+                        }));
                       }}
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm disabled:bg-slate-100"
-                    />
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm disabled:bg-slate-100"
+                    >
+                      <option value="">Select country</option>
+                      {form.country && !COUNTRIES.includes(form.country) && (
+                        <option value={form.country}>{form.country}</option>
+                      )}
+                      {COUNTRIES.map((countryName) => (
+                        <option key={countryName} value={countryName}>
+                          {countryName} ({getCurrencyForCountry(countryName)})
+                        </option>
+                      ))}
+                    </select>
                     {profileErrors.country && (
                       <p id="profile-country-err" role="alert" className="mt-1 text-xs text-rose-600">{profileErrors.country}</p>
                     )}
@@ -639,6 +659,11 @@ function CompanyManagementContent() {
                       />
                       {profileErrors.defaultCurrency && (
                         <p id="profile-currency-err" role="alert" className="mt-1 text-xs text-rose-600">{profileErrors.defaultCurrency}</p>
+                      )}
+                      {!profileErrors.defaultCurrency && form.defaultCurrency.trim().length === 3 && (
+                        <p className="mt-1 text-[11px] text-slate-500">
+                          {formatCurrencyLabel(form.defaultCurrency)}
+                        </p>
                       )}
                     </div>
                     <div>
@@ -927,19 +952,35 @@ function CompanyManagementContent() {
             </div>
             <div>
               <label htmlFor="create-company-country" className="block text-xs font-semibold text-slate-700">Country *</label>
-              <input
+              <select
                 id="create-company-country"
-                type="text"
                 aria-required="true"
                 aria-invalid={createErrors.country ? 'true' : undefined}
                 aria-describedby={createErrors.country ? 'create-company-country-err' : undefined}
                 value={createForm.country}
                 onChange={(e) => {
-                  setCreateForm({ ...createForm, country: e.target.value });
-                  setCreateErrors((prev) => ({ ...prev, country: undefined }));
+                  const nextCountry = e.target.value;
+                  const mappedCurrency = getCurrencyForCountry(nextCountry);
+                  setCreateForm({
+                    ...createForm,
+                    country: nextCountry,
+                    defaultCurrency: mappedCurrency,
+                  });
+                  setCreateErrors((prev) => ({
+                    ...prev,
+                    country: undefined,
+                    defaultCurrency: undefined,
+                  }));
                 }}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-              />
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+              >
+                <option value="">Select country</option>
+                {COUNTRIES.map((countryName) => (
+                  <option key={countryName} value={countryName}>
+                    {countryName} ({getCurrencyForCountry(countryName)})
+                  </option>
+                ))}
+              </select>
               {createErrors.country && (
                 <p id="create-company-country-err" role="alert" className="mt-1 text-xs text-rose-600">{createErrors.country}</p>
               )}
@@ -1002,6 +1043,11 @@ function CompanyManagementContent() {
               />
               {createErrors.defaultCurrency && (
                 <p id="create-company-currency-err" role="alert" className="mt-1 text-xs text-rose-600">{createErrors.defaultCurrency}</p>
+              )}
+              {!createErrors.defaultCurrency && createForm.defaultCurrency.trim().length === 3 && (
+                <p className="mt-1 text-[11px] text-slate-500">
+                  {formatCurrencyLabel(createForm.defaultCurrency)}
+                </p>
               )}
             </div>
             <div>

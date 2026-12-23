@@ -12,11 +12,15 @@ import { ORDER_STATUS, isValidOrderStatus } from '@/constants/statuses';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
 import { apiClient } from '@/lib/apiClient';
+import { getCurrencyForCountry } from '@/lib/countries';
 import { formatCurrency, formatDate } from '@/lib/format';
 
 export default function OrdersPage() {
   const toast = useToast();
-  const { activeCompanyId, can } = useAuth();
+  const { activeCompanyId, activeCompany, user, can } = useAuth();
+  const defaultCurrency =
+    activeCompany?.settings?.defaultCurrency ||
+    getCurrencyForCountry(activeCompany?.country || user?.country);
 
   const [rows, setRows] = useState([]);
   const [buyers, setBuyers] = useState([]);
@@ -40,7 +44,7 @@ export default function OrdersPage() {
   const [form, setForm] = useState({
     buyerId: '',
     purchaseOrderNumber: '',
-    currency: 'USD',
+    currency: defaultCurrency,
     incoterm: 'FOB',
     productName: '',
     quantity: 100,
@@ -178,7 +182,7 @@ export default function OrdersPage() {
         orderId: order._id,
         buyerId: order.buyerId?._id || order.buyerId,
         incoterm: order.incoterm || 'FOB',
-        currency: order.currency || 'USD',
+        currency: order.currency || defaultCurrency,
       });
       toast.success(`Shipment initialized for ${order.orderNumber}`);
     } catch (err) {

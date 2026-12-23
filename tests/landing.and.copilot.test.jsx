@@ -149,8 +149,10 @@ describe('Public Landing Page & AI Export Copilot', () => {
     await waitFor(() => expect(mockPost).toHaveBeenCalledTimes(1));
     expect(await screen.findByText(/1 pending validation finding/i)).toBeInTheDocument();
     expect(screen.getByText(/grounded_context_synthesis/i)).toBeInTheDocument();
-    expect(screen.getByText(/HS code unverified for Cotton Yarn SKU-01/i)).toBeInTheDocument();
-    expect(screen.getByText(/Validation Run #VAL-1/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Recommended Next Actions/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Verified Company Records/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Deterministic Cost Estimates/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/SOURCES & CITATIONS/i)).not.toBeInTheDocument();
   });
 
   it('supports copy, regenerate, suggested follow-up click, table rendering, and error retry on AI Export Copilot', async () => {
@@ -225,8 +227,8 @@ describe('Public Landing Page & AI Export Copilot', () => {
     expect(await screen.findByText(/Temporary OpenAI timeout/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getAllByRole('button', { name: /Retry/i })[0]);
-    expect(await screen.findByText(/CIF includes seller-paid freight/i)).toBeInTheDocument();
-    expect(screen.getByRole('table')).toBeInTheDocument();
+    expect(await screen.findByRole('table')).toBeInTheDocument();
+    expect(screen.queryByText(/General Export Explanation/i)).not.toBeInTheDocument();
     expect(screen.getByText(/OpenAI LLM \(gpt-4o-mini\)/i)).toBeInTheDocument();
 
     // Copy response

@@ -9,7 +9,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useToast } from '@/context/ToastContext';
 import { apiClient } from '@/lib/apiClient';
-import { COUNTRIES } from '@/lib/countries';
+import { COUNTRIES, formatCurrencyLabel, getCurrencyForCountry } from '@/lib/countries';
 
 export default function AccountPage() {
   const toast = useToast();
@@ -137,10 +137,15 @@ export default function AccountPage() {
               <option value="">{t('account.selectCountry')}</option>
               {COUNTRIES.map((countryName) => (
                 <option key={countryName} value={countryName}>
-                  {countryName}
+                  {countryName} ({getCurrencyForCountry(countryName)})
                 </option>
               ))}
             </select>
+            {form.country && (
+              <p className="mt-1 text-[11px] font-medium text-[#078F85]">
+                Currency: {formatCurrencyLabel(getCurrencyForCountry(form.country))}
+              </p>
+            )}
           </div>
 
           <div>
@@ -167,10 +172,18 @@ export default function AccountPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 rounded-xl border border-surface-border bg-[#F5F8FA] p-4 text-xs sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 rounded-xl border border-surface-border bg-[#F5F8FA] p-4 text-xs sm:grid-cols-3">
           <div>
             <p className="text-ink-secondary">{t('account.role')}</p>
             <p className="mt-0.5 font-bold text-[#082B4C]">{user?.platformRole || 'USER'}</p>
+          </div>
+          <div>
+            <p className="text-ink-secondary">Default Currency</p>
+            <p className="mt-0.5 font-bold text-[#078F85]">
+              {form.country
+                ? formatCurrencyLabel(getCurrencyForCountry(form.country))
+                : formatCurrencyLabel(activeCompany?.settings?.defaultCurrency || getCurrencyForCountry(activeCompany?.country))}
+            </p>
           </div>
           <div>
             <p className="text-ink-secondary">{t('account.workspace')}</p>

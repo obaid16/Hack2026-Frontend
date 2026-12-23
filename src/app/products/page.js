@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Compass, Edit3, Plus, Trash2 } from 'lucide-react';
+import { Compass, Edit3, Plus, Trash2, Upload } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
+import { CsvImportModal } from '@/components/ui/CsvImportModal';
 import { DataTable } from '@/components/ui/DataTable';
 import { ConfirmDialog, Modal } from '@/components/ui/Modal';
 import { StatusBadge } from '@/components/ui/StatusBadge';
@@ -47,6 +48,7 @@ export default function ProductsPage() {
   const requestSeqRef = useRef(0);
 
   const [modalOpen, setModalOpen] = useState(false);
+  const [csvOpen, setCsvOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
@@ -243,17 +245,44 @@ export default function ProductsPage() {
       subtitle="Specifications, origin declarations, and reviewed HS classifications"
       actions={
         can(PERMISSIONS.PRODUCTS_WRITE) && (
-          <button
-            type="button"
-            onClick={openCreate}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-700"
-          >
-            <Plus className="h-4 w-4" />
-            Add Product
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCsvOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-white px-3.5 py-2 text-xs font-semibold text-[#082B4C] hover:border-[#08B6A5] hover:text-[#078F85]"
+            >
+              <Upload className="h-4 w-4" />
+              Import CSV
+            </button>
+            <button
+              type="button"
+              onClick={openCreate}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-700"
+            >
+              <Plus className="h-4 w-4" />
+              Add Product
+            </button>
+          </div>
         )
       }
     >
+      <CsvImportModal
+        open={csvOpen}
+        onClose={() => setCsvOpen(false)}
+        entityLabel="Products"
+        endpoint="/products/import-csv"
+        templateFilename="products-template.csv"
+        requiredColumns={['productName']}
+        optionalColumns={['SKU', 'category', 'material', 'composition', 'intendedUse', 'unitOfMeasurement', 'countryOfOrigin', 'selectedHsCode', 'description']}
+        sampleRows={[
+          ['Organic Cotton T-Shirt', 'COT-TSHIRT-01', 'Apparel', 'Cotton', '100% Organic Cotton', 'Casual wear', 'PCS', 'India', '610910', 'Crew neck tee'],
+        ]}
+        onImported={() => {
+          setPage(1);
+          loadProducts();
+        }}
+      />
+
       <DataTable
         columns={columns}
         rows={rows}

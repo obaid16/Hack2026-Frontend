@@ -60,6 +60,12 @@ describe('Floating ExportAI Chatbot & CSV Charts', () => {
         provider: 'gemini',
         model: 'gemini-2.5-flash',
         suggestedQuestions: ['What is the wattage?'],
+        recommendedActions: [{ label: 'Review Quotations', href: '/quotations' }],
+        verifiedFacts: [{ sourceLabel: 'Order ORD-1', summary: 'Active order' }],
+        structuredBreakdown: {
+          estimatedCalculations: [{ estimateNumber: 'EST-1', summary: 'INR 50,000' }],
+        },
+        citations: [{ label: 'Active Export Orders (3)' }],
       },
     });
 
@@ -79,6 +85,11 @@ describe('Floating ExportAI Chatbot & CSV Charts', () => {
 
     await waitFor(() => expect(mockPost).toHaveBeenCalledTimes(1));
     expect(await screen.findByText(/BIS/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Recommended Next Actions/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Verified Company Records/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Deterministic Cost Estimates/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/SOURCES & CITATIONS/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/gemini-2\.5-flash/i)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Close ExportAI/i }));
     await waitFor(() => {

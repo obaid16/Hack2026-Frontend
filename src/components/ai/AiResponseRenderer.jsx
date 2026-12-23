@@ -437,6 +437,7 @@ export function AiResponseRenderer({
   headerActions = null,
   headerBadges = null,
   showHeader = true,
+  chatMode = false,
   showFallbackNotice = true,
   showVerifiedFacts = true,
   showMissingWarnings = true,
@@ -488,12 +489,12 @@ export function AiResponseRenderer({
 
   const hasRenderableData =
     Boolean(bodyContent) ||
-    Boolean(normalized?.generalExplanation) ||
-    Boolean(showVerifiedFacts && normalized?.verifiedFacts?.length) ||
-    Boolean(normalized?.estimatedCalculations?.length) ||
-    Boolean(showMissingWarnings && normalized?.missingWarnings?.length) ||
-    Boolean(showRecommendations && normalized?.recommendations?.length) ||
-    Boolean(showCitations && normalized?.citations?.length) ||
+    Boolean(!chatMode && normalized?.generalExplanation) ||
+    Boolean(!chatMode && showVerifiedFacts && normalized?.verifiedFacts?.length) ||
+    Boolean(!chatMode && normalized?.estimatedCalculations?.length) ||
+    Boolean(!chatMode && showMissingWarnings && normalized?.missingWarnings?.length) ||
+    Boolean(!chatMode && showRecommendations && normalized?.recommendations?.length) ||
+    Boolean(!chatMode && showCitations && normalized?.citations?.length) ||
     Boolean(children);
 
   if (!normalized || !hasRenderableData) {
@@ -613,7 +614,7 @@ export function AiResponseRenderer({
         </div>
       )}
 
-      {showMissingWarnings && normalized.missingWarnings.length > 0 && (
+      {!chatMode && showMissingWarnings && normalized.missingWarnings.length > 0 && (
         compact ? (
           <details className="group rounded-lg border border-amber-200 bg-amber-50/75 px-3 py-1.5 text-[11px] text-amber-900">
             <summary className="flex cursor-pointer list-none items-center gap-1.5 font-semibold">
@@ -644,7 +645,7 @@ export function AiResponseRenderer({
         )
       )}
 
-      {showRecommendations && normalized.recommendations.length > 0 && (
+      {!chatMode && showRecommendations && normalized.recommendations.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 border-t border-surface-border/70 pt-2.5 text-[11px]">
           <span className="inline-flex items-center gap-1 font-semibold text-[#082B4C]">
             <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#08B6A5]" />
@@ -699,7 +700,7 @@ export function AiResponseRenderer({
         </div>
       )}
 
-      {(normalized.generalExplanation || (showVerifiedFacts && normalized.verifiedFacts.length > 0) || normalized.estimatedCalculations.length > 0 || (showCitations && normalized.citations.length > 0)) && (
+      {!chatMode && (normalized.generalExplanation || (showVerifiedFacts && normalized.verifiedFacts.length > 0) || normalized.estimatedCalculations.length > 0 || (showCitations && normalized.citations.length > 0)) && (
         <div className="space-y-2 border-t border-surface-border/70 pt-2.5">
           {normalized.generalExplanation && (
             <details open={!compact} className="group rounded-lg bg-[#F8FAFC] px-3 py-2 text-[11px]">

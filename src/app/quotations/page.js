@@ -12,11 +12,15 @@ import { PERMISSIONS } from '@/constants/permissions';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
 import { apiClient } from '@/lib/apiClient';
+import { getCurrencyForCountry } from '@/lib/countries';
 import { formatCurrency, formatDate } from '@/lib/format';
 
 export default function QuotationsPage() {
   const toast = useToast();
-  const { activeCompanyId, can } = useAuth();
+  const { activeCompanyId, activeCompany, user, can } = useAuth();
+  const defaultCurrency =
+    activeCompany?.settings?.defaultCurrency ||
+    getCurrencyForCountry(activeCompany?.country || user?.country);
 
   const [rows, setRows] = useState([]);
   const [buyers, setBuyers] = useState([]);
@@ -33,7 +37,7 @@ export default function QuotationsPage() {
   const [form, setForm] = useState({
     buyerId: '',
     validUntil: new Date(Date.now() + 30 * 86400 * 1000).toISOString().slice(0, 10),
-    currency: 'USD',
+    currency: defaultCurrency,
     incoterm: 'FOB',
     paymentTerms: '30% advance, 70% against BL',
     notes: '',

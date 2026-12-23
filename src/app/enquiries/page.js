@@ -10,11 +10,15 @@ import { PERMISSIONS } from '@/constants/permissions';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
 import { apiClient } from '@/lib/apiClient';
+import { getCurrencyForCountry } from '@/lib/countries';
 import { formatDate } from '@/lib/format';
 
 export default function EnquiriesPage() {
   const toast = useToast();
-  const { activeCompanyId, can } = useAuth();
+  const { activeCompanyId, activeCompany, user, can } = useAuth();
+  const defaultCurrency =
+    activeCompany?.settings?.defaultCurrency ||
+    getCurrencyForCountry(activeCompany?.country || user?.country);
 
   const [rows, setRows] = useState([]);
   const [buyers, setBuyers] = useState([]);
@@ -31,7 +35,7 @@ export default function EnquiriesPage() {
   const [form, setForm] = useState({
     buyerId: '',
     destinationCountry: '',
-    currency: 'USD',
+    currency: defaultCurrency,
     requestedIncoterm: 'FOB',
     priority: 'MEDIUM',
     productId: '',
@@ -152,7 +156,7 @@ export default function EnquiriesPage() {
     try {
       await apiClient.post(`/enquiries/${enquiry._id}/convert-to-quotation`, {
         validUntil,
-        currency: enquiry.currency || 'USD',
+        currency: enquiry.currency || defaultCurrency,
       });
       toast.success(`Converted ${enquiry.enquiryNumber} into draft quotation`);
       await loadData();

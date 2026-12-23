@@ -613,6 +613,7 @@ export function FloatingExportAi() {
                               response={msg}
                               title="ExportAI"
                               compact
+                              chatMode
                               showHeader={false}
                             >
                               {!msg.streaming && (
@@ -647,9 +648,6 @@ export function FloatingExportAi() {
                                       <RotateCcw className="h-3 w-3" />
                                       Regenerate
                                     </button>
-                                  )}
-                                  {msg.model && (
-                                    <span className="ml-auto text-[10px] text-ink-secondary/80">{msg.model}</span>
                                   )}
                                 </div>
                               )}

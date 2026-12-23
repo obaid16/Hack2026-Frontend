@@ -27,6 +27,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
 import { handleTabListKeyDown, useQueryTab } from '@/hooks/useQueryTab';
 import { apiClient } from '@/lib/apiClient';
+import { getCurrencyForCountry } from '@/lib/countries';
 import { formatCurrency, formatDate } from '@/lib/format';
 
 const TradeRouteMap = dynamic(() => import('@/components/maps/TradeRouteMap'), {
@@ -108,7 +109,10 @@ const RESOURCE_SPECS = {
 function IntelligenceWorkspace() {
   const searchParams = useSearchParams();
   const toast = useToast();
-  const { activeCompanyId, can } = useAuth();
+  const { activeCompanyId, activeCompany, user, can } = useAuth();
+  const defaultCostCurrency =
+    activeCompany?.settings?.defaultCurrency ||
+    getCurrencyForCountry(activeCompany?.country || user?.country);
   const canRef = useRef(can);
   canRef.current = can;
 
@@ -144,7 +148,7 @@ function IntelligenceWorkspace() {
   const [costForm, setCostForm] = useState({
     quantity: 500,
     incoterm: 'FOB',
-    costCurrency: 'INR',
+    costCurrency: defaultCostCurrency,
     sellingCurrency: 'USD',
     sellingPriceTotal: 12000,
     productCost: 500000,

@@ -1,8 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Edit3, Plus, Trash2 } from 'lucide-react';
+import { Edit3, Plus, Trash2, Upload } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
+import { CsvImportModal } from '@/components/ui/CsvImportModal';
 import { DataTable } from '@/components/ui/DataTable';
 import { ConfirmDialog, Modal } from '@/components/ui/Modal';
 import { StatusBadge } from '@/components/ui/StatusBadge';
@@ -37,6 +38,7 @@ export default function SuppliersPage() {
   const requestSeqRef = useRef(0);
 
   const [modalOpen, setModalOpen] = useState(false);
+  const [csvOpen, setCsvOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
@@ -209,17 +211,44 @@ export default function SuppliersPage() {
       subtitle="Manage procurement partners, factory categories, and payment terms"
       actions={
         can(PERMISSIONS.SUPPLIERS_WRITE) && (
-          <button
-            type="button"
-            onClick={openCreate}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-700"
-          >
-            <Plus className="h-4 w-4" />
-            Add Supplier
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCsvOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-white px-3.5 py-2 text-xs font-semibold text-[#082B4C] hover:border-[#08B6A5] hover:text-[#078F85]"
+            >
+              <Upload className="h-4 w-4" />
+              Import CSV
+            </button>
+            <button
+              type="button"
+              onClick={openCreate}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-700"
+            >
+              <Plus className="h-4 w-4" />
+              Add Supplier
+            </button>
+          </div>
         )
       }
     >
+      <CsvImportModal
+        open={csvOpen}
+        onClose={() => setCsvOpen(false)}
+        entityLabel="Suppliers"
+        endpoint="/suppliers/import-csv"
+        templateFilename="suppliers-template.csv"
+        requiredColumns={['supplierName', 'country']}
+        optionalColumns={['companyName', 'email', 'phone', 'city', 'supplierCategory', 'paymentTerms', 'notes']}
+        sampleRows={[
+          ['Bharat Textiles Mill', 'India', 'Bharat Textiles Pvt Ltd', 'sales@bharattextiles.in', '+91 22 4000 1122', 'Mumbai', 'Textiles', '30% advance, 70% BL', 'ISO certified'],
+        ]}
+        onImported={() => {
+          setPage(1);
+          loadSuppliers();
+        }}
+      />
+
       <DataTable
         columns={columns}
         rows={rows}

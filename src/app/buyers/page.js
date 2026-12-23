@@ -1,8 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Edit3, Eye, Plus, Trash2 } from 'lucide-react';
+import { Edit3, Eye, Plus, Trash2, Upload } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
+import { CsvImportModal } from '@/components/ui/CsvImportModal';
 import { DataTable } from '@/components/ui/DataTable';
 import { ConfirmDialog, Modal } from '@/components/ui/Modal';
 import { StatusBadge } from '@/components/ui/StatusBadge';
@@ -61,6 +62,7 @@ export default function BuyersPage() {
   }, [countryFilter]);
 
   const [modalOpen, setModalOpen] = useState(false);
+  const [csvOpen, setCsvOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
@@ -297,17 +299,44 @@ export default function BuyersPage() {
       subtitle="Manage international importers, billing contacts, and transaction history"
       actions={
         can(PERMISSIONS.BUYERS_WRITE) && (
-          <button
-            type="button"
-            onClick={openCreate}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-700"
-          >
-            <Plus className="h-4 w-4" />
-            Add Buyer
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCsvOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-white px-3.5 py-2 text-xs font-semibold text-[#082B4C] hover:border-[#08B6A5] hover:text-[#078F85]"
+            >
+              <Upload className="h-4 w-4" />
+              Import CSV
+            </button>
+            <button
+              type="button"
+              onClick={openCreate}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-700"
+            >
+              <Plus className="h-4 w-4" />
+              Add Buyer
+            </button>
+          </div>
         )
       }
     >
+      <CsvImportModal
+        open={csvOpen}
+        onClose={() => setCsvOpen(false)}
+        entityLabel="Buyers"
+        endpoint="/buyers/import-csv"
+        templateFilename="buyers-template.csv"
+        requiredColumns={['buyerName', 'country']}
+        optionalColumns={['companyName', 'email', 'phone', 'city', 'address', 'taxIdentificationNumber', 'notes']}
+        sampleRows={[
+          ['Global Trade Imports', 'Germany', 'Global Trade GmbH', 'orders@globaltrade.de', '+49 40 123456', 'Hamburg', 'Hafenstrasse 12', 'DE123456789', 'EU buyer'],
+        ]}
+        onImported={() => {
+          setPage(1);
+          loadBuyers();
+        }}
+      />
+
       <DataTable
         columns={columns}
         rows={rows}

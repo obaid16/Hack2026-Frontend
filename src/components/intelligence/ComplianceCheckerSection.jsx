@@ -18,6 +18,7 @@ import { PERMISSIONS } from '@/constants/permissions';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
 import { apiClient } from '@/lib/apiClient';
+import { getCurrencyForCountry } from '@/lib/countries';
 import { formatDate, safeExternalUrl } from '@/lib/format';
 
 const SEVERITY_BADGE = {
@@ -49,9 +50,13 @@ export function ComplianceCheckerSection({
   TradeRouteMapComponent = null,
 }) {
   const toast = useToast();
-  const { can } = useAuth();
+  const { activeCompany, user, can } = useAuth();
+  const defaultOrigin = activeCompany?.country || user?.country || 'India';
+  const defaultCurrency =
+    activeCompany?.settings?.defaultCurrency ||
+    getCurrencyForCountry(defaultOrigin);
 
-  const [originCountry, setOriginCountry] = useState('India');
+  const [originCountry, setOriginCountry] = useState(defaultOrigin);
   const [destinationCountry, setDestinationCountry] = useState('Germany');
   const [customDestination, setCustomDestination] = useState('');
   const [productId, setProductId] = useState('');
@@ -59,7 +64,7 @@ export function ComplianceCheckerSection({
   const [shipmentId, setShipmentId] = useState('');
   const [incoterm, setIncoterm] = useState('FOB');
   const [shipmentValue, setShipmentValue] = useState('');
-  const [currency, setCurrency] = useState('USD');
+  const [currency, setCurrency] = useState(defaultCurrency);
   const [quantity, setQuantity] = useState('');
   const [selectedDocIds, setSelectedDocIds] = useState([]);
 

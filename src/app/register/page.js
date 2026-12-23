@@ -7,6 +7,7 @@ import { AuthShell } from '@/components/auth/AuthShell';
 import { ErrorAlert } from '@/components/ui/States';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
+import { COUNTRIES, formatCurrencyLabel, getCurrencyForCountry } from '@/lib/countries';
 
 export default function RegisterPage() {
   const toast = useToast();
@@ -14,12 +15,15 @@ export default function RegisterPage() {
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [country, setCountry] = useState('India');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [registeredInfo, setRegisteredInfo] = useState(null);
+
+  const selectedCurrency = getCurrencyForCountry(country);
 
   const checks = [
     { label: 'At least 8 characters', ok: password.length >= 8 },
@@ -51,6 +55,7 @@ export default function RegisterPage() {
         name: name.trim(),
         email: email.trim(),
         password,
+        ...(country ? { country } : {}),
       });
       await refreshSession();
       toast.success('Account created successfully. Please sign in.');
@@ -135,6 +140,28 @@ export default function RegisterPage() {
               placeholder="aarav@company.com"
               className="mt-1.5 w-full rounded-lg border border-surface-border px-3.5 py-2.5 text-sm text-ink-primary"
             />
+          </div>
+
+          <div>
+            <label htmlFor="reg-country" className="block text-xs font-semibold uppercase tracking-wide text-ink-secondary">
+              Country
+            </label>
+            <select
+              id="reg-country"
+              required
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
+              className="mt-1.5 w-full rounded-lg border border-surface-border bg-white px-3.5 py-2.5 text-sm text-ink-primary"
+            >
+              {COUNTRIES.map((countryName) => (
+                <option key={countryName} value={countryName}>
+                  {countryName} ({getCurrencyForCountry(countryName)})
+                </option>
+              ))}
+            </select>
+            <p className="mt-1 text-[11px] text-[#078F85]">
+              Default currency: {formatCurrencyLabel(selectedCurrency)}
+            </p>
           </div>
 
           <div>
